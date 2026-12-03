@@ -1,0 +1,21 @@
+.admin-module-page .page-hero {
+  background: linear-gradient(to bottom, white, #ecfdf5);
+}
+
+.admin-module-page .feature-card {
+  background: white;
+  border-radius: 18px;
+}
+
+.admin-module-page .feature-card:hover {
+  border-color: #059669;
+}
+
+.admin-module-page .feature-icon {
+  background: #ecfdf5;
+  width: 55px;
+  height: 55px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+}

@@ -1,0 +1,174 @@
+.how-hero {
+  text-align: center;
+  padding: 85px 20px;
+  background: linear-gradient(to bottom, white, #ecfdf5);
+}
+
+.how-tag {
+  color: #047857;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.how-hero h1 {
+  font-size: 45px;
+  color: #0f172a;
+  font-weight: 800;
+  margin-top: 15px;
+}
+
+.how-hero p {
+  max-width: 700px;
+  margin: 18px auto 0;
+  color: #64748b;
+  line-height: 1.8;
+}
+
+.how-phases-section,
+.onboarding-section {
+  padding: 80px 0;
+}
+
+.how-phases-section {
+  background: white;
+}
+
+.onboarding-section {
+  background: #f8fafc;
+}
+
+.how-section-heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.how-section-heading > span {
+  color: #047857;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.how-section-heading h2 {
+  color: #0f172a;
+  font-size: 34px;
+  font-weight: 800;
+  margin-top: 12px;
+}
+
+.how-section-heading p {
+  color: #64748b;
+  margin-top: 12px;
+  line-height: 1.8;
+}
+
+.phase-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+.phase-card {
+  padding: 27px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  transition: 0.3s;
+}
+
+.phase-card:hover {
+  border-color: #10b981;
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(15, 23, 42, 0.07);
+}
+
+.phase-number {
+  width: 43px;
+  height: 43px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: #059669;
+  color: white;
+  font-weight: 800;
+}
+
+.phase-icon {
+  font-size: 32px;
+  margin: 22px 0 15px;
+}
+
+.phase-card h3 {
+  color: #0f172a;
+  font-size: 19px;
+  margin-bottom: 12px;
+}
+
+.phase-card p,
+.onboarding-card p {
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.onboarding-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.onboarding-card {
+  background: white;
+  padding: 24px;
+  border: 1px solid #e2e8f0;
+  border-radius: 15px;
+}
+
+.onboarding-number {
+  color: #047857;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.onboarding-card h3 {
+  color: #0f172a;
+  font-size: 17px;
+  margin: 12px 0;
+}
+
+.how-bottom-link {
+  text-align: center;
+  margin-top: 40px;
+}
+
+.how-bottom-link a {
+  color: white;
+  background: #059669;
+  padding: 14px 25px;
+  border-radius: 10px;
+  font-weight: 700;
+  display: inline-block;
+}
+
+@media (max-width: 1000px) {
+  .phase-grid,
+  .onboarding-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 550px) {
+  .phase-grid,
+  .onboarding-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .how-hero h1 {
+    font-size: 34px;
+  }
+
+  .how-section-heading h2 {
+    font-size: 27px;
+  }
+}
