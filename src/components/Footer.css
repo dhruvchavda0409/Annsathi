@@ -1,4 +1,3 @@
-
 .site-footer {
   background: #090909;
   color: #ffffff;
@@ -36,6 +35,7 @@
 
 .footer-links a {
   color: #cccccc;
+  transition: color 0.25s ease;
 }
 
 .footer-links a:hover {
@@ -50,9 +50,20 @@
   font-size: 13px;
 }
 
+@media (max-width: 900px) {
+  .footer-content {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
 @media (max-width: 650px) {
   .footer-content {
     grid-template-columns: 1fr;
     gap: 30px;
+    text-align: center;
+  }
+
+  .footer-brand p {
+    margin: 0 auto;
   }
 }

@@ -1,0 +1,42 @@
+.manager-card { text-align: left; }
+.manager-icon { font-size: 34px; display: block; margin-bottom: 12px; }
+.manager-card h3 { font-size: 19px; color: #171717; margin-bottom: 8px; }
+.manager-card p { color: #55504a; font-size: 14px; line-height: 1.7; }
+
+.manager-day-section { background: #fffdf5; }
+.manager-day {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.manager-day li {
+  background: #fff;
+  border: 1px solid #e9ddbb;
+  border-radius: 14px;
+  padding: 26px 16px;
+  text-align: center;
+}
+.manager-number {
+  width: 42px;
+  height: 42px;
+  margin: 0 auto 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffd95b, #d99a00);
+  color: #171717;
+  font-weight: 800;
+}
+.manager-day p { color: #171717; font-weight: 600; font-size: 14px; }
+
+.manager-cta { text-align: center; }
+.manager-cta h2 { margin-bottom: 10px; color: #171717; }
+.manager-cta p { color: #55504a; margin-bottom: 22px; }
+
+@media (max-width: 900px) {
+  .manager-day { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 650px) {
+  .manager-day { grid-template-columns: 1fr; }
+}

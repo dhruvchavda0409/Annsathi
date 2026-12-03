@@ -1,21 +1,6 @@
-.waiter-module-page .page-hero {
-  background: linear-gradient(to bottom, white, #ecfdf5);
-}
-
-.waiter-module-page .feature-card {
-  background: white;
-  border-radius: 18px;
-}
-
-.waiter-module-page .feature-card:hover {
-  border-color: #059669;
-}
-
-.waiter-module-page .feature-icon {
-  background: #ecfdf5;
-  width: 55px;
-  height: 55px;
-  border-radius: 14px;
-  display: grid;
-  place-items: center;
+/* Waiter accent: orange */
+.waiter-module .role-page {
+  --accent: #d97706;
+  --accent-light: #fbbf24;
+  --soft: #fffbeb;
 }

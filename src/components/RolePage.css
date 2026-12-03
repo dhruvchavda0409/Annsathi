@@ -1,0 +1,57 @@
+.role-page {
+  --accent: #059669;
+  --soft: #ecfdf5;
+  --accent-light: #34d399;
+  max-width: 1000px;
+  margin: auto;
+  padding: 40px 20px;
+}
+
+.role-hero {
+  background: linear-gradient(135deg, var(--accent), var(--accent-light));
+  color: #fff;
+  padding: 44px 24px;
+  border-radius: 18px;
+  text-align: center;
+}
+.role-hero h1 { margin: 12px 0 8px; }
+.role-hero p { max-width: 680px; margin: auto; opacity: 0.95; line-height: 1.6; }
+
+.role-badge {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.22);
+  padding: 5px 16px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.role-heading { color: var(--accent); text-align: center; margin: 36px 0 18px; }
+
+.role-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 18px;
+}
+
+.role-card {
+  background: var(--soft);
+  border-left: 4px solid var(--accent);
+  padding: 20px;
+  border-radius: 12px;
+  transition: transform 0.2s;
+}
+.role-card:hover { transform: translateY(-4px); }
+.role-card-icon { font-size: 2rem; }
+.role-card h3 { margin: 8px 0 4px; }
+.role-card p { color: #555; font-size: 0.92rem; line-height: 1.5; }
+
+.role-back {
+  display: inline-block;
+  margin-top: 30px;
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: none;
+}

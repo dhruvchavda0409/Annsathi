@@ -1,0 +1,42 @@
+.waiter-card { text-align: left; }
+.waiter-icon { font-size: 34px; display: block; margin-bottom: 12px; }
+.waiter-card h3 { font-size: 19px; color: #171717; margin-bottom: 8px; }
+.waiter-card p { color: #55504a; font-size: 14px; line-height: 1.7; }
+
+.waiter-flow-section { background: #fffdf5; }
+.waiter-flow {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 18px;
+}
+.waiter-flow li {
+  background: #fff;
+  border: 1px solid #e9ddbb;
+  border-radius: 14px;
+  padding: 24px 14px;
+  text-align: center;
+}
+.waiter-flow-number {
+  width: 42px;
+  height: 42px;
+  margin: 0 auto 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffd95b, #d99a00);
+  color: #171717;
+  font-weight: 800;
+}
+.waiter-flow p { color: #171717; font-weight: 600; font-size: 14px; }
+
+.waiter-cta { text-align: center; }
+.waiter-cta h2 { margin-bottom: 10px; color: #171717; }
+.waiter-cta p { color: #55504a; margin-bottom: 22px; }
+
+@media (max-width: 900px) {
+  .waiter-flow { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 650px) {
+  .waiter-flow { grid-template-columns: 1fr; }
+}

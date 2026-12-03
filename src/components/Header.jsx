@@ -1,30 +1,33 @@
-
 import React, { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import "./Header.css";
 
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [logoFailed, setLogoFailed] = useState(false);
 
   const closeMenu = () => setMenuOpen(false);
 
   return (
     <header className="site-header">
       <div className="nav-container">
-
         <Link to="/" className="brand" onClick={closeMenu}>
-          <img
-            src="/images/annasathi-logo.png"
-            alt="Annasathi Logo"
-            onError={(e) => {
-              console.error("Logo image not found:", e.target.src);
-            }}
-          />
+          {logoFailed ? (
+            <span className="brand-text">Annasathi</span>
+          ) : (
+            <img
+              src="/images/annasathi-logo.png"
+              alt="Annasathi Logo"
+              onError={() => setLogoFailed(true)}
+            />
+          )}
         </Link>
 
         <button
           className="menu-toggle"
           onClick={() => setMenuOpen(!menuOpen)}
+          aria-label="Toggle menu"
+          aria-expanded={menuOpen}
         >
           {menuOpen ? "✕" : "☰"}
         </button>
@@ -36,15 +39,10 @@ function Header() {
           <NavLink to="/about" onClick={closeMenu}>About</NavLink>
           <NavLink to="/contact" onClick={closeMenu}>Contact</NavLink>
 
-          <Link
-            to="/modules"
-            className="nav-cta"
-            onClick={closeMenu}
-          >
+          <Link to="/contact" className="nav-cta" onClick={closeMenu}>
             Get Started →
           </Link>
         </nav>
-
       </div>
     </header>
   );

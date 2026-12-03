@@ -1,14 +1,14 @@
-
 import React from "react";
 import {
   BrowserRouter,
   Routes,
   Route,
-  Navigate
+  Navigate,
 } from "react-router-dom";
 
 import Header from "./components/Header";
 import Footer from "./components/Footer";
+import ScrollToTop from "./components/ScrollToTop";
 
 import Home from "./pages/Home";
 import Modules from "./pages/Modules";
@@ -24,9 +24,13 @@ import ChefModule from "./pages/modules/ChefModule";
 import AdminModule from "./pages/modules/AdminModule";
 import WaiterModule from "./pages/modules/WaiterModule";
 
+import "./App.css";
+
 function App() {
   return (
     <BrowserRouter>
+      <ScrollToTop />
+
       <div className="App">
         <Header />
 
@@ -40,26 +44,11 @@ function App() {
             <Route path="/gallery" element={<Gallery />} />
             <Route path="/how-it-works" element={<HowItWorks />} />
 
-            <Route
-              path="/modules/customer"
-              element={<CustomerModule />}
-            />
-            <Route
-              path="/modules/manager"
-              element={<ManagerModule />}
-            />
-            <Route
-              path="/modules/chef"
-              element={<ChefModule />}
-            />
-            <Route
-              path="/modules/admin"
-              element={<AdminModule />}
-            />
-            <Route
-              path="/modules/waiter"
-              element={<WaiterModule />}
-            />
+            <Route path="/modules/customer" element={<CustomerModule />} />
+            <Route path="/modules/manager" element={<ManagerModule />} />
+            <Route path="/modules/chef" element={<ChefModule />} />
+            <Route path="/modules/admin" element={<AdminModule />} />
+            <Route path="/modules/waiter" element={<WaiterModule />} />
 
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>

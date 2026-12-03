@@ -1,0 +1,180 @@
+.about-label {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #a87300;
+  margin-bottom: 14px;
+}
+
+/* Story */
+.about-story {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.about-story-text h2 {
+  font-size: clamp(26px, 4vw, 36px);
+  color: #171717;
+  margin-bottom: 18px;
+}
+
+.about-story-text p {
+  color: #55504a;
+  font-size: 15px;
+  line-height: 1.9;
+  margin-bottom: 14px;
+}
+
+.about-mission h3 {
+  color: #171717;
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+.about-mission p {
+  color: #55504a;
+  font-size: 14px;
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+
+.about-mission p:last-child {
+  margin-bottom: 0;
+}
+
+/* Stats */
+.about-stats-section {
+  background: #090909;
+  padding: 50px 0;
+}
+
+.about-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  text-align: center;
+}
+
+.about-stat h3 {
+  font-size: clamp(30px, 4vw, 42px);
+  color: #e5b82e;
+  margin-bottom: 6px;
+}
+
+.about-stat p {
+  color: #cccccc;
+  font-size: 14px;
+}
+
+/* Values */
+.about-values {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.about-value {
+  text-align: center;
+}
+
+.about-icon {
+  display: block;
+  font-size: 34px;
+  margin-bottom: 12px;
+}
+
+.about-value h3,
+.about-role h3 {
+  font-size: 19px;
+  color: #171717;
+  margin-bottom: 8px;
+}
+
+.about-value p,
+.about-role p {
+  color: #55504a;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* Roles */
+.about-roles-section {
+  background: #fffdf5;
+}
+
+.about-roles {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 18px;
+}
+
+.about-role {
+  background: #fff;
+  border: 1px solid #e9ddbb;
+  border-radius: 14px;
+  padding: 24px 14px;
+  text-align: center;
+  transition: 0.3s ease;
+}
+
+.about-role:hover {
+  transform: translateY(-5px);
+  border-color: #d99a00;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.07);
+}
+
+/* CTA */
+.about-cta {
+  text-align: center;
+}
+
+.about-cta h2 {
+  font-size: clamp(26px, 4vw, 36px);
+  color: #171717;
+  margin-bottom: 10px;
+}
+
+.about-cta p {
+  color: #55504a;
+  margin-bottom: 24px;
+}
+
+.about-cta-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.about-btn-outline {
+  background: transparent;
+}
+
+/* Responsive */
+@media (max-width: 1000px) {
+  .about-roles {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .about-story {
+    grid-template-columns: 1fr;
+  }
+
+  .about-stats,
+  .about-values {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 650px) {
+  .about-stats,
+  .about-values,
+  .about-roles {
+    grid-template-columns: 1fr;
+  }
+}

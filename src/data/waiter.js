@@ -1,49 +1,49 @@
 const waiterData = {
-  badge: "Mobile Service",
+  badge: "Service Management",
 
-  title: "Table Waiter Module",
+  title: "Restaurant Waiter Module",
 
   description:
-    "Take customer orders using a phone or tablet, send orders directly to the kitchen, and receive notifications when food is ready.",
+    "Take customer orders, manage table service, send orders to the kitchen and handle guest requests quickly from one waiter panel.",
 
   heading: "Waiter Module Features",
 
   features: [
     {
-      icon: "📱",
-      title: "Mobile Order Taking",
+      icon: "🪑",
+      title: "Table Status View",
       description:
-        "Take customer orders directly at the restaurant table using a phone or tablet.",
+        "Check which tables are free, occupied or reserved at a glance.",
     },
     {
       icon: "📝",
-      title: "Add Items to Orders",
+      title: "Quick Order Taking",
       description:
-        "Add extra food items and beverages to an active table order.",
+        "Take guest orders on mobile and send them directly to the kitchen.",
     },
     {
       icon: "🔔",
-      title: "Kitchen Ready Alerts",
+      title: "Serve Notifications",
       description:
-        "Receive notifications when the chef marks an order as ready.",
+        "Get instant alerts when the chef marks an order as ready to serve.",
     },
     {
-      icon: "🪑",
-      title: "Table Service",
+      icon: "💬",
+      title: "Special Instructions",
       description:
-        "View assigned tables and manage guest service during restaurant operations.",
+        "Add custom requests like less spicy or extra cheese to any order item.",
     },
     {
       icon: "🧾",
       title: "Bill Request",
       description:
-        "Request the final bill and assist customers during checkout.",
+        "Generate the bill on guest request and forward it to the cashier.",
     },
     {
-      icon: "⚡",
-      title: "Real-Time Order Updates",
+      icon: "📋",
+      title: "Order History",
       description:
-        "Send orders to the kitchen without carrying handwritten paper tickets.",
+        "View running and previous orders of any table anytime.",
     },
   ],
 };

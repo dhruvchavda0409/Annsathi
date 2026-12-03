@@ -1,4 +1,3 @@
-
 import React from "react";
 import { Link } from "react-router-dom";
 import "./Footer.css";
@@ -7,7 +6,6 @@ function Footer() {
   return (
     <footer className="site-footer">
       <div className="container footer-content">
-
         <div className="footer-brand">
           <h2>Annasathi</h2>
           <p>
@@ -30,7 +28,6 @@ function Footer() {
           <Link to="/how-it-works">How It Works</Link>
           <Link to="/faqs">FAQs</Link>
         </div>
-
       </div>
 
       <div className="footer-bottom">

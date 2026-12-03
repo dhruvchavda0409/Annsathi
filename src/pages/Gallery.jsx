@@ -1,3 +1,4 @@
+// Owner: Chirag
 import React from "react";
 import CTA from "../components/CTA";
 import "../styles/pages/Gallery.css";
@@ -8,6 +9,7 @@ const galleryItems = [
     title: "QR Self Ordering",
     category: "Customer Experience",
     color: "gallery-green",
+    // image: "qr-ordering.jpg",   // public/images/ mein photo rakho aur uncomment karo
   },
   {
     icon: "📊",
@@ -71,7 +73,14 @@ function Gallery() {
               <article className="gallery-card" key={index}>
 
                 <div className={`gallery-visual ${item.color}`}>
-                  <span>{item.icon}</span>
+                  {item.image ? (
+                    <img
+                      src={`${process.env.PUBLIC_URL}/images/${item.image}`}
+                      alt={item.title}
+                    />
+                  ) : (
+                    <span>{item.icon}</span>
+                  )}
                 </div>
 
                 <div className="gallery-card-content">

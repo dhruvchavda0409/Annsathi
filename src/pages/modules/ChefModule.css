@@ -1,0 +1,43 @@
+.chef-card { text-align: left; }
+.chef-icon { font-size: 34px; display: block; margin-bottom: 12px; }
+.chef-card h3 { font-size: 19px; color: #171717; margin-bottom: 8px; }
+.chef-card p { color: #55504a; font-size: 14px; line-height: 1.7; }
+
+.chef-status-section { background: #fffdf5; }
+.chef-status {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.chef-status li {
+  background: #fff;
+  border: 1px solid #e9ddbb;
+  border-radius: 14px;
+  padding: 26px 16px;
+  text-align: center;
+}
+.chef-number {
+  width: 42px;
+  height: 42px;
+  margin: 0 auto 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffd95b, #d99a00);
+  color: #171717;
+  font-weight: 800;
+}
+.chef-status h3 { color: #171717; margin-bottom: 6px; }
+.chef-status p { color: #55504a; font-size: 14px; line-height: 1.6; }
+
+.chef-cta { text-align: center; }
+.chef-cta h2 { margin-bottom: 10px; color: #171717; }
+.chef-cta p { color: #55504a; margin-bottom: 22px; }
+
+@media (max-width: 900px) {
+  .chef-status { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 650px) {
+  .chef-status { grid-template-columns: 1fr; }
+}
