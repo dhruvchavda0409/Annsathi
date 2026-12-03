@@ -54,8 +54,6 @@ function Home() {
 
   return (
     <main>
-
-      {/* HERO SECTION */}
       <section className="hero-section">
         <div className="container hero-grid">
 
@@ -168,7 +166,6 @@ function Home() {
         </div>
       </section>
 
-      {/* FEATURES */}
       <section className="section home-features" id="features">
         <div className="container">
 
@@ -205,7 +202,6 @@ function Home() {
         </div>
       </section>
 
-      {/* ABOUT */}
       <section className="section home-about" id="about">
         <div className="container about-grid">
 
@@ -248,7 +244,6 @@ function Home() {
         </div>
       </section>
 
-      {/* MODULES PREVIEW */}
       <section className="section home-modules">
         <div className="container">
 
@@ -293,9 +288,7 @@ function Home() {
         </div>
       </section>
 
-      {/* CTA */}
       <CTA />
-
     </main>
   );
 }

@@ -9,7 +9,9 @@ function CTA() {
         <div className="cta-content">
 
           <div>
-            <span className="cta-tag">READY TO GET STARTED?</span>
+            <span className="cta-tag">
+              READY TO GET STARTED?
+            </span>
 
             <h2>
               Make Your Restaurant

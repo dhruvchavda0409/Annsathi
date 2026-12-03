@@ -874,8 +874,7 @@
   }
 }
 
-
-/* ===== ANNASATHI GOLD & BLACK THEME ===== */
+/* ANNASATHI GOLD & BLACK THEME */
 
 .site-header {
   background: #090909;
@@ -1059,7 +1058,7 @@
   color: #bbbbbb;
 }
 
-@media(max-width:768px) {
+@media (max-width: 768px) {
   .brand img {
     width: 155px;
     height: 62px;
