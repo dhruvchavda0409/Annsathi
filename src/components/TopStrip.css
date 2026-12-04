@@ -1,0 +1,27 @@
+.top-strip {
+  background: var(--brand-deep);
+  color: #ffe4e6;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 9px 16px;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.top-strip a {
+  color: #fff;
+  text-decoration: underline;
+  font-weight: 800;
+}
+
+.strip-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fb7185;
+  animation: pulse 1.5s infinite;
+}

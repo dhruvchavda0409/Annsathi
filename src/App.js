@@ -6,6 +6,7 @@ import {
   Navigate,
 } from "react-router-dom";
 
+import TopStrip from "./components/TopStrip";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import ScrollToTop from "./components/ScrollToTop";
@@ -26,12 +27,38 @@ import WaiterModule from "./pages/modules/WaiterModule";
 
 import "./App.css";
 
+/* ---- TEMPORARY DEBUG: kaam hone ke baad ye block hata do ---- */
+const check = {
+  TopStrip, Header, Footer, ScrollToTop,
+  Home, Modules, About, Faqs, Contact, Gallery, HowItWorks,
+  CustomerModule, ManagerModule, ChefModule, AdminModule, WaiterModule,
+};
+const broken = Object.entries(check)
+  .filter(([, comp]) => typeof comp !== "function")
+  .map(([name]) => name);
+/* ------------------------------------------------------------ */
+
 function App() {
+  if (broken.length > 0) {
+    return (
+      <div style={{ padding: 40, fontFamily: "Arial" }}>
+        <h1 style={{ color: "#e11d48" }}>Kharab files mili</h1>
+        <p>Inki file banao ya aakhri line <b>export default</b> check karo:</p>
+        <ul style={{ marginTop: 12, lineHeight: 2 }}>
+          {broken.map((name) => (
+            <li key={name}><b>{name}</b></li>
+          ))}
+        </ul>
+      </div>
+    );
+  }
+
   return (
     <BrowserRouter>
       <ScrollToTop />
 
       <div className="App">
+        <TopStrip />
         <Header />
 
         <main>

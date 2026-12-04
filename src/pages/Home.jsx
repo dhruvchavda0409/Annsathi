@@ -1,62 +1,51 @@
-
 import React from "react";
 import { Link } from "react-router-dom";
 import CTA from "../components/CTA";
+import Features from "./Features";
 import "../styles/pages/Home.css";
 
+const modules = [
+  {
+    icon: "🧑",
+    title: "Customer Module",
+    description: "Online ordering, payments and order tracking.",
+    path: "/modules/customer",
+  },
+  {
+    icon: "👨‍💼",
+    title: "Manager Module",
+    description: "Manage staff, operations and restaurant performance.",
+    path: "/modules/manager",
+  },
+  {
+    icon: "👨‍🍳",
+    title: "Chef Module",
+    description: "Manage kitchen orders and food preparation.",
+    path: "/modules/chef",
+  },
+  {
+    icon: "🛡️",
+    title: "Admin Module",
+    description: "Control branches, users and system settings.",
+    path: "/modules/admin",
+  },
+  {
+    icon: "🛎️",
+    title: "Waiter Module",
+    description: "Take orders, manage tables and serve customers.",
+    path: "/modules/waiter",
+  },
+];
+
+const weekDays = ["M", "T", "W", "T", "F", "S", "S"];
+const weekHeights = [45, 70, 55, 90, 65, 100, 78];
+
 function Home() {
-  const features = [
-    {
-      icon: "🛒",
-      title: "Smart POS",
-      description: "Manage restaurant orders and billing easily."
-    },
-    {
-      icon: "📦",
-      title: "Order Management",
-      description: "Track and manage every order in one place."
-    },
-    {
-      icon: "👨‍🍳",
-      title: "Kitchen Display",
-      description: "Connect your kitchen with live order updates."
-    },
-    {
-      icon: "📊",
-      title: "Business Reports",
-      description: "Understand sales and restaurant performance."
-    }
-  ];
-
-  const modules = [
-    {
-      icon: "🧑",
-      title: "Customer Module",
-      description: "Online ordering, payments and order tracking.",
-      path: "/modules/customer"
-    },
-    {
-      icon: "👨‍💼",
-      title: "Manager Module",
-      description: "Manage staff, operations and restaurant performance."
-    },
-    {
-      icon: "👨‍🍳",
-      title: "Chef Module",
-      description: "Manage kitchen orders and food preparation."
-    },
-    {
-      icon: "🛡️",
-      title: "Admin Module",
-      description: "Control branches, users and system settings."
-    }
-  ];
-
   return (
-    <main>
+    <>
+      {/* HERO */}
       <section className="hero-section">
         <div className="container hero-grid">
-
           <div className="hero-content">
             <span className="hero-badge">
               ✨ COMPLETE RESTAURANT MANAGEMENT SYSTEM
@@ -69,9 +58,8 @@ function Home() {
             </h1>
 
             <p>
-              One powerful platform to manage restaurant
-              operations, customers, orders, kitchen,
-              payments and business growth.
+              One powerful platform to manage restaurant operations, customers,
+              orders, kitchen, payments and business growth.
             </p>
 
             <div className="hero-buttons">
@@ -98,9 +86,7 @@ function Home() {
             <div className="dashboard-card">
               <div className="dashboard-top">
                 <div>
-                  <span className="dashboard-small">
-                    RESTAURANT OVERVIEW
-                  </span>
+                  <span className="dashboard-small">RESTAURANT OVERVIEW</span>
                   <h3>Business Dashboard</h3>
                 </div>
                 <span className="live-dot">● Live</span>
@@ -127,16 +113,12 @@ function Home() {
                 </div>
 
                 <div className="chart-bars">
-                  {[45, 70, 55, 90, 65, 100, 78].map(
-                    (height, index) => (
-                      <div className="chart-column" key={index}>
-                        <div style={{ height: `${height}%` }}></div>
-                        <span>
-                          {["M", "T", "W", "T", "F", "S", "S"][index]}
-                        </span>
-                      </div>
-                    )
-                  )}
+                  {weekHeights.map((height, index) => (
+                    <div className="chart-column" key={index}>
+                      <div style={{ height: `${height}%` }}></div>
+                      <span>{weekDays[index]}</span>
+                    </div>
+                  ))}
                 </div>
               </div>
 
@@ -162,49 +144,15 @@ function Home() {
               </div>
             </div>
           </div>
-
         </div>
       </section>
 
-      <section className="section home-features" id="features">
-        <div className="container">
+      {/* FEATURES (bento, id="features" is inside Features.jsx) */}
+      <Features />
 
-          <div className="section-heading">
-            <span className="section-label">
-              POWERFUL FEATURES
-            </span>
-
-            <h2>
-              Everything Your Restaurant
-              <span className="text-orange"> Needs</span>
-            </h2>
-
-            <p>
-              Simplify daily restaurant operations with
-              smart and easy-to-use management tools.
-            </p>
-          </div>
-
-          <div className="feature-grid">
-            {features.map((feature, index) => (
-              <div className="feature-card" key={index}>
-                <div className="feature-icon">
-                  {feature.icon}
-                </div>
-
-                <h3>{feature.title}</h3>
-                <p>{feature.description}</p>
-                <span className="feature-arrow">→</span>
-              </div>
-            ))}
-          </div>
-
-        </div>
-      </section>
-
+      {/* ABOUT */}
       <section className="section home-about" id="about">
         <div className="container about-grid">
-
           <div className="about-illustration">
             <div className="about-main-icon">🍽️</div>
             <div className="about-mini-icon">📊</div>
@@ -217,15 +165,12 @@ function Home() {
             <h2>
               One Platform.
               <br />
-              <span className="text-orange">
-                Complete Control.
-              </span>
+              <span className="text-orange">Complete Control.</span>
             </h2>
 
             <p>
-              Annasathi is a complete restaurant management
-              platform designed to simplify restaurant
-              operations. It brings customers, managers,
+              Annasathi is a complete restaurant management platform designed to
+              simplify restaurant operations. It brings customers, managers,
               chefs, waiters and administrators together.
             </p>
 
@@ -240,41 +185,30 @@ function Home() {
               Discover Annasathi →
             </Link>
           </div>
-
         </div>
       </section>
 
+      {/* MODULES */}
       <section className="section home-modules">
         <div className="container">
-
           <div className="section-heading">
             <span className="section-label">OUR MODULES</span>
             <h2>One System, Multiple Roles</h2>
             <p>
-              Dedicated tools for every person involved
-              in restaurant management.
+              Dedicated tools for every person involved in restaurant
+              management.
             </p>
           </div>
 
           <div className="module-grid">
-            {modules.map((module, index) => (
-              <div className="module-card" key={index}>
-                <div className="module-icon">
-                  {module.icon}
-                </div>
+            {modules.map((item) => (
+              <div className="module-card" key={item.title}>
+                <div className="module-icon">{item.icon}</div>
 
-                <h3>{module.title}</h3>
-                <p>{module.description}</p>
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
 
-                {module.path ? (
-                  <Link to={module.path}>
-                    Explore Module →
-                  </Link>
-                ) : (
-                  <Link to="/modules">
-                    View All Modules →
-                  </Link>
-                )}
+                <Link to={item.path}>Explore Module →</Link>
               </div>
             ))}
           </div>
@@ -284,12 +218,11 @@ function Home() {
               View All Modules →
             </Link>
           </div>
-
         </div>
       </section>
 
       <CTA />
-    </main>
+    </>
   );
 }
 
