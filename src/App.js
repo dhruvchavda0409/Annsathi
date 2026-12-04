@@ -25,6 +25,8 @@ import ChefModule from "./pages/modules/ChefModule";
 import AdminModule from "./pages/modules/AdminModule";
 import WaiterModule from "./pages/modules/WaiterModule";
 
+import { Privacy, Terms } from "./pages/Legal";
+
 import "./App.css";
 
 /* ---- TEMPORARY DEBUG: kaam hone ke baad ye block hata do ---- */
@@ -76,6 +78,9 @@ function App() {
             <Route path="/modules/chef" element={<ChefModule />} />
             <Route path="/modules/admin" element={<AdminModule />} />
             <Route path="/modules/waiter" element={<WaiterModule />} />
+
+            <Route path="/privacy" element={<Privacy />} />
+            <Route path="/terms" element={<Terms />} />
 
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
