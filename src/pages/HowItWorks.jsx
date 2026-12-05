@@ -1,174 +1,145 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import CTA from "../components/CTA";
 import "../styles/pages/HowItWorks.css";
 
-const phases = [
+const steps = [
   {
-    number: "01",
     icon: "⚙️",
-    title: "Setup & Menu",
-    description:
-      "Add your restaurant details, configure dishes with photos and taxes, design floor tables, and download ready-to-print table QR codes.",
+    role: "Admin",
+    title: "Set up your restaurant",
+    text: "Add your menu, tables, staff accounts and branches. Set roles so everyone sees only what they need.",
+    points: ["Menu and prices", "Tables and QR codes", "Staff roles"],
   },
   {
-    number: "02",
     icon: "📱",
-    title: "Instant Ordering",
-    description:
-      "Guests scan the table QR or waiters punch orders on a tablet. The manager verifies and accepts orders instantly.",
+    role: "Customer",
+    title: "Guest scans and orders",
+    text: "Guests scan the table QR, browse the menu on their phone and place the order without waiting for anyone.",
+    points: ["Visual menu", "Special instructions", "Call waiter button"],
   },
   {
-    number: "03",
-    icon: "🍳",
-    title: "Kitchen & Prep",
-    description:
-      "Digital KOT appears on the chef's screen with order modifiers. The chef marks dishes Ready to alert the floor captain and waiter.",
+    icon: "👨‍🍳",
+    role: "Chef",
+    title: "Kitchen receives it live",
+    text: "The order appears instantly on the kitchen screen with a timer. The chef marks each dish as preparing or ready.",
+    points: ["Live order queue", "Timers", "Sold-out control"],
   },
   {
-    number: "04",
-    icon: "🧾",
-    title: "Billing & Insights",
-    description:
-      "The cashier generates a GST invoice with a dynamic UPI QR code. Payment settles, stock deducts, and the owner dashboard updates.",
+    icon: "🛎️",
+    role: "Waiter",
+    title: "Waiter serves the table",
+    text: "The waiter gets an alert when food is ready, serves it and adds more items to the same table if needed.",
+    points: ["Ready alerts", "Table-wise orders", "Add items anytime"],
+  },
+  {
+    icon: "📊",
+    role: "Manager",
+    title: "Bill, payment and reports",
+    text: "Generate the bill, take payment and watch sales, stock and staff activity on one live dashboard.",
+    points: ["GST-ready bill", "UPI QR payment", "Daily reports"],
   },
 ];
 
-const onboardingSteps = [
-  {
-    number: "01",
-    title: "Request Demo",
-    description:
-      "Share your restaurant type and get a personalized walkthrough.",
-  },
-  {
-    number: "02",
-    title: "Outlet Profile",
-    description:
-      "Enter GST details, address, operating hours, and tax percentages.",
-  },
-  {
-    number: "03",
-    title: "Upload Menu",
-    description:
-      "Add menu items, photos, categories, variations, and add-on modifiers.",
-  },
-  {
-    number: "04",
-    title: "Print QR Codes",
-    description:
-      "Generate branded table QR stands or stickers.",
-  },
-  {
-    number: "05",
-    title: "Add Staff Roles",
-    description:
-      "Assign secure logins to managers, chefs, waiters, and cashiers.",
-  },
-  {
-    number: "06",
-    title: "Go Live",
-    description:
-      "Staff open AnnSathi in a phone browser or on a PC and start serving guests.",
-  },
-  {
-    number: "07",
-    title: "Track & Maximize Profits",
-    description:
-      "Use reports to identify bestsellers, reduce kitchen waste, and optimize staff.",
-  },
+const before = [
+  "Paper slips get lost or misread",
+  "Waiters run to the kitchen again and again",
+  "Wrong orders and long waiting",
+  "Sales known only at end of the day",
+];
+
+const after = [
+  "Orders go digital, straight to the kitchen",
+  "Instant alert when food is ready",
+  "Fewer mistakes, faster service",
+  "Live sales and stock reports",
 ];
 
 function HowItWorks() {
   return (
     <>
-      <section className="how-hero">
-        <div className="container">
-          <span className="how-tag">FRICTIONLESS WORKFLOW</span>
+      <section className="page-hero">
+        <span className="section-label">HOW IT WORKS</span>
+        <h1>
+          From table to bill in <span>5 simple steps</span>
+        </h1>
+        <p>
+          See how every person in your restaurant stays connected, from the
+          guest at the table to the owner at the dashboard.
+        </p>
+      </section>
 
-          <h1>How AnnSathi Works</h1>
+      {/* TIMELINE */}
+      <section className="page-section">
+        <div className="page-container">
+          <ol className="hw-timeline">
+            {steps.map((s, i) => (
+              <li className="hw-step" key={s.title}>
+                <span className="hw-dot">{i + 1}</span>
 
-          <p>
-            From initial restaurant setup to guest order,
-            kitchen preparation, billing and business reports.
-          </p>
+                <div className="hw-card">
+                  <div className="hw-top">
+                    <span className="hw-icon">{s.icon}</span>
+                    <span className="hw-role">{s.role}</span>
+                  </div>
+                  <h3>{s.title}</h3>
+                  <p>{s.text}</p>
+                  <ul>
+                    {s.points.map((p) => (
+                      <li key={p}>✓ {p}</li>
+                    ))}
+                  </ul>
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
-      {/* Four Main Phases */}
-      <section className="how-phases-section">
-        <div className="container">
-
-          <div className="how-section-heading">
-            <span>OUR WORKFLOW</span>
-            <h2>4 Simple Phases</h2>
-            <p>
-              Manage your complete restaurant operation
-              through one connected platform.
-            </p>
+      {/* BEFORE / AFTER */}
+      <section className="page-section hw-compare-section">
+        <div className="page-container">
+          <div className="section-heading">
+            <h2>Life before and after AnnSathi</h2>
+            <p>The same restaurant, a much calmer day.</p>
           </div>
 
-          <div className="phase-grid">
-            {phases.map((phase) => (
-              <div className="phase-card" key={phase.number}>
+          <div className="hw-compare">
+            <div className="hw-box hw-before">
+              <h3>😓 Without AnnSathi</h3>
+              <ul>
+                {before.map((t) => (
+                  <li key={t}>✕ {t}</li>
+                ))}
+              </ul>
+            </div>
 
-                <div className="phase-number">
-                  {phase.number}
-                </div>
-
-                <div className="phase-icon">
-                  {phase.icon}
-                </div>
-
-                <h3>{phase.title}</h3>
-
-                <p>{phase.description}</p>
-
-              </div>
-            ))}
+            <div className="hw-box hw-after">
+              <h3>😊 With AnnSathi</h3>
+              <ul>
+                {after.map((t) => (
+                  <li key={t}>✓ {t}</li>
+                ))}
+              </ul>
+            </div>
           </div>
-
         </div>
       </section>
 
-      {/* Seven Onboarding Steps */}
-      <section className="onboarding-section">
-        <div className="container">
-
-          <div className="how-section-heading">
-            <span>FAST ONBOARDING</span>
-            <h2>Ready to Go Live in 7 Quick Steps</h2>
-            <p>
-              Get your restaurant ready with a simple setup process.
-            </p>
-          </div>
-
-          <div className="onboarding-grid">
-            {onboardingSteps.map((step) => (
-              <div className="onboarding-card" key={step.number}>
-
-                <span className="onboarding-number">
-                  STEP {step.number}
-                </span>
-
-                <h3>{step.title}</h3>
-
-                <p>{step.description}</p>
-
-              </div>
-            ))}
-          </div>
-
-          <div className="how-bottom-link">
-            <Link to="/contact">
-              Start with a Free Demo →
+      {/* CTA */}
+      <section className="page-section">
+        <div className="page-container hw-cta">
+          <h2>Want to see it live?</h2>
+          <p>Book a free 15-minute demo and we will walk you through it.</p>
+          <div className="hw-cta-buttons">
+            <Link to="/contact" className="btn btn-primary">
+              Book Free Demo →
+            </Link>
+            <Link to="/modules" className="btn btn-outline">
+              Explore Modules
             </Link>
           </div>
-
         </div>
       </section>
-
-      <CTA />
     </>
   );
 }

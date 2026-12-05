@@ -1,0 +1,12 @@
+.logo { display: flex; align-items: center; gap: 10px; }
+.logo-text { display: flex; flex-direction: column; line-height: 1; }
+.logo-name { font-size: 25px; font-weight: 800; letter-spacing: -0.5px; color: var(--ink, #0f172a); }
+.logo-name span { color: var(--brand, #e11d48); }
+.logo-tagline {
+  margin-top: 4px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #94a3b8;
+}

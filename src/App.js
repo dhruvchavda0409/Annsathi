@@ -18,6 +18,8 @@ import Faqs from "./pages/Faqs";
 import Contact from "./pages/Contact";
 import Gallery from "./pages/Gallery";
 import HowItWorks from "./pages/HowItWorks";
+import FeaturesPage from "./pages/FeaturesPage";
+import RolesPage from "./pages/RolesPage";
 
 import CustomerModule from "./pages/modules/CustomerModule";
 import ManagerModule from "./pages/modules/ManagerModule";
@@ -72,6 +74,8 @@ function App() {
             <Route path="/contact" element={<Contact />} />
             <Route path="/gallery" element={<Gallery />} />
             <Route path="/how-it-works" element={<HowItWorks />} />
+            <Route path="/features" element={<FeaturesPage />} />
+            <Route path="/roles" element={<RolesPage />} />
 
             <Route path="/modules/customer" element={<CustomerModule />} />
             <Route path="/modules/manager" element={<ManagerModule />} />

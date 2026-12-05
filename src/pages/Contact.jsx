@@ -1,66 +1,112 @@
-// Owner: Chirag
 import React, { useState } from "react";
-import CTA from "../components/CTA";
 import "../styles/pages/Contact.css";
 
-function Contact() {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    restaurant: "",
-    restaurantType: "",
-    message: "",
-  });
+// Optional: Formspree URL yahan daalo (https://formspree.io), warna form sirf test mode mein chalega
+const FORM_ENDPOINT = "";
 
-  const [submitted, setSubmitted] = useState(false);
+const initialValues = {
+  name: "",
+  email: "",
+  phone: "",
+  restaurant: "",
+  type: "",
+  message: "",
+};
+
+const restaurantTypes = [
+  "Restaurant",
+  "Cafe",
+  "Cloud Kitchen",
+  "Fast Food Outlet",
+  "Bakery / Sweet Shop",
+  "Food Court",
+  "Other",
+];
+
+function validate(v) {
+  const errors = {};
+  if (v.name.trim().length < 2) errors.name = "Enter your full name.";
+  if (!/^\S+@\S+\.\S+$/.test(v.email)) errors.email = "Enter a valid email.";
+  if (!/^[0-9]{10}$/.test(v.phone)) errors.phone = "Enter a 10-digit phone number.";
+  if (v.restaurant.trim().length < 2) errors.restaurant = "Enter restaurant name.";
+  if (!v.type) errors.type = "Select restaurant type.";
+  return errors;
+}
+
+function Contact() {
+  const [values, setValues] = useState(initialValues);
+  const [errors, setErrors] = useState({});
+  const [status, setStatus] = useState("idle"); // idle | sending | success | error
 
   const handleChange = (e) => {
     const { name, value } = e.target;
+    const cleaned = name === "phone" ? value.replace(/\D/g, "") : value;
 
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
+    setValues({ ...values, [name]: cleaned });
+    if (errors[name]) setErrors({ ...errors, [name]: "" });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setSubmitted(true);
 
-    // Backend/API integration abhi pending hai.
+    const found = validate(values);
+    setErrors(found);
+    if (Object.keys(found).length > 0) return;
+
+    setStatus("sending");
+
+    try {
+      if (FORM_ENDPOINT) {
+        const res = await fetch(FORM_ENDPOINT, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify(values),
+        });
+        if (!res.ok) throw new Error("Request failed");
+      } else {
+        await new Promise((resolve) => setTimeout(resolve, 800));
+        console.log("Demo request:", values);
+      }
+
+      setStatus("success");
+      setValues(initialValues);
+    } catch (err) {
+      setStatus("error");
+    }
   };
+
+  const field = (name) => (errors[name] ? "contact-input invalid" : "contact-input");
 
   return (
     <>
-      <section className="contact-hero">
-        <div className="container">
-          <span className="contact-tag">GET IN TOUCH</span>
-          <h1>See AnnSathi Live in Action</h1>
-          <p>
-            Schedule a personalized 15-minute live demo.
-            Our team will walk you through the system for your restaurant.
-          </p>
-        </div>
+      {/* HERO (Home / About jaisa) */}
+      <section className="page-hero">
+        <span className="section-label">GET IN TOUCH</span>
+        <h1>
+          See <span>AnnSathi</span> Live in Action
+        </h1>
+        <p>
+          Schedule a personalized 15-minute live demo. Our team will walk you
+          through the system for your restaurant.
+        </p>
       </section>
 
       <section className="contact-section">
-        <div className="container contact-grid">
-
-          {/* Contact Information */}
-          <div className="contact-info">
-            <span className="contact-tag">CONTACT INFORMATION</span>
-
+        <div className="contact-layout">
+          {/* LEFT */}
+          <div className="contact-left">
+            <span className="contact-label">CONTACT INFORMATION</span>
             <h2>Let's Talk About Your Restaurant</h2>
-
-            <p className="contact-description">
-              Have questions about AnnSathi?
-              Contact our team and discover how we can simplify
-              your restaurant operations.
+            <p className="contact-intro">
+              Have questions about AnnSathi? Contact our team and discover how
+              we can simplify your restaurant operations.
             </p>
 
-            <div className="contact-detail">
-              <div className="contact-icon">📞</div>
+            <div className="contact-card">
+              <span className="contact-card-icon">📞</span>
               <div>
                 <h3>Phone & Support</h3>
                 <p>+91 98765 43210</p>
@@ -68,8 +114,8 @@ function Contact() {
               </div>
             </div>
 
-            <div className="contact-detail">
-              <div className="contact-icon">✉️</div>
+            <div className="contact-card">
+              <span className="contact-card-icon">✉️</span>
               <div>
                 <h3>Email Inquiries</h3>
                 <p>contact@annsathi.com</p>
@@ -77,12 +123,11 @@ function Contact() {
               </div>
             </div>
 
-            <div className="contact-detail">
-              <div className="contact-icon">💬</div>
+            <div className="contact-card">
+              <span className="contact-card-icon">💬</span>
               <div>
                 <h3>WhatsApp Support</h3>
                 <p>Chat with our expert</p>
-
                 <a
                   href="https://wa.me/919876543210"
                   target="_blank"
@@ -95,125 +140,149 @@ function Contact() {
 
             <div className="contact-promise">
               <h3>Our Promise to You</h3>
-              <p>🔒 No credit card required to explore</p>
-              <p>⚡ No software installation required</p>
-              <p>🤝 Support during menu and outlet setup</p>
+              <ul>
+                <li>🔒 No credit card required to explore</li>
+                <li>⚡ No software installation required</li>
+                <li>🤝 Support during menu and outlet setup</li>
+              </ul>
             </div>
           </div>
 
-          {/* Demo Request Form */}
-          <div className="contact-form-box">
+          {/* RIGHT */}
+          <div className="contact-form-card">
             <h2>Request a Free Demo</h2>
-            <p>Fill out the form and tell us about your restaurant.</p>
+            <p className="contact-form-sub">
+              Fill out the form and tell us about your restaurant.
+            </p>
 
-            {submitted ? (
-              <div className="form-success">
-                <h3>Thank You!</h3>
-                <p>
-                  Your form details have been captured on this page.
-                  Connect a backend service to receive actual submissions.
-                </p>
-                <button onClick={() => setSubmitted(false)}>
-                  Submit Another Response
+            {status === "success" ? (
+              <div className="contact-success">
+                <span>✅</span>
+                <h3>Thank you!</h3>
+                <p>We received your request. Our team will contact you soon.</p>
+                <button
+                  type="button"
+                  className="contact-submit"
+                  onClick={() => setStatus("idle")}
+                >
+                  Send Another Request
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit}>
-
-                <div className="form-row">
-                  <div className="form-group">
-                    <label>Full Name *</label>
+              <form onSubmit={handleSubmit} noValidate>
+                <div className="contact-row">
+                  <div className="contact-field">
+                    <label htmlFor="name">FULL NAME *</label>
                     <input
-                      type="text"
+                      id="name"
                       name="name"
-                      placeholder="Enter your name"
-                      value={formData.name}
-                      onChange={handleChange}
-                      required
-                    />
-                  </div>
-
-                  <div className="form-group">
-                    <label>Email Address *</label>
-                    <input
-                      type="email"
-                      name="email"
-                      placeholder="Enter your email"
-                      value={formData.email}
-                      onChange={handleChange}
-                      required
-                    />
-                  </div>
-                </div>
-
-                <div className="form-row">
-                  <div className="form-group">
-                    <label>Phone Number *</label>
-                    <input
-                      type="tel"
-                      name="phone"
-                      placeholder="Enter phone number"
-                      value={formData.phone}
-                      onChange={handleChange}
-                      required
-                    />
-                  </div>
-
-                  <div className="form-group">
-                    <label>Restaurant Name *</label>
-                    <input
                       type="text"
-                      name="restaurant"
-                      placeholder="Restaurant name"
-                      value={formData.restaurant}
+                      placeholder="Enter your name"
+                      value={values.name}
                       onChange={handleChange}
-                      required
+                      className={field("name")}
                     />
+                    {errors.name && <span className="contact-error">{errors.name}</span>}
+                  </div>
+
+                  <div className="contact-field">
+                    <label htmlFor="email">EMAIL ADDRESS *</label>
+                    <input
+                      id="email"
+                      name="email"
+                      type="email"
+                      placeholder="Enter your email"
+                      value={values.email}
+                      onChange={handleChange}
+                      className={field("email")}
+                    />
+                    {errors.email && <span className="contact-error">{errors.email}</span>}
                   </div>
                 </div>
 
-                <div className="form-group">
-                  <label>Restaurant Type *</label>
+                <div className="contact-row">
+                  <div className="contact-field">
+                    <label htmlFor="phone">PHONE NUMBER *</label>
+                    <input
+                      id="phone"
+                      name="phone"
+                      type="tel"
+                      maxLength="10"
+                      placeholder="Enter phone number"
+                      value={values.phone}
+                      onChange={handleChange}
+                      className={field("phone")}
+                    />
+                    {errors.phone && <span className="contact-error">{errors.phone}</span>}
+                  </div>
+
+                  <div className="contact-field">
+                    <label htmlFor="restaurant">RESTAURANT NAME *</label>
+                    <input
+                      id="restaurant"
+                      name="restaurant"
+                      type="text"
+                      placeholder="Restaurant name"
+                      value={values.restaurant}
+                      onChange={handleChange}
+                      className={field("restaurant")}
+                    />
+                    {errors.restaurant && (
+                      <span className="contact-error">{errors.restaurant}</span>
+                    )}
+                  </div>
+                </div>
+
+                <div className="contact-field">
+                  <label htmlFor="type">RESTAURANT TYPE *</label>
                   <select
-                    name="restaurantType"
-                    value={formData.restaurantType}
+                    id="type"
+                    name="type"
+                    value={values.type}
                     onChange={handleChange}
-                    required
+                    className={field("type")}
                   >
                     <option value="">Select Restaurant Type</option>
-                    <option value="Cafe">Cafe</option>
-                    <option value="QSR">Quick Service Restaurant</option>
-                    <option value="Casual Dining">Casual Dining</option>
-                    <option value="Fine Dining">Fine Dining</option>
-                    <option value="Cloud Kitchen">Cloud Kitchen</option>
-                    <option value="Hotel">Hotel</option>
-                    <option value="Other">Other</option>
+                    {restaurantTypes.map((t) => (
+                      <option key={t} value={t}>
+                        {t}
+                      </option>
+                    ))}
                   </select>
+                  {errors.type && <span className="contact-error">{errors.type}</span>}
                 </div>
 
-                <div className="form-group">
-                  <label>Message</label>
+                <div className="contact-field">
+                  <label htmlFor="message">MESSAGE</label>
                   <textarea
+                    id="message"
                     name="message"
-                    placeholder="Tell us about your requirements..."
                     rows="4"
-                    value={formData.message}
+                    placeholder="Tell us about your requirements..."
+                    value={values.message}
                     onChange={handleChange}
+                    className="contact-input"
                   />
                 </div>
 
-                <button type="submit" className="contact-submit">
-                  Request Free Demo →
+                <button
+                  type="submit"
+                  className="contact-submit"
+                  disabled={status === "sending"}
+                >
+                  {status === "sending" ? "Sending..." : "Request Free Demo →"}
                 </button>
 
+                {status === "error" && (
+                  <p className="contact-fail">
+                    ❌ Something went wrong. Please try again.
+                  </p>
+                )}
               </form>
             )}
           </div>
-
         </div>
       </section>
-
-      <CTA />
     </>
   );
 }

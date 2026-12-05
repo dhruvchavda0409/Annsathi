@@ -40,6 +40,31 @@ const modules = [
 const weekDays = ["M", "T", "W", "T", "F", "S", "S"];
 const weekHeights = [45, 70, 55, 90, 65, 100, 78];
 
+const facts = [
+  { value: "5", label: "Role-based modules" },
+  { value: "GST", label: "Ready billing" },
+  { value: "UPI", label: "QR payments" },
+  { value: "Live", label: "Kitchen display" },
+];
+
+const steps = [
+  {
+    icon: "📱",
+    title: "Guest scans & orders",
+    text: "Customers scan the table QR, browse the menu and place the order from their phone.",
+  },
+  {
+    icon: "👨‍🍳",
+    title: "Kitchen gets it live",
+    text: "The order reaches the chef screen instantly. Waiters get an alert when food is ready.",
+  },
+  {
+    icon: "🧾",
+    title: "Bill, pay, report",
+    text: "Generate GST bill, take UPI payment and see sales reports in real time.",
+  },
+];
+
 function Home() {
   return (
     <>
@@ -54,7 +79,7 @@ function Home() {
             <h1>
               Run Your Restaurant
               <br />
-              <span>Smarter with Annasathi.</span>
+              <span>Smarter with AnnSathi.</span>
             </h1>
 
             <p>
@@ -63,13 +88,13 @@ function Home() {
             </p>
 
             <div className="hero-buttons">
-              <Link to="/modules" className="btn btn-primary">
-                Explore Modules →
+              <Link to="/contact" className="btn btn-primary">
+                Book Free Demo →
               </Link>
 
-              <a href="#features" className="btn btn-outline">
-                Discover Features
-              </a>
+              <Link to="/modules" className="btn btn-outline">
+                Explore Modules
+              </Link>
             </div>
 
             <div className="hero-trust">
@@ -124,7 +149,7 @@ function Home() {
 
               <div className="dashboard-bottom">
                 <span>🟢 All Systems Running</span>
-                <span>Powered by Annasathi</span>
+                <span>Powered by AnnSathi</span>
               </div>
             </div>
 
@@ -147,8 +172,48 @@ function Home() {
         </div>
       </section>
 
+      {/* FACT STRIP */}
+      <section className="home-strip">
+        <div className="container strip-grid">
+          {facts.map((f) => (
+            <div className="strip-item" key={f.label}>
+              <b>{f.value}</b>
+              <span>{f.label}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* FEATURES (bento, id="features" is inside Features.jsx) */}
       <Features />
+
+      {/* HOW IT WORKS */}
+      <section className="section home-hiw" id="how">
+        <div className="container">
+          <div className="section-heading">
+            <span className="section-label">HOW IT WORKS</span>
+            <h2>From table to bill in 3 simple steps</h2>
+            <p>No paper slips, no confusion, no waiting.</p>
+          </div>
+
+          <div className="hiw-grid">
+            {steps.map((s, i) => (
+              <div className="hiw-card" key={s.title}>
+                <span className="hiw-number">{i + 1}</span>
+                <div className="hiw-icon">{s.icon}</div>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="hiw-action">
+            <Link to="/how-it-works" className="btn btn-outline">
+              See Full Walkthrough →
+            </Link>
+          </div>
+        </div>
+      </section>
 
       {/* ABOUT */}
       <section className="section home-about" id="about">
@@ -160,7 +225,7 @@ function Home() {
           </div>
 
           <div className="about-content">
-            <span className="section-label">ABOUT ANNASATHI</span>
+            <span className="section-label">ABOUT ANNSATHI</span>
 
             <h2>
               One Platform.
@@ -169,7 +234,7 @@ function Home() {
             </h2>
 
             <p>
-              Annasathi is a complete restaurant management platform designed to
+              AnnSathi is a complete restaurant management platform designed to
               simplify restaurant operations. It brings customers, managers,
               chefs, waiters and administrators together.
             </p>
@@ -181,8 +246,8 @@ function Home() {
               <li>✓ Smarter business decisions</li>
             </ul>
 
-            <Link to="/modules" className="btn btn-primary">
-              Discover Annasathi →
+            <Link to="/about" className="btn btn-primary">
+              Discover AnnSathi →
             </Link>
           </div>
         </div>

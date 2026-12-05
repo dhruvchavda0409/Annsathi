@@ -93,4 +93,14 @@
     display: flex;
   }
 }
-    
+
+.brand-text {
+  color: var(--ink, #0f172a);
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.brand-text span {
+  color: var(--brand, #e11d48);
+}

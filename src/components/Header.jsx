@@ -13,11 +13,13 @@ function Header() {
       <div className="nav-container">
         <Link to="/" className="brand" onClick={closeMenu}>
           {logoFailed ? (
-            <span className="brand-text">Annasathi</span>
+            <span className="brand-text">
+              Ann<span>Sathi</span>
+            </span>
           ) : (
             <img
               src="/images/annasathi-logo.png"
-              alt="Annasathi Logo"
+              alt="AnnSathi Logo"
               onError={() => setLogoFailed(true)}
             />
           )}
@@ -35,7 +37,8 @@ function Header() {
         <nav className={`nav-links ${menuOpen ? "active" : ""}`}>
           <NavLink to="/" end onClick={closeMenu}>Home</NavLink>
           <NavLink to="/modules" onClick={closeMenu}>Modules</NavLink>
-          <Link to="/#features" onClick={closeMenu}>Features</Link>
+          <NavLink to="/features" onClick={closeMenu}>Features</NavLink>
+          <NavLink to="/roles" onClick={closeMenu}>Roles</NavLink>
           <NavLink to="/about" onClick={closeMenu}>About</NavLink>
           <NavLink to="/contact" onClick={closeMenu}>Contact</NavLink>
 
