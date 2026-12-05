@@ -109,7 +109,7 @@ function Contact() {
               <span className="contact-card-icon">📞</span>
               <div>
                 <h3>Phone & Support</h3>
-                <p>+91 98765 43210</p>
+                <p>+91 12345 67890</p>
                 <small>Mon–Sat, 9 AM–9 PM IST</small>
               </div>
             </div>

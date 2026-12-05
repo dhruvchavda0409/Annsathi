@@ -1,9 +1,10 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import Logo from "./Logo";
 import "./Footer.css";
 
 /* ---- Yahan apni asli details daalo ---- */
-const PHONE = "+91 98765 43210";
+const PHONE = "+91 1234567890";
 const EMAIL = "contact@annsathi.com";
 
 const socials = [
@@ -26,17 +27,6 @@ const socials = [
         <rect x="3" y="3" width="18" height="18" rx="5" />
         <circle cx="12" cy="12" r="4" />
         <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-      </svg>
-    ),
-  },
-  {
-    name: "youtube",
-    label: "YouTube",
-    href: "https://www.youtube.com",
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <rect x="2" y="5" width="20" height="14" rx="4.5" />
-        <path d="M10 9l5 3-5 3z" fill="currentColor" />
       </svg>
     ),
   },
@@ -64,9 +54,7 @@ function Footer() {
     <footer className="site-footer">
       <div className="footer-content">
         <div className="footer-brand">
-          <h2 className="footer-name">
-            Ann<span>Sathi</span>
-          </h2>
+          <Logo dark size={46} showTagline={false} />
           <p>
             Smart restaurant management for better operations and business
             growth.

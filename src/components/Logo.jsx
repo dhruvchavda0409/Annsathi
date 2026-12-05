@@ -1,22 +1,28 @@
 import React from "react";
 import "./Logo.css";
 
-function Logo({ size = 44, showTagline = true }) {
+function Logo({ size = 44, showTagline = true, dark = false }) {
   return (
-    <div className="logo">
-      <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden="true">
+    <div className={`logo ${dark ? "logo--dark" : ""}`}>
+      <svg width={size} height={size} viewBox="0 0 96 96" aria-hidden="true">
         <defs>
           <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#e11d48" />
-            <stop offset="1" stopColor="#f97316" />
+            <stop offset="0" stopColor="#f97316" />
+            <stop offset="1" stopColor="#e11d48" />
           </linearGradient>
         </defs>
-        <rect width="64" height="64" rx="17" fill="url(#logoGrad)" />
-        <path d="M13 31H51C51 43 43 51 32 51C21 51 13 43 13 31Z" fill="#fff" />
-        <rect x="23" y="52.5" width="18" height="3.2" rx="1.6" fill="#fff" opacity="0.92" />
-        <path d="M21 26C18 22 24 19 21 14" stroke="#fff" strokeWidth="3" strokeLinecap="round" fill="none" />
-        <path d="M43 26C40 22 46 19 43 14" stroke="#fff" strokeWidth="3" strokeLinecap="round" fill="none" />
-        <path d="M32 26C26.5 21.5 26 17.2 29.2 15.6C31 14.8 32 15.9 32 17C32 15.9 33 14.8 34.8 15.6C38 17.2 37.5 21.5 32 26Z" fill="#fff" />
+        <rect x="4" y="4" width="88" height="88" rx="24" fill="url(#logoGrad)" />
+        <circle cx="48" cy="29" r="4" fill="#fff" />
+        <path d="M20 62 A28 28 0 0 1 76 62 Z" fill="#fff" />
+        <rect x="14" y="66" width="68" height="6" rx="3" fill="#fff" />
+        <path
+          d="M38 53 L45 60 L58 46"
+          fill="none"
+          stroke="#e11d48"
+          strokeWidth="4.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
       </svg>
 
       <div className="logo-text">

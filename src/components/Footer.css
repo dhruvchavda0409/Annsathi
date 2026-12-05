@@ -14,20 +14,10 @@
 }
 
 /* ===== BRAND ===== */
-.footer-name {
-  font-size: 26px;
-  font-weight: 800;
-  letter-spacing: -0.5px;
-  color: #fff;
+/* Naam ke colors Logo.css ke .logo--dark se aate hain */
+.footer-brand .logo {
+  display: inline-flex;
 }
-
-.footer-name span {
-  color: var(--brand-border, #fecdd3);
-}
-
-/* Logo component use karte ho to (dark background par naam white) */
-.footer-logo .logo-name { color: #fff; }
-.footer-logo .logo-name span { color: var(--brand-border, #fecdd3); }
 
 .footer-brand p {
   color: #94a3b8;
@@ -83,7 +73,6 @@
 
 .footer-socials .social-linkedin:hover  { background: #0a66c2; }
 .footer-socials .social-facebook:hover  { background: #1877f2; }
-.footer-socials .social-youtube:hover   { background: #ff0000; }
 .footer-socials .social-instagram:hover {
   background: linear-gradient(45deg, #f9ce34, #ee2a7b, #6228d7);
 }
@@ -164,7 +153,7 @@
     margin-right: auto;
   }
 
-  .footer-logo .logo,
+  .footer-brand .logo,
   .footer-socials {
     justify-content: center;
   }
