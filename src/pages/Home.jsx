@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import CTA from "../components/CTA";
-import Features from "./Features";
+import FeaturesPage from "./FeaturesPage";
 import "../styles/pages/Home.css";
 
 const modules = [
@@ -185,7 +185,7 @@ function Home() {
       </section>
 
       {/* FEATURES (bento, id="features" is inside Features.jsx) */}
-      <Features />
+      <FeaturesPage />
 
       {/* HOW IT WORKS */}
       <section className="section home-hiw" id="how">
