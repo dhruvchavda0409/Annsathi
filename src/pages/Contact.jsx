@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import "../styles/pages/Contact.css";
 
-// Manager ka WhatsApp number: country code ke saath, + aur space ke bina (India = 91)
+// Manager's WhatsApp number: with country code, without + or spaces (India = 91)
 const MANAGER_WHATSAPP = "918320912746";
 
 const initialValues = {
@@ -54,7 +54,7 @@ function Contact() {
     if (Object.keys(found).length > 0) return;
 
     try {
-      // Manager ko WhatsApp par aisa message jayega
+      // The manager receives this message on WhatsApp
       const text =
         `*New Demo Request - AnnSathi*\n\n` +
         `*Name:* ${values.name}\n` +
@@ -67,12 +67,12 @@ function Contact() {
       const phoneDigits = MANAGER_WHATSAPP.replace(/\D/g, "");
       const url = `https://api.whatsapp.com/send?phone=${phoneDigits}&text=${encodeURIComponent(text)}`;
 
-      // Naye tab mein WhatsApp khulta hai (noopener use NAHI karna, warna null aata hai)
+      // WhatsApp opens in a new tab (do NOT use noopener here, it returns null)
       const win = window.open(url, "_blank");
       if (win) {
         win.opener = null;
       } else {
-        // Popup block hua to hi same tab mein kholo
+        // If the popup is blocked, open in the same tab
         window.location.href = url;
       }
 
@@ -87,7 +87,7 @@ function Contact() {
 
   return (
     <>
-      {/* HERO (Home / About jaisa) */}
+      {/* HERO (same style as Home / About) */}
       <section className="page-hero">
         <span className="section-label">GET IN TOUCH</span>
         <h1>
@@ -165,8 +165,8 @@ function Contact() {
                 <span>✅</span>
                 <h3>Thank you!</h3>
                 <p>
-                  WhatsApp mein aapka message ready hai. Please <b>Send</b> button
-                  dabayein, uske baad hamari team aapko jaldi contact karegi.
+                  Your message is ready in WhatsApp. Please tap <b>Send</b> to
+                  submit it, and our team will contact you shortly.
                 </p>
                 <button
                   type="button"
