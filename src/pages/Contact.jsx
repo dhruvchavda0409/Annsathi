@@ -1,8 +1,8 @@
 import React, { useState } from "react";
 import "../styles/pages/Contact.css";
 
-// Optional: Formspree URL yahan daalo (https://formspree.io), warna form sirf test mode mein chalega
-const FORM_ENDPOINT = "";
+// Manager ka WhatsApp number: country code ke saath, + aur space ke bina (India = 91)
+const MANAGER_WHATSAPP = "918320912746";
 
 const initialValues = {
   name: "",
@@ -36,7 +36,7 @@ function validate(v) {
 function Contact() {
   const [values, setValues] = useState(initialValues);
   const [errors, setErrors] = useState({});
-  const [status, setStatus] = useState("idle"); // idle | sending | success | error
+  const [status, setStatus] = useState("idle"); // idle | success | error
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -46,29 +46,34 @@ function Contact() {
     if (errors[name]) setErrors({ ...errors, [name]: "" });
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
 
     const found = validate(values);
     setErrors(found);
     if (Object.keys(found).length > 0) return;
 
-    setStatus("sending");
-
     try {
-      if (FORM_ENDPOINT) {
-        const res = await fetch(FORM_ENDPOINT, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json",
-          },
-          body: JSON.stringify(values),
-        });
-        if (!res.ok) throw new Error("Request failed");
+      // Manager ko WhatsApp par aisa message jayega
+      const text =
+        `*New Demo Request - AnnSathi*\n\n` +
+        `*Name:* ${values.name}\n` +
+        `*Email:* ${values.email}\n` +
+        `*Phone:* ${values.phone}\n` +
+        `*Restaurant:* ${values.restaurant}\n` +
+        `*Type:* ${values.type}\n` +
+        `*Message:* ${values.message || "-"}`;
+
+      const phoneDigits = MANAGER_WHATSAPP.replace(/\D/g, "");
+      const url = `https://api.whatsapp.com/send?phone=${phoneDigits}&text=${encodeURIComponent(text)}`;
+
+      // Naye tab mein WhatsApp khulta hai (noopener use NAHI karna, warna null aata hai)
+      const win = window.open(url, "_blank");
+      if (win) {
+        win.opener = null;
       } else {
-        await new Promise((resolve) => setTimeout(resolve, 800));
-        console.log("Demo request:", values);
+        // Popup block hua to hi same tab mein kholo
+        window.location.href = url;
       }
 
       setStatus("success");
@@ -109,7 +114,7 @@ function Contact() {
               <span className="contact-card-icon">📞</span>
               <div>
                 <h3>Phone & Support</h3>
-                <p>+91 12345 67890</p>
+                <p>+91 83209 12746</p>
                 <small>Mon–Sat, 9 AM–9 PM IST</small>
               </div>
             </div>
@@ -129,7 +134,7 @@ function Contact() {
                 <h3>WhatsApp Support</h3>
                 <p>Chat with our expert</p>
                 <a
-                  href="https://wa.me/919876543210"
+                  href={`https://api.whatsapp.com/send?phone=${MANAGER_WHATSAPP}`}
                   target="_blank"
                   rel="noreferrer"
                 >
@@ -159,7 +164,10 @@ function Contact() {
               <div className="contact-success">
                 <span>✅</span>
                 <h3>Thank you!</h3>
-                <p>We received your request. Our team will contact you soon.</p>
+                <p>
+                  WhatsApp mein aapka message ready hai. Please <b>Send</b> button
+                  dabayein, uske baad hamari team aapko jaldi contact karegi.
+                </p>
                 <button
                   type="button"
                   className="contact-submit"
@@ -265,12 +273,8 @@ function Contact() {
                   />
                 </div>
 
-                <button
-                  type="submit"
-                  className="contact-submit"
-                  disabled={status === "sending"}
-                >
-                  {status === "sending" ? "Sending..." : "Request Free Demo →"}
+                <button type="submit" className="contact-submit">
+                  Request Free Demo →
                 </button>
 
                 {status === "error" && (

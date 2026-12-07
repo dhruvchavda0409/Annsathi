@@ -10,7 +10,7 @@ function CTA() {
           <h2>
             Ready to run your restaurant <span>smarter?</span>
           </h2>
-          <p>Join Annasathi and manage everything from one platform.</p>
+          <p>Join Annsathi and manage everything from one platform.</p>
         </div>
         <Link to="/contact" className="btn cta-button">
           Contact Us →
