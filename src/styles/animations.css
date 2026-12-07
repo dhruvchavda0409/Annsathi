@@ -1,0 +1,55 @@
+/* =====================================================
+   SITE ANIMATION: Home page jaisa (blur + upar uthna)
+   ===================================================== */
+
+@keyframes siteRise {
+  from { opacity: 0; transform: translateY(34px); filter: blur(6px); }
+  to   { opacity: 1; transform: none; filter: blur(0); }
+}
+
+/* ---------- 1) HAR PAGE KA HERO ---------- */
+.page-hero > *,
+.modules-hero .container > * {
+  animation: siteRise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 110ms);
+}
+
+.page-hero > *:nth-child(1),
+.modules-hero .container > *:nth-child(1) { --i: 0; }
+.page-hero > *:nth-child(2),
+.modules-hero .container > *:nth-child(2) { --i: 1; }
+.page-hero > *:nth-child(3),
+.modules-hero .container > *:nth-child(3) { --i: 2; }
+.page-hero > *:nth-child(4),
+.modules-hero .container > *:nth-child(4) { --i: 3; }
+
+/* ---------- 2) SCROLL PAR (SiteAnimations.jsx classes lagata hai) ---------- */
+.rv {
+  opacity: 0;
+  transform: translateY(34px);
+  filter: blur(6px);
+  transition: none !important;
+}
+
+.rv.in-view {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  animation: siteRise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  animation-delay: var(--rv-delay, 0ms);
+}
+
+/* ---------- intro chal raha ho to animation ruki rahe ---------- */
+html.intro-playing .page-hero > *,
+html.intro-playing .modules-hero .container > *,
+html.intro-playing .rv.in-view {
+  animation-play-state: paused;
+}
+
+/* ---------- "reduce motion" on ho to band ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .page-hero > *,
+  .modules-hero .container > * {
+    animation: none;
+  }
+}

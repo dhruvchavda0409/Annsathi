@@ -11,6 +11,7 @@ import TopStrip from "./components/TopStrip";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import ScrollToTop from "./components/ScrollToTop";
+import PageTransition from "./components/PageTransition";
 
 import Home from "./pages/Home";
 import Modules from "./pages/Modules";
@@ -34,7 +35,7 @@ import "./App.css";
 
 /* ---- TEMPORARY DEBUG: kaam hone ke baad ye block hata do ---- */
 const check = {
-  Intro, TopStrip, Header, Footer, ScrollToTop,
+  Intro, TopStrip, Header, Footer, ScrollToTop, PageTransition,
   Home, Modules, About, Faqs, Contact, Gallery, HowItWorks,
   FeaturesPage, RolesPage,
   CustomerModule, ManagerModule, ChefModule, AdminModule, WaiterModule,
@@ -70,28 +71,30 @@ function App() {
         <Header />
 
         <main>
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/modules" element={<Modules />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/faqs" element={<Faqs />} />
-            <Route path="/contact" element={<Contact />} />
-            <Route path="/gallery" element={<Gallery />} />
-            <Route path="/how-it-works" element={<HowItWorks />} />
-            <Route path="/features" element={<FeaturesPage />} />
-            <Route path="/roles" element={<RolesPage />} />
+          <PageTransition>
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/modules" element={<Modules />} />
+              <Route path="/about" element={<About />} />
+              <Route path="/faqs" element={<Faqs />} />
+              <Route path="/contact" element={<Contact />} />
+              <Route path="/gallery" element={<Gallery />} />
+              <Route path="/how-it-works" element={<HowItWorks />} />
+              <Route path="/features" element={<FeaturesPage />} />
+              <Route path="/roles" element={<RolesPage />} />
 
-            <Route path="/modules/customer" element={<CustomerModule />} />
-            <Route path="/modules/manager" element={<ManagerModule />} />
-            <Route path="/modules/chef" element={<ChefModule />} />
-            <Route path="/modules/admin" element={<AdminModule />} />
-            <Route path="/modules/waiter" element={<WaiterModule />} />
+              <Route path="/modules/customer" element={<CustomerModule />} />
+              <Route path="/modules/manager" element={<ManagerModule />} />
+              <Route path="/modules/chef" element={<ChefModule />} />
+              <Route path="/modules/admin" element={<AdminModule />} />
+              <Route path="/modules/waiter" element={<WaiterModule />} />
 
-            <Route path="/privacy" element={<Privacy />} />
-            <Route path="/terms" element={<Terms />} />
+              <Route path="/privacy" element={<Privacy />} />
+              <Route path="/terms" element={<Terms />} />
 
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </PageTransition>
         </main>
 
         <Footer />
