@@ -50,7 +50,7 @@ function Modules() {
     <div className="modules-page">
       <section className="modules-hero">
         <div className="container">
-          <span className="section-label">ANNASATHI ECOSYSTEM</span>
+          <span className="section-label">ANNSATHI ECOSYSTEM</span>
 
           <h1>
             Powerful Modules for

@@ -4,11 +4,11 @@ import "./Faqs.css";
 
 const faqs = [
   {
-    q: "What is Annasathi?",
-    a: "Annasathi is a smart restaurant management system that connects customers, waiters, chefs, managers and admins on one platform.",
+    q: "What is Annsathi?",
+    a: "Annsathi is a smart restaurant management system that connects customers, waiters, chefs, managers and admins on one platform.",
   },
   {
-    q: "Who can use Annasathi?",
+    q: "Who can use Annsathi?",
     a: "Any restaurant, cafe or food outlet can use it. Each role (customer, waiter, chef, manager, admin) gets its own module.",
   },
   {
@@ -44,7 +44,7 @@ function Faqs() {
         <h1>
           Frequently Asked <span>Questions</span>
         </h1>
-        <p>Quick answers to the most common questions about Annasathi.</p>
+        <p>Quick answers to the most common questions about Annsathi.</p>
       </section>
 
       <section className="page-section">

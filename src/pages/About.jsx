@@ -45,10 +45,10 @@ function About() {
     <>
       <section className="page-hero">
         <h1>
-          About <span>Annasathi</span>
+          About <span>Annsathi</span>
         </h1>
         <p>
-          Annasathi is a smart restaurant management system that connects every
+          Annsathi is a smart restaurant management system that connects every
           person in a restaurant, from the customer to the owner, on one simple
           platform.
         </p>
@@ -137,7 +137,7 @@ function About() {
 
       <section className="page-section">
         <div className="page-container about-cta">
-          <h2>Ready to see Annasathi in action?</h2>
+          <h2>Ready to see Annsathi in action?</h2>
           <p>Explore the modules or get in touch with our team.</p>
           <div className="about-cta-buttons">
             <Link to="/modules" className="app-btn">

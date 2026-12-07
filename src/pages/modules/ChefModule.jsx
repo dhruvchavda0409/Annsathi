@@ -1,84 +1,88 @@
 import React from "react";
-import { Link } from "react-router-dom";
-import "./ChefModule.css";
+import ModulePage from "../../components/ModulePage";
 
-const features = [
-  { icon: "🖥️", title: "Kitchen Display", text: "See all incoming orders on one screen, with no paper slips." },
-  { icon: "📋", title: "Order Queue", text: "Orders are lined up in the order they arrive, so nothing is missed." },
-  { icon: "🔥", title: "Food Preparation", text: "Mark each dish as preparing so the waiter knows the progress." },
-  { icon: "✅", title: "Order Completion", text: "Mark orders ready and notify the waiter instantly." },
-  { icon: "📝", title: "Special Instructions", text: "See customer notes like less spicy or no onion." },
-  { icon: "🚫", title: "Item Availability", text: "Mark a dish as sold out so customers cannot order it." },
+const actions = [
+  { icon: "🖥️", title: "Kitchen display", text: "All incoming orders on one screen, with no paper slips and no shouting." },
+  { icon: "📋", title: "Order queue", text: "Orders line up in the order they arrive, so nothing is missed or delayed." },
+  { icon: "📝", title: "Read special notes", text: "See guest notes like less spicy, no onion or allergy, right on the order." },
+  { icon: "🔥", title: "Start preparing", text: "Mark a dish as preparing so the waiter knows the progress." },
+  { icon: "⏱️", title: "Watch timers", text: "Every order has a timer, so late orders stand out immediately." },
+  { icon: "✅", title: "Mark ready", text: "One tap marks the order ready and alerts the waiter." },
+  { icon: "🚫", title: "Sold-out control", text: "Mark a dish unavailable so guests cannot order it." },
+  { icon: "📦", title: "Report low stock", text: "Tell the manager when an ingredient is about to run out." },
 ];
 
-const statuses = [
-  { label: "New", text: "Order arrives in the kitchen." },
-  { label: "Preparing", text: "Chef starts cooking." },
-  { label: "Ready", text: "Dish is ready to serve." },
-  { label: "Served", text: "Waiter delivers it to the table." },
+const journey = [
+  { title: "Order arrives", text: "A new order appears on the screen." },
+  { title: "Check notes", text: "Read special instructions." },
+  { title: "Start cooking", text: "Mark the dish as preparing." },
+  { title: "Track timer", text: "Keep an eye on waiting time." },
+  { title: "Mark ready", text: "Tap once when the dish is ready." },
+  { title: "Pick up", text: "The waiter takes it to the table." },
 ];
+
+const benefits = [
+  "No lost or unreadable paper slips",
+  "Fewer wrong dishes, because notes are clear",
+  "Faster kitchen with fewer interruptions",
+  "Waiters know instantly when food is ready",
+];
+
+const screen = (
+  <>
+    <div className="cm-screen-head">
+      <b>Kitchen Display</b>
+      <small>3 active orders</small>
+    </div>
+
+    <div className="mk-kot hot">
+      <div className="mk-kot-head">
+        <span>#108 • T-03</span>
+        <span className="mk-timer">06:12</span>
+      </div>
+      <ul>
+        <li><span>1x Butter Paneer (Extra Spicy)</span><span>Cooking</span></li>
+        <li><span>2x Tandoori Roti</span><span>Ready</span></li>
+      </ul>
+    </div>
+
+    <div className="mk-kot">
+      <div className="mk-kot-head">
+        <span>#109 • T-07</span>
+        <span className="mk-timer ok">02:40</span>
+      </div>
+      <ul>
+        <li><span>2x Veg Biryani</span><span>Cooking</span></li>
+        <li><span>1x Raita</span><span>Ready</span></li>
+      </ul>
+    </div>
+
+    <div className="cm-btns">
+      <span className="cm-btn">Sold Out</span>
+      <span className="cm-btn cm-btn-primary">Mark Ready</span>
+    </div>
+  </>
+);
 
 function ChefModule() {
   return (
-    <>
-      <section className="page-hero">
-        <h1>
-          Chef <span>Module</span>
-        </h1>
-        <p>
-          Helps the kitchen manage orders, prepare food on time and keep the
-          waiter updated.
-        </p>
-      </section>
-
-      <section className="page-section">
-        <div className="page-container">
-          <div className="section-heading">
-            <h2>What the Chef Can Do</h2>
-            <p>A smooth kitchen from first order to last.</p>
-          </div>
-
-          <div className="app-grid">
-            {features.map((item) => (
-              <div className="common-card chef-card" key={item.title}>
-                <span className="chef-icon">{item.icon}</span>
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="page-section chef-status-section">
-        <div className="page-container">
-          <div className="section-heading">
-            <h2>Order Status Flow</h2>
-            <p>Every order moves through four simple stages.</p>
-          </div>
-
-          <ol className="chef-status">
-            {statuses.map((s, i) => (
-              <li key={s.label}>
-                <span className="chef-number">{i + 1}</span>
-                <h3>{s.label}</h3>
-                <p>{s.text}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      <section className="page-section">
-        <div className="page-container chef-cta">
-          <h2>Explore other modules</h2>
-          <p>See how the chef works with the waiter, manager and customer.</p>
-          <Link to="/modules" className="app-btn">
-            ← Back to All Modules
-          </Link>
-        </div>
-      </section>
-    </>
+    <ModulePage
+      label="CHEF MODULE"
+      title={<>What a <span>chef</span> can do</>}
+      intro="Manage kitchen orders, prepare food on time and keep the waiter updated, all on one screen."
+      actionsTitle="Everything a chef can do"
+      actionsSub="A smooth kitchen from the first order to the last."
+      actions={actions}
+      screen={screen}
+      journeyTitle="An order in the kitchen"
+      journeySub="From the moment it arrives to the moment it is served."
+      journey={journey}
+      whyTitle="A calmer, faster kitchen"
+      benefits={benefits}
+      ctaTitle="See the kitchen display live"
+      ctaText="Book a free 15-minute demo and watch an order move through the kitchen."
+      backText="See how the chef works together with the waiter, customer, manager and admin."
+    />
   );
 }
 

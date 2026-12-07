@@ -1,79 +1,84 @@
 import React from "react";
-import { Link } from "react-router-dom";
-import "./AdminModule.css";
+import ModulePage from "../../components/ModulePage";
 
-const features = [
-  { icon: "📊", title: "Dashboard", text: "See sales, orders and staff activity of the whole restaurant in one place." },
-  { icon: "👥", title: "User Management", text: "Add, edit or remove staff accounts for managers, chefs and waiters." },
-  { icon: "🍽️", title: "Menu Management", text: "Create categories, add dishes, set prices and mark items available or sold out." },
-  { icon: "🔐", title: "Roles & Permissions", text: "Control what each role can see and do inside the system." },
-  { icon: "📈", title: "Reports & Analytics", text: "Daily, weekly and monthly reports on revenue, popular dishes and peak hours." },
-  { icon: "⚙️", title: "System Settings", text: "Set restaurant details, tax, tables and payment options." },
+const actions = [
+  { icon: "🏢", title: "Branch management", text: "Add and manage every outlet from a single login." },
+  { icon: "👤", title: "User accounts", text: "Create, edit or remove accounts for managers, chefs and waiters." },
+  { icon: "🔐", title: "Roles & permissions", text: "Decide exactly what each role can see and do." },
+  { icon: "🍽️", title: "Menu & prices", text: "Add dishes, set prices, create categories and mark items available." },
+  { icon: "📱", title: "Tables & QR codes", text: "Set up tables and generate a QR code for each one." },
+  { icon: "⚙️", title: "Tax & payment settings", text: "Set GST, bill format and payment options for the restaurant." },
+  { icon: "📈", title: "Reports & analytics", text: "Compare branches with reports on revenue, dishes and peak hours." },
+  { icon: "🛠️", title: "System settings", text: "Control restaurant details and overall system preferences." },
 ];
 
-const steps = [
-  { title: "Login", text: "Admin signs in with a secure account." },
-  { title: "Set up", text: "Add menu items, tables and staff members." },
-  { title: "Monitor", text: "Track live orders and performance on the dashboard." },
-  { title: "Improve", text: "Use reports to make better business decisions." },
+const journey = [
+  { title: "Set up", text: "Add restaurant details and settings." },
+  { title: "Add branches", text: "Create each outlet in the system." },
+  { title: "Add staff", text: "Create accounts and assign roles." },
+  { title: "Build the menu", text: "Add dishes, categories and prices." },
+  { title: "Create QR codes", text: "Generate a QR for every table." },
+  { title: "Monitor", text: "Track performance and improve." },
 ];
+
+const benefits = [
+  "One login to control every branch",
+  "The right access for the right person",
+  "Menu and price changes reach all outlets at once",
+  "Clear reports to compare and grow",
+];
+
+const screen = (
+  <>
+    <div className="cm-screen-head">
+      <b>Admin Console</b>
+      <small>3 branches • 24 staff</small>
+    </div>
+
+    <div className="cm-item">
+      <span>📍 Ahmedabad (Main)</span>
+      <span className="mk-pill green">Active</span>
+    </div>
+    <div className="cm-item">
+      <span>📍 Surat Branch</span>
+      <span className="mk-pill green">Active</span>
+    </div>
+    <div className="cm-item">
+      <span>📍 Rajkot Branch</span>
+      <span className="mk-pill amber">Setting up</span>
+    </div>
+
+    <div className="mk-stats" style={{ marginTop: 12 }}>
+      <div className="mk-stat"><small>Staff accounts</small><b>24</b></div>
+      <div className="mk-stat"><small>Menu items</small><b>86</b></div>
+    </div>
+
+    <div className="cm-btns">
+      <span className="cm-btn">Roles</span>
+      <span className="cm-btn cm-btn-primary">+ Add Branch</span>
+    </div>
+  </>
+);
 
 function AdminModule() {
   return (
-    <>
-      <section className="page-hero">
-        <h1>Admin <span>Module</span></h1>
-        <p>
-          The control center of Annasathi. The admin manages staff, menu,
-          settings and reports for the entire restaurant.
-        </p>
-      </section>
-
-      <section className="page-section">
-        <div className="page-container">
-          <div className="section-heading">
-            <h2>What the Admin Can Do</h2>
-            <p>Everything needed to run the restaurant system smoothly.</p>
-          </div>
-
-          <div className="app-grid">
-            {features.map((item) => (
-              <div className="common-card admin-card" key={item.title}>
-                <span className="admin-icon">{item.icon}</span>
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="page-section admin-steps-section">
-        <div className="page-container">
-          <div className="section-heading">
-            <h2>How It Works for Admin</h2>
-          </div>
-
-          <div className="admin-steps">
-            {steps.map((s, i) => (
-              <div className="admin-step" key={s.title}>
-                <span className="admin-step-number">{i + 1}</span>
-                <h3>{s.title}</h3>
-                <p>{s.text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="page-section">
-        <div className="page-container admin-cta">
-          <h2>Explore other modules</h2>
-          <p>See how Customer, Waiter, Chef and Manager modules work together.</p>
-          <Link to="/modules" className="app-btn">← Back to All Modules</Link>
-        </div>
-      </section>
-    </>
+    <ModulePage
+      label="ADMIN MODULE"
+      title={<>What an <span>admin</span> can do</>}
+      intro="Control every branch, user and setting of the restaurant from one place."
+      actionsTitle="Everything an admin can do"
+      actionsSub="The control center of AnnSathi."
+      actions={actions}
+      screen={screen}
+      journeyTitle="Setting up with the admin"
+      journeySub="From the first setup to everyday monitoring."
+      journey={journey}
+      whyTitle="Stay in control as you grow"
+      benefits={benefits}
+      ctaTitle="See the admin console live"
+      ctaText="Book a free 15-minute demo and explore branches, roles and reports."
+      backText="See how the admin works together with the manager, chef, waiter and customer."
+    />
   );
 }
 

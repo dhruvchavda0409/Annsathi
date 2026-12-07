@@ -1,0 +1,362 @@
+/* ===== LAYOUT ===== */
+.cm-layout {
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr;
+  gap: 50px;
+  align-items: start;
+}
+
+.cm-heading h2 {
+  color: var(--ink, #0f172a);
+  font-size: clamp(26px, 3.4vw, 34px);
+  letter-spacing: -0.8px;
+  margin-bottom: 8px;
+}
+
+.cm-heading p {
+  color: var(--text, #475569);
+  margin-bottom: 26px;
+}
+
+/* ===== ACTION CARDS ===== */
+.cm-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.cm-card {
+  background: #fff;
+  border: 1px solid var(--line, #e2e8f0);
+  border-radius: 20px;
+  padding: 22px;
+  transition: 0.3s ease;
+}
+
+.cm-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--brand, #e11d48);
+  box-shadow: 0 18px 45px rgba(225, 29, 72, 0.16);
+}
+
+.cm-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  background: var(--brand-soft, #fff1f2);
+  border-radius: 14px;
+  font-size: 24px;
+  margin-bottom: 14px;
+}
+
+.cm-card h3 {
+  color: var(--ink, #0f172a);
+  font-size: 17px;
+  margin-bottom: 6px;
+}
+
+.cm-card p {
+  color: var(--text, #475569);
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+/* ===== PHONE MOCKUP ===== */
+.cm-phone-wrap {
+  position: sticky;
+  top: 110px;
+  display: flex;
+  justify-content: center;
+}
+
+.cm-phone {
+  position: relative;
+  width: 290px;
+  padding: 12px;
+  background: var(--ink, #0f172a);
+  border-radius: 40px;
+  box-shadow: 0 30px 70px rgba(15, 23, 42, 0.3);
+}
+
+.cm-notch {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90px;
+  height: 20px;
+  background: var(--ink, #0f172a);
+  border-radius: 0 0 14px 14px;
+  z-index: 2;
+}
+
+.cm-screen {
+  background: #fff;
+  border-radius: 30px;
+  padding: 34px 16px 18px;
+  min-height: 470px;
+  font-size: 12px;
+  color: var(--ink, #0f172a);
+}
+
+.cm-screen-head {
+  margin-bottom: 14px;
+}
+
+.cm-screen-head b {
+  display: block;
+  font-size: 15px;
+}
+
+.cm-screen-head small {
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.cm-status {
+  background: var(--brand-soft, #fff1f2);
+  border-radius: 14px;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+
+.cm-status-title {
+  display: block;
+  color: var(--brand-dark, #be123c);
+  font-weight: 800;
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+
+.cm-progress {
+  display: flex;
+  gap: 5px;
+}
+
+.cm-progress i {
+  flex: 1;
+  height: 6px;
+  border-radius: 6px;
+  background: var(--brand-border, #fecdd3);
+}
+
+.cm-progress i.done { background: var(--brand, #e11d48); }
+
+.cm-progress i.now {
+  background: linear-gradient(90deg, var(--brand, #e11d48), var(--brand-border, #fecdd3));
+}
+
+.cm-progress-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  font-size: 9px;
+  font-weight: 700;
+  color: #64748b;
+}
+
+.cm-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 9px 0;
+  border-bottom: 1px dashed #cbd5e1;
+}
+
+.cm-total {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0 4px;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.cm-btns {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.cm-btn {
+  flex: 1;
+  text-align: center;
+  padding: 10px 6px;
+  border-radius: 10px;
+  border: 1px solid var(--line, #e2e8f0);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.cm-btn-primary {
+  background: var(--brand, #e11d48);
+  border-color: var(--brand, #e11d48);
+  color: #fff;
+}
+
+/* ===== JOURNEY ===== */
+.cm-journey-section {
+  background: var(--brand-soft, #fff1f2);
+}
+
+.cm-journey {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 16px;
+}
+
+.cm-journey li {
+  position: relative;
+  background: #fff;
+  border: 1px solid var(--line, #e2e8f0);
+  border-radius: 18px;
+  padding: 30px 14px 20px;
+  text-align: center;
+  transition: 0.3s ease;
+}
+
+.cm-journey li:hover {
+  transform: translateY(-5px);
+  border-color: var(--brand, #e11d48);
+}
+
+.cm-step {
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--brand, #e11d48);
+  color: #fff;
+  font-weight: 800;
+  box-shadow: 0 6px 16px rgba(225, 29, 72, 0.4);
+}
+
+.cm-journey h3 {
+  color: var(--ink, #0f172a);
+  font-size: 16px;
+  margin-bottom: 6px;
+}
+
+.cm-journey p {
+  color: var(--text, #475569);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* ===== BENEFITS ===== */
+.cm-benefits {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.cm-benefits h2 {
+  color: var(--ink, #0f172a);
+  font-size: clamp(26px, 3.4vw, 34px);
+  letter-spacing: -0.8px;
+  line-height: 1.2;
+  margin: 12px 0 18px;
+}
+
+.cm-benefits li {
+  color: var(--ink, #0f172a);
+  font-weight: 600;
+  font-size: 15px;
+  margin: 12px 0;
+}
+
+.cm-cta-box {
+  background: linear-gradient(135deg, var(--brand, #e11d48), var(--brand-dark, #be123c));
+  border-radius: 24px;
+  padding: 34px;
+  box-shadow: 0 18px 45px rgba(225, 29, 72, 0.3);
+}
+
+.cm-cta-box h3 {
+  color: #fff;
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+
+.cm-cta-box p {
+  color: rgba(255, 255, 255, 0.92);
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+.cm-cta-box .btn-primary {
+  background: #fff;
+  color: var(--brand-dark, #be123c);
+}
+
+.cm-cta-box .btn-primary:hover {
+  background: var(--ink, #0f172a);
+  color: #fff;
+}
+
+/* ===== BACK ===== */
+.cm-back-section {
+  background: var(--bg, #f8fafc);
+}
+
+.cm-back {
+  text-align: center;
+}
+
+.cm-back h2 {
+  color: var(--ink, #0f172a);
+  margin-bottom: 8px;
+}
+
+.cm-back p {
+  color: var(--text, #475569);
+  margin-bottom: 22px;
+}
+
+.cm-back-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1000px) {
+  .cm-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .cm-phone-wrap {
+    position: static;
+  }
+
+  .cm-journey {
+    grid-template-columns: repeat(3, 1fr);
+    row-gap: 30px;
+  }
+}
+
+@media (max-width: 700px) {
+  .cm-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cm-benefits {
+    grid-template-columns: 1fr;
+  }
+
+  .cm-journey {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 420px) {
+  .cm-journey {
+    grid-template-columns: 1fr;
+  }
+}
