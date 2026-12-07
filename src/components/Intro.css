@@ -1,0 +1,170 @@
+/* scroll band jab tak intro chal raha ho */
+html.intro-playing,
+html.intro-playing body {
+  overflow: hidden;
+}
+
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+}
+
+.intro.opening {
+  pointer-events: none;
+}
+
+/* ===== do curtain panels ===== */
+.intro-panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  transition: transform 0.95s cubic-bezier(0.77, 0, 0.18, 1);
+}
+
+.intro-top {
+  top: 0;
+  background:
+    radial-gradient(700px 320px at 50% 100%, rgba(225, 29, 72, 0.38), transparent 70%),
+    #0f172a;
+}
+
+.intro-bottom {
+  bottom: 0;
+  background:
+    radial-gradient(700px 320px at 50% 0%, rgba(249, 115, 22, 0.3), transparent 70%),
+    #0f172a;
+}
+
+.intro.opening .intro-top {
+  transform: translateY(-100%);
+}
+
+.intro.opening .intro-bottom {
+  transform: translateY(100%);
+}
+
+/* ===== beech ka content ===== */
+.intro-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: #fff;
+  transition: opacity 0.4s ease, transform 0.7s ease;
+}
+
+.intro.opening .intro-center {
+  opacity: 0;
+  transform: scale(1.08);
+}
+
+.intro-logo {
+  width: 88px;
+  height: 88px;
+  filter: drop-shadow(0 14px 34px rgba(225, 29, 72, 0.55));
+  animation: introPop 0.75s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+
+.intro-bowl {
+  opacity: 0;
+  animation: introFade 0.5s 0.35s ease forwards;
+}
+
+.intro-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: introDraw 0.9s 0.7s ease forwards;
+}
+
+.intro-draw-2 {
+  animation-delay: 0.9s;
+}
+
+.intro-heart {
+  opacity: 0;
+  transform-origin: 32px 20px;
+  animation: introHeart 0.6s 1.15s cubic-bezier(0.2, 1.6, 0.4, 1) forwards;
+}
+
+/* naam ke letters */
+.intro-name {
+  display: flex;
+  font-size: clamp(36px, 7vw, 52px);
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  line-height: 1;
+}
+
+.intro-name span {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(26px);
+  animation: introLetter 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  animation-delay: calc(0.55s + var(--d));
+}
+
+.intro-name .brand {
+  color: #fb7185;
+}
+
+.intro-tag {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: #94a3b8;
+  opacity: 0;
+  animation: introFade 0.6s 1.1s ease forwards;
+}
+
+/* progress bar + counter */
+.intro-bar {
+  width: min(230px, 60vw);
+  height: 3px;
+  margin-top: 14px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.intro-bar i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #e11d48, #f97316);
+  transition: width 0.1s linear;
+}
+
+.intro-count {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #cbd5e1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ===== keyframes ===== */
+@keyframes introPop {
+  from { opacity: 0; transform: scale(0.4) rotate(-12deg); }
+  to   { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+@keyframes introDraw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes introFade {
+  to { opacity: 1; }
+}
+
+@keyframes introHeart {
+  from { opacity: 0; transform: scale(0.2); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes introLetter {
+  to { opacity: 1; transform: translateY(0); }
+}

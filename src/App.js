@@ -6,6 +6,7 @@ import {
   Navigate,
 } from "react-router-dom";
 
+import Intro from "./components/Intro";
 import TopStrip from "./components/TopStrip";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
@@ -33,9 +34,11 @@ import "./App.css";
 
 /* ---- TEMPORARY DEBUG: kaam hone ke baad ye block hata do ---- */
 const check = {
-  TopStrip, Header, Footer, ScrollToTop,
+  Intro, TopStrip, Header, Footer, ScrollToTop,
   Home, Modules, About, Faqs, Contact, Gallery, HowItWorks,
+  FeaturesPage, RolesPage,
   CustomerModule, ManagerModule, ChefModule, AdminModule, WaiterModule,
+  Privacy, Terms,
 };
 const broken = Object.entries(check)
   .filter(([, comp]) => typeof comp !== "function")
@@ -59,6 +62,7 @@ function App() {
 
   return (
     <BrowserRouter>
+      <Intro />
       <ScrollToTop />
 
       <div className="App">
