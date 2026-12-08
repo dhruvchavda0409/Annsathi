@@ -10,15 +10,26 @@
     />
 
     <meta name="theme-color" content="#e11d48" />
+    <link rel="canonical" href="https://annsathi.netlify.app/" />
 
     <!-- Share preview (WhatsApp, LinkedIn etc.) -->
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AnnSathi" />
+    <meta property="og:url" content="https://annsathi.netlify.app/" />
     <meta property="og:title" content="AnnSathi | Restaurant Management System" />
     <meta
       property="og:description"
       content="One platform for ordering, kitchen, billing and reports, built for Indian restaurants."
     />
-    <meta property="og:image" content="%PUBLIC_URL%/logo512.png" />
+    <meta property="og:image" content="https://annsathi.netlify.app/logo512.png" />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="AnnSathi | Restaurant Management System" />
+    <meta
+      name="twitter:description"
+      content="One platform for ordering, kitchen, billing and reports, built for Indian restaurants."
+    />
+    <meta name="twitter:image" content="https://annsathi.netlify.app/logo512.png" />
 
     <title>AnnSathi | Restaurant Management System</title>
 
@@ -31,14 +42,17 @@
   <body>
     <noscript>You need to enable JavaScript to run AnnSathi.</noscript>
     <div id="root"></div>
+
+    <!-- Netlify Forms: hidden form so Netlify can detect the fields at build time -->
     <form name="demo" data-netlify="true" netlify-honeypot="bot-field" hidden>
-  <input name="bot-field" />
-  <input name="name" />
-  <input name="email" />
-  <input name="phone" />
-  <input name="restaurant" />
-  <input name="type" />
-  <textarea name="message"></textarea>
-</form>
+      <input type="hidden" name="form-name" value="demo" />
+      <input name="bot-field" />
+      <input name="name" />
+      <input name="email" />
+      <input name="phone" />
+      <input name="restaurant" />
+      <input name="type" />
+      <textarea name="message"></textarea>
+    </form>
   </body>
 </html>

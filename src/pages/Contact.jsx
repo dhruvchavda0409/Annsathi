@@ -53,6 +53,16 @@ function Contact() {
     setErrors(found);
     if (Object.keys(found).length > 0) return;
 
+    // 1) Save the lead in Netlify Forms (runs in the background, does not block WhatsApp)
+    fetch("/", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({ "form-name": "demo", ...values }).toString(),
+    }).catch(() => {
+      /* ignore: the WhatsApp message still goes through */
+    });
+
+    // 2) Open WhatsApp with the message
     try {
       // The manager receives this message on WhatsApp
       const text =

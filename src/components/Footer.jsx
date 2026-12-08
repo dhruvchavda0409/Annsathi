@@ -4,7 +4,7 @@ import Logo from "./Logo";
 import "./Footer.css";
 
 /* ---- Yahan apni asli details daalo ---- */
-const PHONE = "+91 1234567890";
+const PHONE = "+91 83209 12746";
 const EMAIL = "contact@annsathi.com";
 
 const socials = [
@@ -126,7 +126,6 @@ function Footer() {
           ))}
         </span>
 
-        <span>Made with ❤️ in India</span>
       </div>
     </footer>
   );
