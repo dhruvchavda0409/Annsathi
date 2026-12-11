@@ -1,22 +1,28 @@
+/* ================= HEADER ================= */
 
 .site-header {
   width: 100%;
   position: sticky;
   top: 0;
   z-index: 1000;
-  background: #090909;
-  border-bottom: 1px solid #705519;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line, #e2e8f0);
 }
 
 .nav-container {
   width: 92%;
   max-width: 1200px;
-  min-height: 90px;
-  margin: auto;
+  min-height: 78px;
+  margin: 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 20px;
 }
+
+/* ================= LOGO ================= */
 
 .brand {
   display: flex;
@@ -25,73 +31,10 @@
 }
 
 .brand img {
-  width: 220px;
-  height: 85px;
+  width: 210px;
+  height: 70px;
   object-fit: contain;
   object-position: left center;
-}
-
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 25px;
-}
-
-.nav-links a {
-  color: white;
-  text-decoration: none;
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.nav-links a:hover,
-.nav-links a.active {
-  color: #e5b82e;
-}
-
-.nav-links .nav-cta {
-  padding: 13px 20px;
-  border-radius: 7px;
-  background: linear-gradient(135deg, #ffe28a, #d9a514);
-  color: #111;
-}
-
-.menu-toggle {
-  display: none;
-  background: none;
-  border: none;
-  color: #e5b82e;
-  font-size: 26px;
-}
-
-@media (max-width: 768px) {
-  .nav-container {
-    min-height: 75px;
-  }
-
-  .brand img {
-    width: 170px;
-    height: 68px;
-  }
-
-  .menu-toggle {
-    display: block;
-  }
-
-  .nav-links {
-    display: none;
-    position: absolute;
-    top: 75px;
-    left: 0;
-    width: 100%;
-    padding: 20px;
-    flex-direction: column;
-    background: #111;
-  }
-
-  .nav-links.active {
-    display: flex;
-  }
 }
 
 .brand-text {
@@ -103,4 +46,319 @@
 
 .brand-text span {
   color: var(--brand, #e11d48);
+}
+
+/* ================= NAV LINKS ================= */
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.nav-links a {
+  position: relative;
+  color: var(--text, #475569);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--brand, #e11d48);
+}
+
+/* active page ke neeche chhoti rose line (sirf laptop par) */
+.nav-links > a:not(.nav-cta)::after,
+.nav-drop-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -8px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--brand, #e11d48);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.25s ease;
+}
+
+.nav-links > a.active:not(.nav-cta)::after,
+.nav-drop-link.active::after {
+  transform: scaleX(1);
+}
+
+/* "Get Started" button */
+.nav-links .nav-cta {
+  padding: 13px 22px;
+  border-radius: 999px;
+  background: var(--brand, #e11d48);
+  color: #fff;
+  font-weight: 800;
+  box-shadow: 0 10px 26px rgba(225, 29, 72, 0.35);
+  transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.nav-links .nav-cta:hover {
+  background: var(--brand-dark, #be123c);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgba(225, 29, 72, 0.5);
+}
+
+/* hamburger (laptop par chhupa) */
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--ink, #0f172a);
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* ================= MODULES: hover par sub-modules ================= */
+
+.nav-drop {
+  position: relative;
+}
+
+.nav-drop-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.nav-drop-link .chev {
+  font-size: 11px;
+  transition: transform 0.25s ease;
+}
+
+/* menu ke andar ke links */
+.nav-links .nav-drop-menu .drop-all {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 11px 14px;
+  margin-bottom: 6px;
+  border-radius: 12px;
+  background: var(--brand-soft, #fff1f2);
+  color: var(--brand-dark, #be123c);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.nav-links .nav-drop-menu .drop-all:hover {
+  background: var(--brand-border, #fecdd3);
+  color: var(--brand-dark, #be123c);
+}
+
+.nav-links .nav-drop-menu .drop-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  color: var(--ink, #0f172a);
+  transition: background 0.2s ease;
+}
+
+.nav-links .nav-drop-menu .drop-item:hover {
+  background: var(--bg, #f8fafc);
+  color: var(--ink, #0f172a);
+}
+
+.drop-icon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: var(--brand-soft, #fff1f2);
+  border-radius: 12px;
+  font-size: 20px;
+  transition: transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.nav-drop-menu .drop-item:hover .drop-icon {
+  transform: scale(1.12) rotate(-6deg);
+}
+
+.drop-text b {
+  display: block;
+  font-size: 14px;
+  color: var(--ink, #0f172a);
+}
+
+.drop-text small {
+  display: block;
+  margin-top: 1px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #64748b;
+}
+
+/* ================= LAPTOP: dropdown box ================= */
+
+@media (min-width: 1051px) {
+  .nav-drop-menu {
+    position: absolute;
+    top: calc(100% + 18px);
+    left: -18px;
+    width: 310px;
+    padding: 10px;
+    background: #fff;
+    border: 1px solid var(--line, #e2e8f0);
+    border-radius: 18px;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.18);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s;
+    z-index: 1100;
+  }
+
+  /* link aur box ke beech ka gap, taaki cursor jaate waqt menu band na ho */
+  .nav-drop-menu::before {
+    content: "";
+    position: absolute;
+    top: -22px;
+    left: 0;
+    right: 0;
+    height: 22px;
+  }
+
+  .nav-drop:hover .nav-drop-menu,
+  .nav-drop:focus-within .nav-drop-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  /* click ke baad menu band rahe jab tak cursor bahar na jaye */
+  .nav-drop.hide .nav-drop-menu {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+  }
+
+  .nav-drop:hover .nav-drop-link {
+    color: var(--brand, #e11d48);
+  }
+
+  .nav-drop:hover .chev {
+    transform: rotate(180deg);
+  }
+}
+
+/* ================= CHHOTA LAPTOP ================= */
+
+@media (max-width: 1250px) {
+  .nav-links {
+    gap: 16px;
+  }
+
+  .nav-links a {
+    font-size: 13.5px;
+  }
+
+  .nav-links .nav-cta {
+    padding: 12px 18px;
+  }
+
+  .brand img {
+    width: 190px;
+  }
+}
+
+/* ================= TABLET / MOBILE ================= */
+
+@media (max-width: 1050px) {
+  .nav-container {
+    min-height: 72px;
+  }
+
+  .brand img {
+    width: 170px;
+    height: 60px;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    max-height: calc(100vh - 72px);
+    overflow-y: auto;
+    padding: 12px 5% 24px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    background: #fff;
+    border-bottom: 1px solid var(--line, #e2e8f0);
+    box-shadow: 0 18px 30px rgba(15, 23, 42, 0.1);
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .nav-links a {
+    width: 100%;
+    padding: 14px 0;
+    font-size: 15px;
+    border-bottom: 1px solid var(--line, #e2e8f0);
+  }
+
+  /* underline mobile par nahi */
+  .nav-links > a::after,
+  .nav-drop-link::after {
+    display: none;
+  }
+
+  .nav-links .nav-cta {
+    width: 100%;
+    margin-top: 16px;
+    text-align: center;
+    border-bottom: none;
+    padding: 14px 20px;
+  }
+
+  /* sub-modules hamesha menu ke andar dikhte hain */
+  .nav-drop {
+    width: 100%;
+  }
+
+  .nav-drop-link {
+    justify-content: space-between;
+  }
+
+  .nav-drop-link .chev {
+    display: none;
+  }
+
+  .nav-drop-menu {
+    position: static;
+    width: 100%;
+    padding: 4px 0 8px 10px;
+    border: none;
+    box-shadow: none;
+    background: transparent;
+  }
+
+  .nav-links .nav-drop-menu .drop-all,
+  .nav-links .nav-drop-menu .drop-item {
+    width: 100%;
+    padding: 10px;
+    border-bottom: none;
+  }
 }
