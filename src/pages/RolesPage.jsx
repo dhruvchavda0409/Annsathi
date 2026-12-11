@@ -1,52 +1,68 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import "../styles/pages/RolesPage.css";
 
+const G = "/images/gallery/";
+
+/* shots = card mein dikhne wali images, full = click karne par bada preview */
 const roles = [
   {
-    icon: "🧑",
     name: "Customer",
     tag: "Guest self-service",
     title: "Scan, order and pay from the table",
     text: "Guests scan a QR code, see the menu on their phone, order food, track it live and ask for the bill, without waiting for anyone.",
-    points: ["Visual menu with photos", "Live order tracking", "Call waiter in one tap", "Pay by UPI QR"],
+    points: ["Menu with photos and veg filter", "Live order tracking", "Call waiter in one tap", "Download the PDF receipt"],
     path: "/modules/customer",
+    shots: [
+      { src: G + "customer-menu.webp", alt: "Customer menu" },
+      { src: G + "customer-cart.webp", alt: "Customer cart" },
+      { src: G + "customer-track-order.webp", alt: "Customer order tracking" },
+    ],
+    full: [
+      { src: G + "customer-menu.webp", alt: "Customer menu" },
+      { src: G + "customer-cart.webp", alt: "Customer cart" },
+      { src: G + "customer-track-order.webp", alt: "Customer order tracking" },
+    ],
   },
   {
-    icon: "🛎️",
     name: "Waiter",
-    tag: "Mobile service",
+    tag: "Service station",
     title: "Take orders without running to the kitchen",
-    text: "Waiters punch orders on a phone or tablet, send them straight to the kitchen and get an alert when food is ready.",
-    points: ["Table-wise order taking", "Add items to running orders", "Kitchen-ready alerts", "Print or share the bill"],
+    text: "Waiters take orders on a phone or tablet, send them straight to the kitchen and get an alert when food is ready.",
+    points: ["Table-wise order taking", "Add dishes to running orders", "Ready-to-serve alerts", "Mark delivered to the table"],
     path: "/modules/waiter",
+    shots: [{ src: G + "waiter-serve-thumb.webp", alt: "Waiter station" }],
+    full: [{ src: G + "waiter-serve.webp", alt: "Waiter station" }],
   },
   {
-    icon: "👨‍🍳",
     name: "Chef",
-    tag: "Kitchen display",
+    tag: "Kitchen command",
     title: "No paper slips, no shouting",
-    text: "Orders appear on the kitchen screen with timers and customer notes. One tap tells the waiter the dish is ready.",
-    points: ["Live order queue with timers", "Special instructions visible", "Mark dishes ready", "Mark sold-out items"],
+    text: "Orders appear on the kitchen screen with timers and progress. One tap tells the waiter the dishes are ready.",
+    points: ["Live order queue with timers", "Progress for every dish", "Start All Prep", "Mark All Ready"],
     path: "/modules/chef",
+    shots: [{ src: G + "kitchen-preparing-thumb.webp", alt: "Kitchen command" }],
+    full: [{ src: G + "kitchen-preparing.webp", alt: "Kitchen command" }],
   },
   {
-    icon: "👨‍💼",
     name: "Manager",
-    tag: "Daily operations",
-    title: "Run the day with live numbers",
-    text: "Managers watch sales, staff and stock in one place, so problems are caught before they hurt business.",
-    points: ["Live sales and order count", "Low-stock alerts", "Staff and shift overview", "Daily reports"],
+    tag: "Floor control",
+    title: "Run the floor with live numbers",
+    text: "Managers accept orders, watch every table and settle bills from one live POS screen.",
+    points: ["Accept or reject new orders", "Live table status", "Instant Bill and Place Order", "Staff, menu and inventory access"],
     path: "/modules/manager",
+    shots: [{ src: G + "manager-accept-order-thumb.webp", alt: "Manager floor control" }],
+    full: [{ src: G + "manager-accept-order.webp", alt: "Manager floor control" }],
   },
   {
-    icon: "🛡️",
     name: "Admin",
     tag: "Control center",
-    title: "Control every branch from one login",
-    text: "Admins manage branches, staff accounts, the menu and system settings, with the right permission for every role.",
-    points: ["Multi-branch management", "Roles and permissions", "Menu and price control", "Reports and analytics"],
+    title: "Control the whole business from one login",
+    text: "Admins see revenue, orders and staff at a glance, and manage the menu, tables and team.",
+    points: ["Revenue and orders overview", "30-day revenue trend", "Recent orders live feed", "Staff, menu and QR setup"],
     path: "/modules/admin",
+    shots: [{ src: G + "admin-dashboard-thumb.webp", alt: "Admin dashboard" }],
+    full: [{ src: G + "admin-dashboard.webp", alt: "Admin dashboard" }],
   },
 ];
 
@@ -63,6 +79,25 @@ const matrix = [
 const cols = ["customer", "waiter", "chef", "manager", "admin"];
 
 function RolesPage() {
+  const [preview, setPreview] = useState(null); // role object or null
+
+  useEffect(() => {
+    if (!preview) return undefined;
+
+    const onKey = (e) => {
+      if (e.key === "Escape") setPreview(null);
+    };
+    window.addEventListener("keydown", onKey);
+
+    const old = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = old;
+    };
+  }, [preview]);
+
   return (
     <>
       <section className="page-hero">
@@ -81,10 +116,25 @@ function RolesPage() {
         <div className="page-container rp-list">
           {roles.map((r, i) => (
             <div className={`rp-row ${i % 2 === 1 ? "rp-flip" : ""}`} key={r.name}>
-              <div className="rp-visual">
-                <span className="rp-big-icon">{r.icon}</span>
-                <b>{r.name}</b>
-                <small>{r.tag}</small>
+              <div className="rp-visual rp-has-shot">
+                <button
+                  type="button"
+                  className="rp-shot"
+                  onClick={() => setPreview(r)}
+                  aria-label={`View ${r.name} screen in full`}
+                >
+                  <div className={`rp-imgs rp-imgs-${r.shots.length}`}>
+                    {r.shots.map((s) => (
+                      <img key={s.src} src={s.src} alt={s.alt} loading="lazy" />
+                    ))}
+                  </div>
+                  <span className="rp-view">👁 View full image</span>
+                </button>
+
+                <div className="rp-label">
+                  <b>{r.name}</b>
+                  <small>{r.tag}</small>
+                </div>
               </div>
 
               <div className="rp-text">
@@ -155,6 +205,33 @@ function RolesPage() {
           </div>
         </div>
       </section>
+
+      {/* PREVIEW */}
+      {preview && (
+        <div
+          className="rp-lb"
+          onClick={() => setPreview(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${preview.name} screen`}
+        >
+          <button type="button" className="rp-lb-close" onClick={() => setPreview(null)} aria-label="Close">
+            ✕
+          </button>
+
+          <div className="rp-lb-view" onClick={(e) => e.stopPropagation()}>
+            <div className="rp-lb-imgs">
+              {preview.full.map((s) => (
+                <img key={s.src} src={s.src} alt={s.alt} />
+              ))}
+            </div>
+            <div className="rp-lb-cap">
+              <b>{preview.name}</b>
+              <span>{preview.tag}</span>
+            </div>
+          </div>
+        </div>
+      )}
     </>
   );
 }
