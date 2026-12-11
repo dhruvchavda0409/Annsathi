@@ -7,36 +7,43 @@ const steps = [
     icon: "⚙️",
     role: "Admin",
     title: "Set up your restaurant",
-    text: "Add your menu, tables, staff accounts and branches. Set roles so everyone sees only what they need.",
-    points: ["Menu and prices", "Tables and QR codes", "Staff roles"],
+    text: "Add your menu, create tables and print their QR codes, and add staff accounts. Every role sees only the screens it needs.",
+    points: ["Menu and inventory", "Tables and QR setup", "Staff roles"],
   },
   {
     icon: "📱",
     role: "Customer",
-    title: "Guest scans and orders",
-    text: "Guests scan the table QR, browse the menu on their phone and place the order without waiting for anyone.",
-    points: ["Visual menu", "Special instructions", "Call waiter button"],
+    title: "Guest scans the QR and orders",
+    text: "The guest scans the table QR, enters a name and browses the menu on their own phone. They add dishes, write notes for the chef and place the order.",
+    points: ["Verified QR for the right table", "Search and veg filter", "Note for every dish"],
+  },
+  {
+    icon: "👨‍💼",
+    role: "Manager",
+    title: "Manager accepts the order",
+    text: "The new table order appears on Floor Control with the table, guest name and amount. The manager accepts or rejects it in one tap.",
+    points: ["Accept or Reject", "Instant Bill and Place Order", "Live table status"],
   },
   {
     icon: "👨‍🍳",
     role: "Chef",
-    title: "Kitchen receives it live",
-    text: "The order appears instantly on the kitchen screen with a timer. The chef marks each dish as preparing or ready.",
-    points: ["Live order queue", "Timers", "Sold-out control"],
+    title: "Kitchen cooks it live",
+    text: "The accepted order lands on Kitchen Command. The chef starts the dishes, watches the timer and progress, and marks them ready.",
+    points: ["Start All Prep", "Timer and progress bar", "Mark All Ready"],
   },
   {
     icon: "🛎️",
     role: "Waiter",
     title: "Waiter serves the table",
-    text: "The waiter gets an alert when food is ready, serves it and adds more items to the same table if needed.",
-    points: ["Ready alerts", "Table-wise orders", "Add items anytime"],
+    text: "The waiter gets an alert the moment dishes are ready, delivers them and marks the order delivered. For a free table, they can take an order too.",
+    points: ["Ready to serve alert", "Deliver one dish or all", "Take Order and Add Dishes"],
   },
   {
-    icon: "📊",
-    role: "Manager",
-    title: "Bill, payment and reports",
-    text: "Generate the bill, take payment and watch sales, stock and staff activity on one live dashboard.",
-    points: ["GST-ready bill", "UPI QR payment", "Daily reports"],
+    icon: "🧾",
+    role: "Customer",
+    title: "Track, get the bill and pay",
+    text: "The guest follows the order live, calls the waiter if needed and requests the final bill. After payment, the itemised invoice can be downloaded as a PDF.",
+    points: ["Live order tracking", "Request Final Bill", "PDF receipt"],
   },
 ];
 
@@ -48,10 +55,10 @@ const before = [
 ];
 
 const after = [
-  "Orders go digital, straight to the kitchen",
-  "Instant alert when food is ready",
-  "Fewer mistakes, faster service",
-  "Live sales and stock reports",
+  "Guests order by scanning a QR, no app to install",
+  "The manager approves and the kitchen sees it instantly",
+  "Waiters get an alert when food is ready",
+  "Live sales and orders on the admin dashboard",
 ];
 
 function HowItWorks() {
@@ -60,7 +67,7 @@ function HowItWorks() {
       <section className="page-hero">
         <span className="section-label">HOW IT WORKS</span>
         <h1>
-          From table to bill in <span>5 simple steps</span>
+          From table to bill in <span>6 simple steps</span>
         </h1>
         <p>
           See how every person in your restaurant stays connected, from the
