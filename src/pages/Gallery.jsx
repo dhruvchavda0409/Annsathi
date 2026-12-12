@@ -2,146 +2,84 @@ import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import "../styles/pages/Gallery.css";
 
-const B = "/images/gallery/";
+const IMG = "/images/gallery/";
 
-/* Naya screenshot add karna ho to section ke items mein ek object jod do.
-   thumb = card ka zoomed crop (optional), src = poora screenshot */
-const sections = [
-  {
-    role: "Customer",
-    note: "Mobile web · guest scans the table QR",
-    layout: "phone",
-    items: [
-      {
-        src: B + "customer-login.webp",
-        title: "Scan QR & Get Started",
-        text: "The guest lands on a verified page for their table and enters a name to begin.",
-        points: ["Verified QR badge with restaurant and table", "Table and capacity detected automatically", "Name required, phone number optional"],
-      },
-      {
-        src: B + "customer-menu.webp",
-        title: "Browse the Menu",
-        text: "A clean menu with categories, search and a veg filter.",
-        points: ["Category sidebar with dish counts", "Photo, price and one-tap ADD", "Search dishes and filter veg only"],
-      },
-      {
-        src: B + "customer-cart.webp",
-        title: "Review & Place Order",
-        text: "The guest checks the cart and sends the order straight to the kitchen.",
-        points: ["Change quantity or remove any dish", "Add a note for each dish, e.g. less spicy", "Total amount shown with Place Order button"],
-      },
-      {
-        src: B + "customer-track-order.webp",
-        title: "Live Order Tracking",
-        text: "Every stage of the order is visible in real time.",
-        points: ["Placed, accepted, cooking, ready and served", "Status of each dish in the order", "Call the waiter, request the bill or order more"],
-      },
-      {
-        src: B + "customer-bill.webp",
-        title: "Bill & Receipt",
-        text: "An itemised invoice that the guest can download after payment.",
-        points: ["Dish-wise quantity and price", "Grand total with paid and settled status", "Download the official PDF receipt"],
-      },
-    ],
-  },
-  {
-    role: "Waiter",
-    note: "Waiter Station · floor and service",
-    layout: "wide",
-    items: [
-      {
-        src: B + "waiter-tables.webp",
-        thumb: B + "waiter-tables-thumb.webp",
-        title: "Table Management",
-        text: "The waiter sees every table and can take an order in one tap.",
-        points: ["Ready pickup, table calls, occupied and served counters", "Available and occupied tables at a glance", "Take Order for a free table, Add Dishes for a running one"],
-      },
-      {
-        src: B + "waiter-serve.webp",
-        thumb: B + "waiter-serve-thumb.webp",
-        title: "Serve Ready Orders",
-        text: "The waiter is alerted the moment the kitchen marks dishes ready.",
-        points: ["Ready to Serve tab with guest and table name", "Deliver each dish or Deliver All", "Mark Delivered to Table closes the order"],
-      },
-    ],
-  },
-  {
-    role: "Kitchen",
-    note: "Kitchen Command · chef screen",
-    layout: "wide",
-    items: [
-      {
-        src: B + "kitchen-new-order.webp",
-        thumb: B + "kitchen-new-order-thumb.webp",
-        title: "New Orders",
-        text: "Incoming orders appear instantly, with no paper slips.",
-        points: ["Live counters: total, preparing, ready, served", "Order number, table and time received", "Start each dish or Start All Prep"],
-      },
-      {
-        src: B + "kitchen-preparing.webp",
-        thumb: B + "kitchen-preparing-thumb.webp",
-        title: "Preparing",
-        text: "The chef tracks cooking progress for every dish.",
-        points: ["Elapsed timer for each order", "Progress bar showing dishes done", "Mark each dish ready or Mark All Ready"],
-      },
-      {
-        src: B + "kitchen-ready.webp",
-        thumb: B + "kitchen-ready-thumb.webp",
-        title: "Ready for Delivery",
-        text: "Finished dishes move to Ready and the waiter is notified.",
-        points: ["Order moved to READY confirmation", "Wait time shown until delivery", "Undo if a dish was marked by mistake"],
-      },
-    ],
-  },
-  {
-    role: "Manager",
-    note: "Floor Control · live POS",
-    layout: "wide",
-    items: [
-      {
-        src: B + "manager-accept-order.webp",
-        thumb: B + "manager-accept-order-thumb.webp",
-        title: "Accept or Reject Orders",
-        text: "New table orders wait for the manager's approval before they reach the kitchen.",
-        points: ["New order card with table, guest and amount", "Accept or Reject in one tap", "Instant Bill, Place Order and Assign Guest shortcuts"],
-      },
-      {
-        src: B + "manager-floor-control.webp",
-        thumb: B + "manager-floor-control-thumb.webp",
-        title: "Floor Control",
-        text: "A live view of every table and the parcel queue.",
-        points: ["Occupied, available, bill due and cleaning counters", "Table cards with capacity and status", "Staff, menu, inventory, QR setup and invoices in the menu"],
-      },
-    ],
-  },
-  {
-    role: "Admin",
-    note: "Admin dashboard · owner view",
-    layout: "wide",
-    items: [
-      {
-        src: B + "admin-dashboard.webp",
-        thumb: B + "admin-dashboard-thumb.webp",
-        title: "Admin Dashboard",
-        text: "Revenue, orders and staff activity of the whole business in one place.",
-        points: ["Today's revenue, orders, active tables, staff and menu items", "30-day revenue trend chart", "Recent orders live feed with status and time"],
-      },
-    ],
-  },
-];
+const roles = {
+  customer: "Customer",
+  manager: "Manager",
+  kitchen: "Kitchen",
+  waiter: "Waiter",
+  admin: "Admin",
+};
 
-/* flat list for the lightbox arrows */
-const all = sections.flatMap((s) => s.items.map((i) => ({ ...i, role: s.role })));
+const tabs = [{ key: "all", label: "All" }].concat(
+  Object.entries(roles).map(([key, label]) => ({ key, label }))
+);
+
+/* order = ek order ka safar, Step 1 se 13 tak */
+const items = [
+  { role: "customer", src: "customer-welcome.webp", title: "Scan & Welcome",
+    text: "The guest scans the table QR and lands on a verified welcome screen with the restaurant name, address and table already filled in.",
+    points: ["Verified QR badge", "Table and capacity detected from the QR", "Name required, phone optional for the receipt"] },
+  { role: "customer", src: "customer-menu.webp", title: "Browse the Menu",
+    text: "Dishes are grouped by category with search and a Veg filter. Every dish shows a photo, price and an ADD button.",
+    points: ["Category list with dish counts", "Search and Veg filter", "One-tap ADD with photo and price"] },
+  { role: "customer", src: "customer-cart.webp", title: "Review the Cart",
+    text: "Before placing the order the guest can change quantity, add a note for the chef on any dish and write special cooking instructions.",
+    points: ["Quantity controls and remove option", "A note for the chef on every dish", "Total amount and Place Order button"] },
+  { role: "manager", src: "manager-accept-order.webp", title: "Manager Accepts the Order",
+    text: "The new order appears on Floor Control as a NEW ORDER card with the table, guest name, items and total. The manager can Accept or Reject it.",
+    points: ["Table, guest name and order number", "Accept or Reject in one tap", "Live counts: occupied, available, bill due, cleaning"] },
+  { role: "kitchen", src: "kitchen-new-order.webp", title: "New Order in the Kitchen",
+    text: "Accepted orders drop into the New / Placed column of Kitchen Command with the table number and the time since received.",
+    points: ["Table number and received timer", "Every dish marked WAITING with its own START", "Start All Prep for the whole order"] },
+  { role: "kitchen", src: "kitchen-preparing.webp", title: "Cooking in Progress",
+    text: "The order moves to Preparing with an elapsed timer and a progress counter. Each dish can be marked ready on its own.",
+    points: ["Elapsed time on the order", "Progress: dishes done out of total", "Mark All Ready when the order is complete"] },
+  { role: "customer", src: "customer-track-order.webp", title: "Track the Order Live",
+    text: "The guest sees the order move through Placed, Accepted, Cooking, Ready and Served, with the status of every dish.",
+    points: ["Live status timeline", "Request Final Bill or Order More", "Bell button to call the waiter"] },
+  { role: "kitchen", src: "kitchen-order-ready.webp", title: "Order Ready",
+    text: "Once every dish is marked ready, the order moves to the Ready column and waits for delivery to the table.",
+    points: ["Confirmation: order moved to READY", "Wait time and table number", "Undo option for each dish"] },
+  { role: "waiter", src: "waiter-serve.webp", title: "Waiter Serves the Table",
+    text: "The Waiter Station lists the order under Ready to Serve with the guest name. The waiter delivers dish by dish or all at once.",
+    points: ["Ready pickup counter and audio alerts", "Deliver one dish or Deliver All", "Mark Delivered to Table"] },
+  { role: "customer", src: "customer-bill.webp", title: "Bill & Receipt",
+    text: "The guest sees an itemised invoice with the grand total and the payment status, and can download an official PDF receipt.",
+    points: ["Itemised invoice with quantity and price", "Bill settled and verified status", "Download PDF receipt"] },
+  { role: "waiter", src: "waiter-floor-tables.webp", title: "Floor Tables",
+    text: "Waiters see every table with its status, seats and guest. They can take a new order or add dishes to a running table.",
+    points: ["Filters: All, Occupied, Available, Cleaning", "Take Order and Add Dishes buttons", "Table calls and served-today counters"] },
+  { role: "manager", src: "manager-floor-control.webp", title: "Floor Control (Live POS)",
+    text: "A live view of all tables and the parcel queue, with shortcuts for instant bill, placing a table order and assigning guests.",
+    points: ["Parcel queue with active items and total", "Instant Bill, Place Order (Table), Assign Guest", "Sidebar: staff, menu, inventory, table QR, kitchen, tax invoices"] },
+  { role: "admin", src: "admin-dashboard.webp", title: "Admin Dashboard",
+    text: "The owner sees revenue, orders, active tables, staff and menu items in one place, with a 30-day revenue trend and the latest orders.",
+    points: ["Revenue, orders, tables, staff and menu cards", "30-day revenue performance chart", "Recent orders live feed with status"] },
+].map((it, i) => ({ ...it, step: i + 1 }));
 
 function Gallery() {
+  const [filter, setFilter] = useState("all");
   const [openIndex, setOpenIndex] = useState(null);
+  const [broken, setBroken] = useState({});
 
+  const list = filter === "all" ? items : items.filter((i) => i.role === filter);
+  const isOpen = openIndex !== null;
+  const current = isOpen ? list[openIndex] : null;
+
+  const markBroken = (src) => setBroken((b) => ({ ...b, [src]: true }));
   const close = () => setOpenIndex(null);
-  const next = () => setOpenIndex((i) => (i + 1) % all.length);
-  const prev = () => setOpenIndex((i) => (i - 1 + all.length) % all.length);
+  const next = () => setOpenIndex((i) => (i + 1) % list.length);
+  const prev = () => setOpenIndex((i) => (i - 1 + list.length) % list.length);
+
+  const changeFilter = (key) => {
+    setFilter(key);
+    setOpenIndex(null);
+  };
 
   useEffect(() => {
-    if (openIndex === null) return undefined;
+    if (!isOpen) return undefined;
 
     const onKey = (e) => {
       if (e.key === "Escape") close();
@@ -149,23 +87,29 @@ function Gallery() {
       if (e.key === "ArrowLeft") prev();
     };
 
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [openIndex]);
-
-  const isOpen = openIndex !== null;
-  useEffect(() => {
-    if (!isOpen) return undefined;
     const old = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+
     return () => {
       document.body.style.overflow = old;
+      window.removeEventListener("keydown", onKey);
     };
-  }, [isOpen]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isOpen, list.length]);
 
-  const current = isOpen ? all[openIndex] : null;
-  const indexOf = (src) => all.findIndex((i) => i.src === src);
+  const picture = (it, className) =>
+    broken[it.src] ? (
+      <span className="gl-missing">Image not found</span>
+    ) : (
+      <img
+        className={className}
+        src={IMG + it.src}
+        alt={it.title}
+        loading="lazy"
+        onError={() => markBroken(it.src)}
+      />
+    );
 
   return (
     <>
@@ -174,44 +118,61 @@ function Gallery() {
         <h1>
           A look inside <span>AnnSathi</span>
         </h1>
-        <p>Real screens from every role, from the guest's phone to the owner's dashboard.</p>
+        <p>
+          Follow one order through the real app: from the guest's phone to the
+          kitchen, the waiter and the owner's dashboard.
+        </p>
       </section>
 
-      {sections.map((sec) => (
-        <section className="page-section gl-section" key={sec.role}>
-          <div className="page-container">
-            <div className="gl-head">
-              <h2>{sec.role}</h2>
-              <span>{sec.note}</span>
-            </div>
-
-            <div className={`gl-grid gl-${sec.layout}`}>
-              {sec.items.map((item) => (
-                <figure className="gl-item" key={item.src}>
-                  <button
-                    type="button"
-                    className="gl-thumb"
-                    onClick={() => setOpenIndex(indexOf(item.src))}
-                    aria-label={`Open ${item.title}`}
-                  >
-                    <img src={item.thumb || item.src} alt={item.title} loading="lazy" />
-                    <span className="gl-zoom">Click to enlarge</span>
-                  </button>
-                  <figcaption>
-                    <b>{item.title}</b>
-                    <p>{item.text}</p>
-                    <ul>
-                      {item.points.map((p) => (
-                        <li key={p}>✓ {p}</li>
-                      ))}
-                    </ul>
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
+      <section className="page-section">
+        <div className="page-container">
+          <div className="gl-tabs" role="tablist" aria-label="Filter by role">
+            {tabs.map((t) => {
+              const count = t.key === "all" ? items.length : items.filter((i) => i.role === t.key).length;
+              return (
+                <button
+                  key={t.key}
+                  type="button"
+                  role="tab"
+                  aria-selected={filter === t.key}
+                  className={`gl-tab ${filter === t.key ? "active" : ""}`}
+                  onClick={() => changeFilter(t.key)}
+                >
+                  {t.label} <em>{count}</em>
+                </button>
+              );
+            })}
           </div>
-        </section>
-      ))}
+
+          <div className="gl-grid">
+            {list.map((it, index) => (
+              <figure className="gl-item" key={it.src}>
+                <button
+                  type="button"
+                  className={`gl-thumb ${it.role === "customer" ? "is-phone" : ""}`}
+                  onClick={() => setOpenIndex(index)}
+                  aria-label={`Open ${it.title}`}
+                >
+                  <span className="gl-step">{it.step}</span>
+                  {picture(it)}
+                  <span className="gl-zoom">Click to enlarge</span>
+                </button>
+
+                <figcaption>
+                  <span className={`gl-role role-${it.role}`}>{roles[it.role]}</span>
+                  <b>{it.title}</b>
+                  <span className="gl-text">{it.text}</span>
+                  <ul>
+                    {it.points.map((p) => (
+                      <li key={p}>✓ {p}</li>
+                    ))}
+                  </ul>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
 
       <section className="page-section gl-cta-section">
         <div className="page-container gl-cta">
@@ -225,45 +186,38 @@ function Gallery() {
 
       {current && (
         <div className="gl-lightbox" onClick={close} role="dialog" aria-modal="true" aria-label={current.title}>
-          <button type="button" className="gl-close" onClick={close} aria-label="Close">
-            ✕
-          </button>
+          <button type="button" className="gl-close" onClick={close} aria-label="Close">✕</button>
 
           <button
             type="button"
             className="gl-nav gl-prev"
-            onClick={(e) => {
-              e.stopPropagation();
-              prev();
-            }}
+            onClick={(e) => { e.stopPropagation(); prev(); }}
             aria-label="Previous"
-          >
-            ‹
-          </button>
+          >‹</button>
 
           <div className="gl-view" onClick={(e) => e.stopPropagation()}>
-            <img className="gl-big" src={current.src} alt={current.title} />
-            <div className="gl-cap">
-              <span className="gl-role">{current.role}</span>
-              <b>{current.title}</b>
-              <span>{current.text}</span>
-              <small>
-                {openIndex + 1} / {all.length}
-              </small>
+            <div className="gl-stage">{picture(current, "gl-big")}</div>
+
+            <div className="gl-side">
+              <span className={`gl-role role-${current.role}`}>{roles[current.role]}</span>
+              <small className="gl-stepline">Step {current.step} of {items.length}</small>
+              <h3>{current.title}</h3>
+              <p>{current.text}</p>
+              <ul>
+                {current.points.map((p) => (
+                  <li key={p}>✓ {p}</li>
+                ))}
+              </ul>
+              <small className="gl-count">{openIndex + 1} / {list.length}</small>
             </div>
           </div>
 
           <button
             type="button"
             className="gl-nav gl-next"
-            onClick={(e) => {
-              e.stopPropagation();
-              next();
-            }}
+            onClick={(e) => { e.stopPropagation(); next(); }}
             aria-label="Next"
-          >
-            ›
-          </button>
+          >›</button>
         </div>
       )}
     </>

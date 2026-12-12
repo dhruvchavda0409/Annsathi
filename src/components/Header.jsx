@@ -1,19 +1,19 @@
 import React, { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
+import Logo from "./Logo";
 import "./Header.css";
 
 const subModules = [
-  { icon: "🧑", name: "Customer", text: "Order, track and pay", path: "/modules/customer" },
-  { icon: "👨‍💼", name: "Manager", text: "Staff, stock and reports", path: "/modules/manager" },
-  { icon: "👨‍🍳", name: "Chef", text: "Kitchen display and queue", path: "/modules/chef" },
-  { icon: "🛡️", name: "Admin", text: "Branches, users and settings", path: "/modules/admin" },
-  { icon: "🛎️", name: "Waiter", text: "Tables and order taking", path: "/modules/waiter" },
+  { icon: "🧑", name: "Customer", text: "Scan, order and track", path: "/modules/customer" },
+  { icon: "🛎️", name: "Waiter", text: "Tables and service", path: "/modules/waiter" },
+  { icon: "👨‍🍳", name: "Chef", text: "Kitchen Command", path: "/modules/chef" },
+  { icon: "👨‍💼", name: "Manager", text: "Floor Control and billing", path: "/modules/manager" },
+  { icon: "🛡️", name: "Admin", text: "Dashboard, staff and menu", path: "/modules/admin" },
 ];
 
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [hideDrop, setHideDrop] = useState(false);
-  const [logoFailed, setLogoFailed] = useState(false);
 
   const closeAll = () => {
     setMenuOpen(false);
@@ -24,17 +24,7 @@ function Header() {
     <header className="site-header">
       <div className="nav-container">
         <Link to="/" className="brand" onClick={closeAll}>
-          {logoFailed ? (
-            <span className="brand-text">
-              Ann<span>Sathi</span>
-            </span>
-          ) : (
-            <img
-              src="/images/annasathi-logo.png"
-              alt="AnnSathi Logo"
-              onError={() => setLogoFailed(true)}
-            />
-          )}
+          <Logo size={42} />
         </Link>
 
         <button

@@ -1,0 +1,318 @@
+/* ===== Headings ===== */
+.mp-heading {
+  margin-bottom: 28px;
+}
+
+.mp-heading h2 {
+  color: var(--ink, #0f172a);
+  font-size: clamp(26px, 3.6vw, 36px);
+  letter-spacing: -0.8px;
+  margin-bottom: 8px;
+}
+
+.mp-heading p {
+  color: var(--text, #475569);
+  font-size: 15px;
+  margin: 0;
+}
+
+.mp-center {
+  text-align: center;
+}
+
+.mp-soft {
+  background: var(--brand-soft, #fff7f5);
+}
+
+/* ===== Action cards ===== */
+.mp-actions {
+  display: grid;
+  gap: 18px;
+}
+
+.mp-actions-2 { grid-template-columns: repeat(2, 1fr); }
+.mp-actions-4 { grid-template-columns: repeat(4, 1fr); margin-top: 34px; }
+
+.mp-action {
+  background: #fff;
+  border: 1px solid var(--line, #e2e8f0);
+  border-radius: 18px;
+  padding: 22px;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.mp-action:hover {
+  transform: translateY(-4px);
+  border-color: var(--brand, #e11d48);
+  box-shadow: 0 16px 40px rgba(225, 29, 72, 0.14);
+}
+
+.mp-icon {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  background: var(--brand-soft, #fff1f2);
+  font-size: 22px;
+}
+
+.mp-action h3 {
+  color: var(--ink, #0f172a);
+  font-size: 16px;
+  margin: 0 0 6px;
+}
+
+.mp-action p {
+  color: var(--text, #475569);
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* ===== Layout: one phone (actions left, phone right) ===== */
+.mp-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 48px;
+  align-items: start;
+}
+
+.mp-right {
+  position: sticky;
+  top: 100px;
+  display: flex;
+  justify-content: center;
+}
+
+.mp-phone {
+  position: relative;
+  width: 280px;
+  padding: 10px;
+  border-radius: 44px;
+  background: #0f172a;
+  box-shadow: 0 30px 70px rgba(15, 23, 42, 0.3);
+}
+
+.mp-notch {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  width: 86px;
+  height: 20px;
+  border-radius: 0 0 14px 14px;
+  background: #0f172a;
+}
+
+.mp-phone-screen {
+  border-radius: 34px;
+  overflow: hidden;
+  background: #fff;
+}
+
+/* ===== Layout: row of phones on top, actions below (Customer, Waiter) ===== */
+.mp-phones {
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+/* ===== Layout: details left, photo right (Chef, Manager, Admin) ===== */
+.mp-side {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 44px;
+  align-items: start;
+}
+
+.mp-side-shot {
+  position: sticky;
+  top: 100px;
+}
+
+/* <ModulePage flip /> puts the photo on the left */
+.mp-flip .mp-side-shot {
+  order: -1;
+}
+
+/* ===== Journey ===== */
+.mp-journey {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 18px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.mp-journey li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+}
+
+.mp-journey li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 20px;
+  left: calc(50% + 28px);
+  width: calc(100% - 56px + 18px);
+  height: 2px;
+  background: var(--brand-border, #fecdd3);
+}
+
+.mp-step {
+  position: relative;
+  z-index: 1;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--brand, #e11d48);
+  color: #fff;
+  font-weight: 800;
+  box-shadow: 0 6px 16px rgba(225, 29, 72, 0.35);
+}
+
+.mp-journey b {
+  color: var(--ink, #0f172a);
+  font-size: 15px;
+}
+
+.mp-journey small {
+  color: var(--text, #475569);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+/* ===== Why ===== */
+.mp-why {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 40px;
+  align-items: center;
+  padding: 36px;
+  border: 1px solid var(--brand-border, #fecdd3);
+  border-radius: 26px;
+  background: var(--brand-soft, #fff7f5);
+}
+
+.mp-why-head h2 {
+  color: var(--ink, #0f172a);
+  font-size: clamp(24px, 3vw, 32px);
+  letter-spacing: -0.6px;
+  margin-bottom: 10px;
+}
+
+.mp-why-head p {
+  color: var(--text, #475569);
+  font-size: 14.5px;
+  line-height: 1.75;
+  margin-bottom: 18px;
+}
+
+.mp-benefits {
+  display: grid;
+  gap: 12px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.mp-benefits li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #fff;
+  border: 1px solid var(--line, #e2e8f0);
+  color: var(--ink, #0f172a);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.mp-benefits li span {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--brand, #e11d48);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+/* ===== CTA ===== */
+.mp-cta-section {
+  background: var(--brand-soft, #fff1f2);
+}
+
+.mp-cta {
+  text-align: center;
+}
+
+.mp-cta h2 {
+  color: var(--ink, #0f172a);
+  font-size: clamp(26px, 4vw, 36px);
+  letter-spacing: -0.8px;
+  margin-bottom: 10px;
+}
+
+.mp-cta p {
+  color: var(--text, #475569);
+  margin-bottom: 26px;
+}
+
+.mp-cta-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+/* ===== Responsive (all in one place) ===== */
+@media (max-width: 1000px) {
+  .mp-actions-4 { grid-template-columns: repeat(2, 1fr); }
+
+  .mp-journey { grid-template-columns: repeat(3, 1fr); row-gap: 28px; }
+  .mp-journey li::after { display: none; }
+}
+
+@media (max-width: 960px) {
+  .mp-side {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .mp-side-shot,
+  .mp-flip .mp-side-shot {
+    position: static;
+    order: -1;
+  }
+}
+
+@media (max-width: 900px) {
+  .mp-split { grid-template-columns: 1fr; gap: 36px; }
+  .mp-right { position: static; order: -1; }
+  .mp-why { grid-template-columns: 1fr; padding: 26px; gap: 26px; }
+}
+
+@media (max-width: 560px) {
+  .mp-actions-2,
+  .mp-actions-4 { grid-template-columns: 1fr; }
+  .mp-journey { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mp-action { transition: none; }
+  .mp-action:hover { transform: none; }
+}
