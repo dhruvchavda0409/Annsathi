@@ -1,64 +1,44 @@
 import React from "react";
 import ModulePage from "../../components/ModulePage";
+import DesktopShots from "../../components/DesktopShots";
+import Ico from "../../components/Ico";
+
+const G = "/images/gallery/";
 
 const actions = [
-  { icon: "📊", title: "Live dashboard", text: "Sales, orders and performance numbers of today in one live view." },
-  { icon: "👥", title: "Staff & shifts", text: "Add staff, plan shifts and see who is on duty right now." },
-  { icon: "📦", title: "Inventory control", text: "Track ingredients and avoid wastage with a clear stock list." },
-  { icon: "⚠️", title: "Low-stock alerts", text: "Get a warning before an ingredient runs out, not after." },
-  { icon: "📈", title: "Sales reports", text: "Daily, weekly and monthly reports on revenue and best-selling dishes." },
-  { icon: "🧾", title: "Order monitoring", text: "Watch live orders from all tables and spot delays quickly." },
-  { icon: "🏷️", title: "Offers & discounts", text: "Create offers and discounts to bring guests back again." },
-  { icon: "⭐", title: "Customer feedback", text: "Read ratings and reviews to improve food and service." },
+  { icon: <Ico name="grid" />, title: "Floor Control, live POS", text: "Counters for tables, occupied, available, bill due, cleaning and revenue, updated live." },
+  { icon: <Ico name="check" />, title: "Accept or reject orders", text: "New table orders show the table, guest, order number and amount. Accept or Reject in one tap." },
+  { icon: <Ico name="table" />, title: "Table filters and search", text: "Filter by All, Occupied, Available, Bill Pending or Cleaning, or search for a table or guest." },
+  { icon: <Ico name="bolt" />, title: "Instant Bill", text: "Settle a bill quickly without going through the full order flow." },
+  { icon: <Ico name="plus" />, title: "Place Order (Table)", text: "Place an order for a table yourself, for guests who prefer not to use their phone." },
+  { icon: <Ico name="userPlus" />, title: "Assign Guest", text: "Seat a guest at an available table and keep the floor status accurate." },
+  { icon: <Ico name="bag" />, title: "Parcel queue", text: "A separate Parcel counter shows the active queue and the queue total." },
+  { icon: <Ico name="users" />, title: "Run the restaurant", text: "Staff Members, Menu Dashboard, Inventory Control, Tables & QR Setup, Kitchen Command and Tax Invoices are one click away." },
 ];
 
 const journey = [
-  { title: "Open the day", text: "Check stock and today's staff." },
-  { title: "Plan staff", text: "Set shifts and tables per waiter." },
-  { title: "Monitor", text: "Watch live orders and delays." },
-  { title: "Refill stock", text: "Act on low-stock alerts." },
-  { title: "Review sales", text: "Check revenue and top dishes." },
-  { title: "Close the day", text: "Read the report and plan tomorrow." },
+  { title: "New order", text: "A table order arrives on Floor Control." },
+  { title: "Accept", text: "Accepts it, or rejects it." },
+  { title: "Track", text: "Watches the table status live." },
+  { title: "Bill due", text: "The table moves to Bill Due." },
+  { title: "Settle", text: "Settles the bill, even instantly." },
+  { title: "Table ready", text: "The table is cleaned and available again." },
 ];
 
 const benefits = [
-  "Problems are caught before they hurt business",
-  "Decisions are based on numbers, not guesswork",
-  "Less wastage with clear stock tracking",
-  "A full picture of the day without being everywhere",
+  "Full control over what reaches the kitchen",
+  "The whole floor on one screen",
+  "Quick billing for walk-ins and parcels",
+  "Staff, menu and inventory one click away",
 ];
 
 const screen = (
-  <>
-    <div className="cm-screen-head">
-      <b>Manager Dashboard</b>
-      <small>Today • Live</small>
-    </div>
-
-    <div className="mk-stats">
-      <div className="mk-stat"><small>Sales</small><b>₹48.5K</b></div>
-      <div className="mk-stat"><small>Orders</small><b>248</b></div>
-    </div>
-
-    <div className="mk-bars">
-      <i style={{ height: "45%" }}></i>
-      <i style={{ height: "70%" }}></i>
-      <i style={{ height: "55%" }}></i>
-      <i style={{ height: "90%" }}></i>
-      <i style={{ height: "65%" }}></i>
-      <i style={{ height: "100%" }}></i>
-      <i style={{ height: "78%" }}></i>
-    </div>
-
-    <div className="cm-item"><span>⚠️ Low stock: Paneer</span><b>2 kg</b></div>
-    <div className="cm-item"><span>⚠️ Low stock: Oil</span><b>3 L</b></div>
-    <div className="cm-item"><span>Staff on shift</span><b>8</b></div>
-
-    <div className="cm-btns">
-      <span className="cm-btn">Staff</span>
-      <span className="cm-btn cm-btn-primary">Reports</span>
-    </div>
-  </>
+  <DesktopShots
+    shots={[
+      { src: G + "manager-accept-order-thumb.webp", full: G + "manager-accept-order.webp", alt: "Manager accepting a new order", label: "Accept Order" },
+      { src: G + "manager-floor-control-thumb.webp", full: G + "manager-floor-control.webp", alt: "Manager floor control", label: "Floor Control" },
+    ]}
+  />
 );
 
 function ManagerModule() {
@@ -66,19 +46,20 @@ function ManagerModule() {
     <ModulePage
       label="MANAGER MODULE"
       title={<>What a <span>manager</span> can do</>}
-      intro="Run daily restaurant operations, staff, inventory and sales from one dashboard."
+      intro="Accept orders, watch every table and settle bills from one live Floor Control screen."
       actionsTitle="Everything a manager can do"
-      actionsSub="Full control over daily restaurant operations."
+      actionsSub="One screen for the whole floor."
       actions={actions}
       screen={screen}
-      journeyTitle="A manager's day"
-      journeySub="From opening to closing, with live numbers at every step."
+      screenType="browser"
+      journeyTitle="A manager's order flow"
+      journeySub="From a new order to a free table, in six steps."
       journey={journey}
-      whyTitle="Run the restaurant with clarity"
+      whyTitle="Better control, calmer service"
       benefits={benefits}
-      ctaTitle="See the manager dashboard live"
-      ctaText="Book a free 15-minute demo and explore real sales and stock reports."
-      backText="See how the manager works together with the chef, waiter, customer and admin."
+      ctaTitle="See Floor Control live"
+      ctaText="Book a free 15-minute demo and try accepting an order yourself."
+      backText="See how the manager works together with the customer, waiter, chef and admin."
     />
   );
 }

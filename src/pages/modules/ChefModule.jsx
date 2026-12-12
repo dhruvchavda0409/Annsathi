@@ -1,67 +1,45 @@
 import React from "react";
 import ModulePage from "../../components/ModulePage";
+import DesktopShots from "../../components/DesktopShots";
+import Ico from "../../components/Ico";
+
+const G = "/images/gallery/";
 
 const actions = [
-  { icon: "🖥️", title: "Kitchen display", text: "All incoming orders on one screen, with no paper slips and no shouting." },
-  { icon: "📋", title: "Order queue", text: "Orders line up in the order they arrive, so nothing is missed or delayed." },
-  { icon: "📝", title: "Read special notes", text: "See guest notes like less spicy, no onion or allergy, right on the order." },
-  { icon: "🔥", title: "Start preparing", text: "Mark a dish as preparing so the waiter knows the progress." },
-  { icon: "⏱️", title: "Watch timers", text: "Every order has a timer, so late orders stand out immediately." },
-  { icon: "✅", title: "Mark ready", text: "One tap marks the order ready and alerts the waiter." },
-  { icon: "🚫", title: "Sold-out control", text: "Mark a dish unavailable so guests cannot order it." },
-  { icon: "📦", title: "Report low stock", text: "Tell the manager when an ingredient is about to run out." },
+  { icon: <Ico name="grid" />, title: "Kitchen Command overview", text: "Live counters for total orders today, preparing now, ready orders and served today." },
+  { icon: <Ico name="list" />, title: "Three-column board", text: "Orders are sorted into New / Placed, Preparing and Ready, so the whole kitchen is visible at once." },
+  { icon: <Ico name="bell" />, title: "New orders arrive live", text: "Each order shows its number, table and the time since it was received, with every dish marked Waiting." },
+  { icon: <Ico name="play" />, title: "Start cooking", text: "Start a single dish, or tap Start All Prep to begin the whole order." },
+  { icon: <Ico name="clock" />, title: "Elapsed timer", text: "A timer on every preparing order shows how long it has been cooking." },
+  { icon: <Ico name="flame" />, title: "Progress for each order", text: "A progress bar shows how many dishes are done and how many are still cooking." },
+  { icon: <Ico name="check" />, title: "Mark ready", text: "Mark dishes ready one by one, or use Mark All Ready. The waiter is alerted right away." },
+  { icon: <Ico name="undo" />, title: "Undo and wait time", text: "Marked a dish by mistake? Undo it. The Ready column shows the wait time until delivery." },
 ];
 
 const journey = [
-  { title: "Order arrives", text: "A new order appears on the screen." },
-  { title: "Check notes", text: "Read special instructions." },
-  { title: "Start cooking", text: "Mark the dish as preparing." },
-  { title: "Track timer", text: "Keep an eye on waiting time." },
-  { title: "Mark ready", text: "Tap once when the dish is ready." },
-  { title: "Pick up", text: "The waiter takes it to the table." },
+  { title: "Receive", text: "A new order appears on the board." },
+  { title: "Start prep", text: "Starts the dishes, one by one or all." },
+  { title: "Cook", text: "Follows the timer and progress bar." },
+  { title: "Mark ready", text: "Marks the dishes ready." },
+  { title: "Hand over", text: "The waiter picks up the order." },
+  { title: "Served", text: "The order moves out of the kitchen." },
 ];
 
 const benefits = [
-  "No lost or unreadable paper slips",
-  "Fewer wrong dishes, because notes are clear",
-  "Faster kitchen with fewer interruptions",
-  "Waiters know instantly when food is ready",
+  "No paper slips, no shouting across the kitchen",
+  "A clear order of work, in the order dishes arrive",
+  "See at a glance which order is running late",
+  "Fewer wrong or forgotten dishes",
 ];
 
 const screen = (
-  <>
-    <div className="cm-screen-head">
-      <b>Kitchen Display</b>
-      <small>3 active orders</small>
-    </div>
-
-    <div className="mk-kot hot">
-      <div className="mk-kot-head">
-        <span>#108 • T-03</span>
-        <span className="mk-timer">06:12</span>
-      </div>
-      <ul>
-        <li><span>1x Butter Paneer (Extra Spicy)</span><span>Cooking</span></li>
-        <li><span>2x Tandoori Roti</span><span>Ready</span></li>
-      </ul>
-    </div>
-
-    <div className="mk-kot">
-      <div className="mk-kot-head">
-        <span>#109 • T-07</span>
-        <span className="mk-timer ok">02:40</span>
-      </div>
-      <ul>
-        <li><span>2x Veg Biryani</span><span>Cooking</span></li>
-        <li><span>1x Raita</span><span>Ready</span></li>
-      </ul>
-    </div>
-
-    <div className="cm-btns">
-      <span className="cm-btn">Sold Out</span>
-      <span className="cm-btn cm-btn-primary">Mark Ready</span>
-    </div>
-  </>
+  <DesktopShots
+    shots={[
+      { src: G + "kitchen-new-order-thumb.webp", full: G + "kitchen-new-order.webp", alt: "Kitchen Command with a new order", label: "New Order" },
+      { src: G + "kitchen-preparing-thumb.webp", full: G + "kitchen-preparing.webp", alt: "Kitchen Command preparing an order", label: "Preparing" },
+      { src: G + "kitchen-ready-thumb.webp", full: G + "kitchen-ready.webp", alt: "Kitchen Command with a ready order", label: "Ready" },
+    ]}
+  />
 );
 
 function ChefModule() {
@@ -69,19 +47,20 @@ function ChefModule() {
     <ModulePage
       label="CHEF MODULE"
       title={<>What a <span>chef</span> can do</>}
-      intro="Manage kitchen orders, prepare food on time and keep the waiter updated, all on one screen."
+      intro="Kitchen Command shows every order live, with timers and progress, so the kitchen runs without paper slips."
       actionsTitle="Everything a chef can do"
-      actionsSub="A smooth kitchen from the first order to the last."
+      actionsSub="From a new order to a ready dish."
       actions={actions}
       screen={screen}
+      screenType="browser"
       journeyTitle="An order in the kitchen"
-      journeySub="From the moment it arrives to the moment it is served."
+      journeySub="From received to handed over, in six steps."
       journey={journey}
-      whyTitle="A calmer, faster kitchen"
+      whyTitle="Better for the kitchen, better for guests"
       benefits={benefits}
-      ctaTitle="See the kitchen display live"
-      ctaText="Book a free 15-minute demo and watch an order move through the kitchen."
-      backText="See how the chef works together with the waiter, customer, manager and admin."
+      ctaTitle="See the kitchen screen live"
+      ctaText="Book a free 15-minute demo and watch an order move through Kitchen Command."
+      backText="See how the chef works together with the customer, waiter, manager and admin."
     />
   );
 }

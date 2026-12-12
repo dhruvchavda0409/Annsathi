@@ -1,104 +1,231 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import "./Modules.css";
+import "../styles/pages/Modules.css";
 
+const G = "/images/gallery/";
+
+/* Order same hai jo Roles aur Gallery page mein hai */
 const modules = [
   {
-    icon: "🧑",
+    role: "Customer",
+    accent: "#f97316",
     title: "Customer Module",
     description:
-      "Discover restaurants, browse menus, order food, make payments and track orders.",
-    features: ["Online Ordering", "Payments", "Live Tracking"],
+      "Guests scan the table QR, browse the menu, order and track the order live. No app to install.",
+    features: ["QR Table Ordering", "Live Order Tracking", "Bill & PDF Receipt"],
+    screens: ["Login", "Menu", "Cart", "Order Tracking", "Bill"],
     path: "/modules/customer",
+    shots: [
+      { src: G + "customer-menu.webp", alt: "Customer menu" },
+      { src: G + "customer-cart.webp", alt: "Customer cart" },
+      { src: G + "customer-track-order.webp", alt: "Customer order tracking" },
+    ],
+    full: [
+      { src: G + "customer-menu.webp", alt: "Customer menu" },
+      { src: G + "customer-cart.webp", alt: "Customer cart" },
+      { src: G + "customer-track-order.webp", alt: "Customer order tracking" },
+    ],
   },
   {
-    icon: "👨‍💼",
-    title: "Manager Module",
-    description:
-      "Manage restaurant operations, staff, inventory and sales reports.",
-    features: ["Staff Management", "Inventory", "Reports"],
-    path: "/modules/manager",
-  },
-  {
-    icon: "👨‍🍳",
-    title: "Chef Module",
-    description:
-      "Manage kitchen orders, food preparation and order completion.",
-    features: ["Kitchen Display", "Order Queue", "Food Preparation"],
-    path: "/modules/chef",
-  },
-  {
-    icon: "🛡️",
-    title: "Admin Module",
-    description:
-      "Manage restaurant branches, users and overall system settings.",
-    features: ["Branch Management", "User Control", "Analytics"],
-    path: "/modules/admin",
-  },
-  {
-    icon: "🛎️",
+    role: "Waiter",
+    accent: "#e11d48",
     title: "Waiter Module",
     description:
-      "Manage table orders, customer requests and restaurant service.",
-    features: ["Table Management", "Order Taking", "Service Updates"],
+      "Take orders, serve ready dishes and keep an eye on every table from the Waiter Station.",
+    features: ["Ready Pickup Alerts", "Take Order", "Add Dishes"],
+    screens: ["Waiter Station", "Floor Tables", "Ready to Serve"],
     path: "/modules/waiter",
+    shots: [{ src: G + "waiter-tables-thumb.webp", alt: "Waiter station" }],
+    full: [{ src: G + "waiter-tables.webp", alt: "Waiter station" }],
+  },
+  {
+    role: "Chef",
+    accent: "#16a34a",
+    title: "Chef Module",
+    description:
+      "Kitchen Command shows every order with a timer. Start dishes and mark them ready in one tap.",
+    features: ["Order Queue", "Start All Prep", "Mark All Ready"],
+    screens: ["New / Placed", "Preparing", "Ready"],
+    path: "/modules/chef",
+    shots: [{ src: G + "kitchen-preparing-thumb.webp", alt: "Kitchen command" }],
+    full: [{ src: G + "kitchen-preparing.webp", alt: "Kitchen command" }],
+  },
+  {
+    role: "Manager",
+    accent: "#2563eb",
+    title: "Manager Module",
+    description:
+      "Accept or reject orders, watch live table status and settle bills from Floor Control.",
+    features: ["Accept / Reject Orders", "Instant Bill", "Live Table Status"],
+    screens: ["Floor Control", "Staff Members", "Menu Dashboard", "Inventory Control", "Tables & QR Setup", "Tax Invoices"],
+    path: "/modules/manager",
+    shots: [{ src: G + "manager-floor-control-thumb.webp", alt: "Manager floor control" }],
+    full: [{ src: G + "manager-floor-control.webp", alt: "Manager floor control" }],
+  },
+  {
+    role: "Admin",
+    accent: "#7c3aed",
+    title: "Admin Module",
+    description:
+      "Revenue, orders and staff of the whole business on one dashboard, with full control of the setup.",
+    features: ["Revenue Trend", "Live Orders Feed", "Staff & Menu Control"],
+    screens: ["Admin Dashboard", "Order History", "Customers & History", "Tax Invoices"],
+    path: "/modules/admin",
+    shots: [{ src: G + "admin-dashboard-thumb.webp", alt: "Admin dashboard" }],
+    full: [{ src: G + "admin-dashboard.webp", alt: "Admin dashboard" }],
   },
 ];
 
+const flow = ["Customer orders", "Manager accepts", "Chef cooks", "Waiter serves", "Customer pays"];
+
 function Modules() {
+  const [preview, setPreview] = useState(null);
+
+  useEffect(() => {
+    if (!preview) return undefined;
+
+    const onKey = (e) => {
+      if (e.key === "Escape") setPreview(null);
+    };
+    window.addEventListener("keydown", onKey);
+
+    const old = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = old;
+    };
+  }, [preview]);
+
   return (
-    <div className="modules-page">
-      <section className="modules-hero">
-        <div className="container">
-          <span className="section-label">ANNSATHI ECOSYSTEM</span>
+    <>
+      <section className="page-hero">
+        <span className="section-label">ANNSATHI ECOSYSTEM</span>
+        <h1>
+          Powerful Modules for <span>Every Restaurant Role</span>
+        </h1>
+        <p>
+          Five connected modules, one for each person in your restaurant. Every
+          order moves from the table to the kitchen to the bill without a
+          single paper slip.
+        </p>
 
-          <h1>
-            Powerful Modules for
-            <br />
-            <span className="text-orange">Every Restaurant Role</span>
-          </h1>
-
-          <p>
-            A connected restaurant management system designed to make every
-            operation easier, faster and smarter.
-          </p>
-        </div>
+        <ol className="md-flow" aria-label="How the modules connect">
+          {flow.map((f, i) => (
+            <li key={f}>
+              <span>{f}</span>
+              {i < flow.length - 1 && <i aria-hidden="true">→</i>}
+            </li>
+          ))}
+        </ol>
       </section>
 
-      <section className="modules-section">
-        <div className="container">
+      <section className="page-section">
+        <div className="page-container">
           <div className="section-heading">
             <span className="section-label">EXPLORE MODULES</span>
             <h2>Choose Your Module</h2>
-            <p>Every role gets the tools and features needed to perform better.</p>
+            <p>Click a screen to see it full size, or open the module to learn more.</p>
           </div>
 
-          <div className="all-modules-grid">
-            {modules.map((item, index) => (
-              <div className="all-module-card" key={item.path}>
-                <div className="all-module-top">
-                  <div className="module-icon">{item.icon}</div>
-                  <span className="module-number">0{index + 1}</span>
+          <div className="md-grid">
+            {modules.map((m, index) => (
+              <article
+                className={`md-card ${index === modules.length - 1 ? "md-span" : ""}`}
+                key={m.path}
+                style={{ "--accent": m.accent }}
+              >
+                <button
+                  type="button"
+                  className="md-shot"
+                  onClick={() => setPreview(m)}
+                  aria-label={`View ${m.role} screen in full`}
+                >
+                  <div className={`md-imgs md-imgs-${m.shots.length}`}>
+                    {m.shots.map((s) => (
+                      <img key={s.src} src={s.src} alt={s.alt} loading="lazy" />
+                    ))}
+                  </div>
+                  <span className="md-view">👁 View full image</span>
+                  <span className="md-num">0{index + 1}</span>
+                </button>
+
+                <div className="md-body">
+                  <span className="md-role">{m.role}</span>
+                  <h3>{m.title}</h3>
+                  <p>{m.description}</p>
+
+                  <div className="md-tags">
+                    {m.features.map((f) => (
+                      <span key={f}>✓ {f}</span>
+                    ))}
+                  </div>
+
+                  <div className="md-screens">
+                    <small>Screens inside</small>
+                    <ul>
+                      {m.screens.map((s) => (
+                        <li key={s}>{s}</li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <Link to={m.path} className="md-link">
+                    Explore {m.role} Module →
+                  </Link>
                 </div>
-
-                <h3>{item.title}</h3>
-                <p>{item.description}</p>
-
-                <div className="module-tags">
-                  {item.features.map((feature) => (
-                    <span key={feature}>{feature}</span>
-                  ))}
-                </div>
-
-                <Link to={item.path} className="module-link">
-                  Explore Module →
-                </Link>
-              </div>
+              </article>
             ))}
           </div>
         </div>
       </section>
-    </div>
+
+      {/* CTA */}
+      <section className="page-section md-cta-section">
+        <div className="page-container md-cta">
+          <h2>Want to see every module live?</h2>
+          <p>Book a free 15-minute demo and we will walk you through all five.</p>
+          <div className="md-cta-buttons">
+            <Link to="/contact" className="btn btn-primary">
+              Book Free Demo →
+            </Link>
+            <Link to="/gallery" className="btn btn-outline">
+              View Gallery
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* PREVIEW */}
+      {preview && (
+        <div
+          className="md-lb"
+          onClick={() => setPreview(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${preview.role} screen`}
+        >
+          <button type="button" className="md-lb-close" onClick={() => setPreview(null)} aria-label="Close">
+            ✕
+          </button>
+
+          <div className="md-lb-view" onClick={(e) => e.stopPropagation()}>
+            <div className="md-lb-imgs">
+              {preview.full.map((s) => (
+                <img key={s.src} src={s.src} alt={s.alt} />
+              ))}
+            </div>
+            <div className="md-lb-cap">
+              <b>{preview.title}</b>
+              <Link to={preview.path} onClick={() => setPreview(null)}>
+                Explore module →
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
   );
 }
 

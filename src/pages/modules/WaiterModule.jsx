@@ -1,59 +1,48 @@
 import React from "react";
 import ModulePage from "../../components/ModulePage";
+import PhoneRow from "../../components/PhoneRow";
+import Ico from "../../components/Ico";
+
+const G = "/images/gallery/";
 
 const actions = [
-  { icon: "🪑", title: "See all tables", text: "Know which tables are free, occupied, reserved or waiting for food, in real time." },
-  { icon: "📝", title: "Take orders fast", text: "Punch orders on a phone or tablet, with notes like extra spicy or no onion." },
-  { icon: "➕", title: "Add items anytime", text: "Add more dishes to a running order without creating a new one." },
-  { icon: "👨‍🍳", title: "Send to kitchen", text: "Orders reach the chef screen instantly. No walking, no paper slips." },
-  { icon: "🔔", title: "Get ready alerts", text: "A clear alert shows when a dish is ready, so food is served hot." },
-  { icon: "🙋", title: "Handle guest requests", text: "See when a guest calls from the QR menu and respond quickly." },
-  { icon: "🧾", title: "Generate the bill", text: "Create the bill with taxes and discounts, and mark payment as done." },
-  { icon: "🧹", title: "Free the table", text: "Mark the table clear after the guest leaves, ready for the next one." },
+  { icon: <Ico name="grid" />, title: "Waiter Station overview", text: "Counters for ready pickup, table calls, occupied tables and dishes served today, all in one place." },
+  { icon: <Ico name="bell" />, title: "Ready pickup alerts", text: "The moment the kitchen marks dishes ready, the order appears under Ready to Serve with the table and guest name." },
+  { icon: <Ico name="volume" />, title: "Table calls and audio alerts", text: "When a guest taps the bell, the call shows up under Table Calls. Sound alerts make sure nothing is missed." },
+  { icon: <Ico name="table" />, title: "Floor tables", text: "See every table as Available, Occupied or Cleaning, with seats and the guest's name. Search or filter in a tap." },
+  { icon: <Ico name="plus" />, title: "Take Order", text: "For a free table, tap Take Order and punch the order for the guest." },
+  { icon: <Ico name="dish" />, title: "Add Dishes", text: "A guest wants more? Add dishes to the running order of an occupied table." },
+  { icon: <Ico name="check" />, title: "Deliver dishes", text: "Deliver each dish, or tap Deliver All, as the food reaches the table." },
+  { icon: <Ico name="receipt" />, title: "Mark Delivered to Table", text: "One tap closes the order, and the guest's live tracker and the kitchen both stay in sync." },
 ];
 
 const journey = [
-  { title: "Greet", text: "Seat the guests and open the table." },
-  { title: "Order", text: "Take the order on the phone." },
-  { title: "Send", text: "Send it to the kitchen in one tap." },
-  { title: "Alert", text: "Get notified when food is ready." },
-  { title: "Serve", text: "Serve the table, add more if asked." },
-  { title: "Bill", text: "Generate the bill and free the table." },
+  { title: "Check floor", text: "Sees every table and its status." },
+  { title: "Take order", text: "Takes an order for a free table." },
+  { title: "Get alert", text: "Ready dishes show up instantly." },
+  { title: "Pick up", text: "Collects the dishes from the kitchen." },
+  { title: "Deliver", text: "Serves each dish at the table." },
+  { title: "Mark done", text: "Marks the order delivered." },
 ];
 
 const benefits = [
-  "Less running between the table and the kitchen",
-  "No handwriting mistakes or lost slips",
-  "Food reaches the guest while it is still hot",
-  "Each waiter can handle more tables with ease",
+  "Fewer trips to the kitchen to check on orders",
+  "Instant alert when food is ready",
+  "Every table's status at a glance",
+  "No paper slips to carry or lose",
 ];
 
+/* waiter-phone-serve.webp = phone-style (9:16) crop of the real Waiter Station screen.
+   Jab phone se asli screenshots mil jayein, to unhe yahan jodo (row apne aap bhar jayegi). */
 const screen = (
-  <>
-    <div className="cm-screen-head">
-      <b>Waiter • Rahul</b>
-      <small>Section A • 6 tables</small>
-    </div>
-
-    <div className="mk-tables">
-      <div className="mk-table free">T-01<small>Free</small></div>
-      <div className="mk-table ready">T-02<small>Food ready</small></div>
-      <div className="mk-table busy">T-03<small>Occupied</small></div>
-      <div className="mk-table busy">T-04<small>Occupied</small></div>
-      <div className="mk-table reserved">T-05<small>Reserved</small></div>
-      <div className="mk-table free">T-06<small>Free</small></div>
-    </div>
-
-    <div className="mk-alert">🔔 T-02 is ready. Pick up the order.</div>
-
-    <div className="cm-item"><span>T-03 • 3 items</span><b>Cooking</b></div>
-    <div className="cm-item"><span>T-04 • 2 items</span><b>Served</b></div>
-
-    <div className="cm-btns">
-      <span className="cm-btn cm-btn-primary">+ Add Items</span>
-      <span className="cm-btn">Print Bill</span>
-    </div>
-  </>
+  <PhoneRow
+    ratio="450 / 800"
+    shots={[
+      { src: G + "waiter-phone-serve.webp", alt: "Waiter station, ready to serve", label: "Ready to Serve" },
+      // { src: G + "waiter-phone-calls.webp", alt: "Waiter table calls", label: "Table Calls" },
+      // { src: G + "waiter-phone-tables.webp", alt: "Waiter floor tables", label: "Floor Tables" },
+    ]}
+  />
 );
 
 function WaiterModule() {
@@ -61,18 +50,19 @@ function WaiterModule() {
     <ModulePage
       label="WAITER MODULE"
       title={<>What a <span>waiter</span> can do</>}
-      intro="Take orders faster, avoid mistakes and serve guests on time, all from a phone or tablet."
+      intro="Take orders, serve ready dishes and keep an eye on every table from one Waiter Station."
       actionsTitle="Everything a waiter can do"
-      actionsSub="Simple tools made for a busy restaurant floor."
+      actionsSub="Fast actions for a busy floor."
       actions={actions}
       screen={screen}
+      screenType="phones"
       journeyTitle="A waiter's service flow"
-      journeySub="From greeting the guest to freeing the table, in six steps."
+      journeySub="From checking the floor to a delivered order, in six steps."
       journey={journey}
-      whyTitle="Smoother service for everyone on the floor"
+      whyTitle="Better for waiters, better for guests"
       benefits={benefits}
-      ctaTitle="See the waiter app live"
-      ctaText="Book a free 15-minute demo and try taking an order on a real table screen."
+      ctaTitle="See the waiter screen live"
+      ctaText="Book a free 15-minute demo and try the Waiter Station yourself."
       backText="See how the waiter works together with the customer, chef, manager and admin."
     />
   );

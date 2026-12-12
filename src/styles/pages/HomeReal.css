@@ -1,0 +1,113 @@
+/* ===== HERO: asli Business Dashboard ===== */
+.hero-shot {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  background: #fff;
+  border: 1px solid var(--line, #e2e8f0);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 25px 70px rgba(15, 23, 42, 0.16);
+  animation: fadeUp 0.8s ease;
+}
+
+.hs-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 11px 16px;
+  background: #f1f5f9;
+  border-bottom: 1px solid var(--line, #e2e8f0);
+}
+
+.hs-bar i { width: 10px; height: 10px; border-radius: 50%; }
+.hs-bar i:nth-child(1) { background: #fca5a5; }
+.hs-bar i:nth-child(2) { background: #fcd34d; }
+.hs-bar i:nth-child(3) { background: #86efac; }
+
+.hs-bar span {
+  margin-left: 10px;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.hs-bar em {
+  margin-left: auto;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: #ecfdf5;
+  color: #059669;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 800;
+}
+
+.hero-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ===== ABOUT: screenshot collage ===== */
+.about-collage {
+  position: relative;
+  padding-bottom: 70px;
+}
+
+.ac-main {
+  margin: 0;
+  background: #fff;
+  border: 1px solid var(--line, #e2e8f0);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 25px 70px rgba(15, 23, 42, 0.14);
+}
+
+.ac-main img { display: block; width: 100%; height: auto; }
+
+.ac-phone {
+  position: absolute;
+  right: 6%;
+  bottom: 0;
+  width: 34%;
+  padding: 7px;
+  border-radius: 26px;
+  background: var(--ink, #0f172a);
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.32);
+  animation: float 5s infinite ease-in-out;
+}
+
+.ac-phone img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 19px;
+}
+
+/* ===== MODULE CARDS: screenshot thumbnail ===== */
+.module-card .module-thumb {
+  aspect-ratio: 16 / 10;
+  margin-bottom: 18px;
+  border: 1px solid var(--line, #e2e8f0);
+  border-radius: 12px;
+  background: #f1f5f9;
+  overflow: hidden;
+}
+
+.module-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top left;
+  transition: transform 0.5s ease;
+}
+
+.module-card:hover .module-thumb img { transform: scale(1.07); }
+
+.module-card h3 .mi { margin-right: 6px; }
+
+@media (max-width: 768px) {
+  .about-collage { padding-bottom: 56px; }
+  .ac-phone { width: 40%; }
+}

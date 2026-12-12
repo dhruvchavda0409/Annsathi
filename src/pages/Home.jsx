@@ -1,68 +1,25 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import CTA from "../components/CTA";
-import FeaturesPage from "./FeaturesPage";
+import LiveJourney from "../components/LiveJourney";
 import "../styles/pages/Home.css";
+import "../styles/pages/HomeReal.css";
+
+const IMG = "/images/gallery/";
 
 const modules = [
-  {
-    icon: "🧑",
-    title: "Customer Module",
-    description: "Online ordering, payments and order tracking.",
-    path: "/modules/customer",
-  },
-  {
-    icon: "👨‍💼",
-    title: "Manager Module",
-    description: "Manage staff, operations and restaurant performance.",
-    path: "/modules/manager",
-  },
-  {
-    icon: "👨‍🍳",
-    title: "Chef Module",
-    description: "Manage kitchen orders and food preparation.",
-    path: "/modules/chef",
-  },
-  {
-    icon: "🛡️",
-    title: "Admin Module",
-    description: "Control branches, users and system settings.",
-    path: "/modules/admin",
-  },
-  {
-    icon: "🛎️",
-    title: "Waiter Module",
-    description: "Take orders, manage tables and serve customers.",
-    path: "/modules/waiter",
-  },
+  { icon: "🧑", title: "Customer Module", description: "Scan the QR, order, track the order live and get the bill.", path: "/modules/customer", img: "customer-menu.webp" },
+  { icon: "👨‍💼", title: "Manager Module", description: "Accept orders, control tables and run the floor live.", path: "/modules/manager", img: "manager-floor-control.webp" },
+  { icon: "👨‍🍳", title: "Chef Module", description: "Cook from a live board with timers and one-tap status.", path: "/modules/chef", img: "kitchen-preparing.webp" },
+  { icon: "🛡️", title: "Admin Module", description: "Revenue, staff, menu and table QR setup in one place.", path: "/modules/admin", img: "admin-dashboard.webp" },
+  { icon: "🛎️", title: "Waiter Module", description: "Ready-to-serve alerts, floor tables and fast order entry.", path: "/modules/waiter", img: "waiter-serve.webp" },
 ];
-
-const weekDays = ["M", "T", "W", "T", "F", "S", "S"];
-const weekHeights = [45, 70, 55, 90, 65, 100, 78];
 
 const facts = [
   { value: "5", label: "Role-based modules" },
-  { value: "GST", label: "Ready billing" },
-  { value: "UPI", label: "QR payments" },
-  { value: "Live", label: "Kitchen display" },
-];
-
-const steps = [
-  {
-    icon: "📱",
-    title: "Guest scans & orders",
-    text: "Customers scan the table QR, browse the menu and place the order from their phone.",
-  },
-  {
-    icon: "👨‍🍳",
-    title: "Kitchen gets it live",
-    text: "The order reaches the chef screen instantly. Waiters get an alert when food is ready.",
-  },
-  {
-    icon: "🧾",
-    title: "Bill, pay, report",
-    text: "Generate GST bill, take UPI payment and see sales reports in real time.",
-  },
+  { value: "QR", label: "Table ordering" },
+  { value: "Live", label: "Kitchen board" },
+  { value: "PDF", label: "Invoice & receipts" },
 ];
 
 function Home() {
@@ -108,56 +65,25 @@ function Home() {
             <div className="hero-decoration decoration-one"></div>
             <div className="hero-decoration decoration-two"></div>
 
-            <div className="dashboard-card">
-              <div className="dashboard-top">
-                <div>
-                  <span className="dashboard-small">RESTAURANT OVERVIEW</span>
-                  <h3>Business Dashboard</h3>
-                </div>
-                <span className="live-dot">● Live</span>
+            <figure className="hero-shot">
+              <div className="hs-bar">
+                <i></i><i></i><i></i>
+                <span>Business Dashboard</span>
+                <em>● Live</em>
               </div>
-
-              <div className="dashboard-stats">
-                <div className="stat-box">
-                  <span>Total Orders</span>
-                  <h2>248</h2>
-                  <small>↗ Today's activity</small>
-                </div>
-
-                <div className="stat-box">
-                  <span>Total Revenue</span>
-                  <h2>₹48.5K</h2>
-                  <small>↗ Sales overview</small>
-                </div>
-              </div>
-
-              <div className="dashboard-chart">
-                <div className="chart-heading">
-                  <strong>Weekly Performance</strong>
-                  <span>Last 7 days</span>
-                </div>
-
-                <div className="chart-bars">
-                  {weekHeights.map((height, index) => (
-                    <div className="chart-column" key={index}>
-                      <div style={{ height: `${height}%` }}></div>
-                      <span>{weekDays[index]}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="dashboard-bottom">
-                <span>🟢 All Systems Running</span>
-                <span>Powered by AnnSathi</span>
-              </div>
-            </div>
+              <img
+                src={IMG + "business-dashboard.webp"}
+                alt="AnnSathi admin business dashboard"
+                width="1586"
+                height="860"
+              />
+            </figure>
 
             <div className="floating-card floating-orders">
               <span>🛍️</span>
               <div>
-                <strong>New Order</strong>
-                <small>Order received!</small>
+                <strong>New Order #239</strong>
+                <small>Table 13 • 4 dishes</small>
               </div>
             </div>
 
@@ -165,7 +91,7 @@ function Home() {
               <span>👨‍🍳</span>
               <div>
                 <strong>Kitchen Ready</strong>
-                <small>Operations active</small>
+                <small>Order #239 is ready to serve</small>
               </div>
             </div>
           </div>
@@ -184,44 +110,28 @@ function Home() {
         </div>
       </section>
 
-      {/* FEATURES (bento, id="features" is inside Features.jsx) */}
-      <FeaturesPage />
-
-      {/* HOW IT WORKS */}
-      <section className="section home-hiw" id="how">
-        <div className="container">
-          <div className="section-heading">
-            <span className="section-label">HOW IT WORKS</span>
-            <h2>From table to bill in 3 simple steps</h2>
-            <p>No paper slips, no confusion, no waiting.</p>
-          </div>
-
-          <div className="hiw-grid">
-            {steps.map((s, i) => (
-              <div className="hiw-card" key={s.title}>
-                <span className="hiw-number">{i + 1}</span>
-                <div className="hiw-icon">{s.icon}</div>
-                <h3>{s.title}</h3>
-                <p>{s.text}</p>
-              </div>
-            ))}
-          </div>
-
-          <div className="hiw-action">
-            <Link to="/how-it-works" className="btn btn-outline">
-              See Full Walkthrough →
-            </Link>
-          </div>
-        </div>
-      </section>
+      {/* LIVE ORDER JOURNEY (real screens) */}
+      <LiveJourney />
 
       {/* ABOUT */}
       <section className="section home-about" id="about">
         <div className="container about-grid">
-          <div className="about-illustration">
-            <div className="about-main-icon">🍽️</div>
-            <div className="about-mini-icon">📊</div>
-            <div className="about-mini-icon second">🚀</div>
+          <div className="about-collage">
+            <figure className="ac-main">
+              <div className="hs-bar">
+                <i></i><i></i><i></i>
+                <span>Floor Control</span>
+              </div>
+              <img
+                src={IMG + "manager-floor-control.webp"}
+                alt="Manager floor control screen"
+                loading="lazy"
+              />
+            </figure>
+
+            <div className="ac-phone">
+              <img src={IMG + "customer-menu.webp"} alt="Customer QR menu on a phone" loading="lazy" />
+            </div>
           </div>
 
           <div className="about-content">
@@ -268,9 +178,14 @@ function Home() {
           <div className="module-grid">
             {modules.map((item) => (
               <div className="module-card" key={item.title}>
-                <div className="module-icon">{item.icon}</div>
+                <div className="module-thumb">
+                  <img src={IMG + item.img} alt={item.title} loading="lazy" />
+                </div>
 
-                <h3>{item.title}</h3>
+                <h3>
+                  <span className="mi">{item.icon}</span>
+                  {item.title}
+                </h3>
                 <p>{item.description}</p>
 
                 <Link to={item.path}>Explore Module →</Link>
