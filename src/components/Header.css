@@ -1,3 +1,4 @@
+
 /* ================= HEADER ================= */
 
 .site-header {
@@ -22,30 +23,42 @@
   gap: 20px;
 }
 
-/* ================= LOGO ================= */
+/* ================= LOGO & BRAND NAME ================= */
 
 .brand {
-  display: flex;
+  display: inline-flex;
   align-items: center;
+  justify-content: flex-start;
+  gap: 5px;
   flex-shrink: 0;
+  width: auto;
+  text-decoration: none;
 }
 
-.brand img {
-  width: 210px;
-  height: 70px;
+.brand img,
+.brand .header-logo {
+  width: 65px;
+  height: 65px;
   object-fit: contain;
-  object-position: left center;
+  object-position: center;
+  display: block;
+  margin: 0;
+  border-radius: 10px;
 }
 
-.brand-text {
-  color: var(--ink, #0f172a);
-  font-size: 24px;
+.brand-name {
+  color: #2455a4;
+  font-size: 25px;
   font-weight: 800;
-  letter-spacing: -0.5px;
+  letter-spacing: -1px;
+  white-space: nowrap;
+  margin: 0;
+  line-height: 1;
 }
 
-.brand-text span {
-  color: var(--brand, #e11d48);
+.brand-name span {
+  color: #f47b35;
+  margin-left: 2px;
 }
 
 /* ================= NAV LINKS ================= */
@@ -71,7 +84,8 @@
   color: var(--brand, #e11d48);
 }
 
-/* active page ke neeche chhoti rose line (sirf laptop par) */
+/* Active page underline */
+
 .nav-links > a:not(.nav-cta)::after,
 .nav-drop-link::after {
   content: "";
@@ -92,7 +106,8 @@
   transform: scaleX(1);
 }
 
-/* "Get Started" button */
+/* ================= GET STARTED BUTTON ================= */
+
 .nav-links .nav-cta {
   padding: 13px 22px;
   border-radius: 999px;
@@ -100,7 +115,10 @@
   color: #fff;
   font-weight: 800;
   box-shadow: 0 10px 26px rgba(225, 29, 72, 0.35);
-  transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
 .nav-links .nav-cta:hover {
@@ -110,7 +128,8 @@
   box-shadow: 0 14px 34px rgba(225, 29, 72, 0.5);
 }
 
-/* hamburger (laptop par chhupa) */
+/* ================= HAMBURGER ================= */
+
 .menu-toggle {
   display: none;
   background: none;
@@ -121,7 +140,7 @@
   cursor: pointer;
 }
 
-/* ================= MODULES: hover par sub-modules ================= */
+/* ================= MODULES DROPDOWN ================= */
 
 .nav-drop {
   position: relative;
@@ -138,7 +157,8 @@
   transition: transform 0.25s ease;
 }
 
-/* menu ke andar ke links */
+/* Dropdown links */
+
 .nav-links .nav-drop-menu .drop-all {
   display: flex;
   justify-content: space-between;
@@ -202,9 +222,10 @@
   color: #64748b;
 }
 
-/* ================= LAPTOP: dropdown box ================= */
+/* ================= LAPTOP DROPDOWN ================= */
 
 @media (min-width: 1051px) {
+
   .nav-drop-menu {
     position: absolute;
     top: calc(100% + 18px);
@@ -218,11 +239,13 @@
     opacity: 0;
     visibility: hidden;
     transform: translateY(10px);
-    transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s;
+    transition:
+      opacity 0.22s ease,
+      transform 0.22s ease,
+      visibility 0.22s;
     z-index: 1100;
   }
 
-  /* link aur box ke beech ka gap, taaki cursor jaate waqt menu band na ho */
   .nav-drop-menu::before {
     content: "";
     position: absolute;
@@ -239,7 +262,6 @@
     transform: none;
   }
 
-  /* click ke baad menu band rahe jab tak cursor bahar na jaye */
   .nav-drop.hide .nav-drop-menu {
     opacity: 0;
     visibility: hidden;
@@ -255,9 +277,10 @@
   }
 }
 
-/* ================= CHHOTA LAPTOP ================= */
+/* ================= SMALL LAPTOP ================= */
 
 @media (max-width: 1250px) {
+
   .nav-links {
     gap: 16px;
   }
@@ -270,21 +293,29 @@
     padding: 12px 18px;
   }
 
-  .brand img {
-    width: 190px;
+  .brand img,
+  .brand .header-logo {
+    width: 60px;
+    height: 60px;
   }
 }
 
 /* ================= TABLET / MOBILE ================= */
 
 @media (max-width: 1050px) {
+
   .nav-container {
     min-height: 72px;
   }
 
-  .brand img {
-    width: 170px;
-    height: 60px;
+  .brand img,
+  .brand .header-logo {
+    width: 55px;
+    height: 55px;
+  }
+
+  .brand-name {
+    font-size: 22px;
   }
 
   .menu-toggle {
@@ -319,11 +350,14 @@
     border-bottom: 1px solid var(--line, #e2e8f0);
   }
 
-  /* underline mobile par nahi */
+  /* Mobile underline hidden */
+
   .nav-links > a::after,
   .nav-drop-link::after {
     display: none;
   }
+
+  /* Mobile CTA */
 
   .nav-links .nav-cta {
     width: 100%;
@@ -333,7 +367,8 @@
     padding: 14px 20px;
   }
 
-  /* sub-modules hamesha menu ke andar dikhte hain */
+  /* Mobile dropdown */
+
   .nav-drop {
     width: 100%;
   }
@@ -360,5 +395,33 @@
     width: 100%;
     padding: 10px;
     border-bottom: none;
+  }
+}
+
+/* ================= SMALL MOBILE ================= */
+
+@media (max-width: 480px) {
+
+  .nav-container {
+    width: 94%;
+    gap: 8px;
+  }
+
+  .brand {
+    gap: 4px;
+  }
+
+  .brand img,
+  .brand .header-logo {
+    width: 48px;
+    height: 48px;
+  }
+
+  .brand-name {
+    font-size: 20px;
+  }
+
+  .menu-toggle {
+    font-size: 25px;
   }
 }

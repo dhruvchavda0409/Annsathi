@@ -162,3 +162,37 @@
     transform: none;
   }
 }
+
+
+.footer-logo {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  display: block;
+  margin-bottom: 15px;
+  border-radius: 12px;
+}
+
+.footer-logo-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.footer-logo {
+  width: 65px;
+  height: 65px;
+  object-fit: contain;
+}
+
+.footer-brand-name {
+  font-size: 28px;
+  font-weight: 800;
+  color: white;
+}
+
+.footer-brand-name span {
+  color: #ff984f;
+  margin-left: 3px;
+}

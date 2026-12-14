@@ -1,6 +1,6 @@
+
 import React, { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
-import Logo from "./Logo";
 import "./Header.css";
 
 const subModules = [
@@ -17,14 +17,24 @@ function Header() {
 
   const closeAll = () => {
     setMenuOpen(false);
-    setHideDrop(true); // click ke baad menu turant band, jab tak cursor bahar na jaye
+    setHideDrop(true);
   };
 
   return (
     <header className="site-header">
       <div className="nav-container">
-        <Link to="/" className="brand" onClick={closeAll}>
-          <Logo size={42} />
+
+        {/* AnnSathi Original Logo */}
+              <Link to="/" className="brand" onClick={closeAll}>
+                <img
+                  src="/annsathi logo.png"
+                  alt="AnnSathi Logo"
+                  className="header-logo"
+                />
+        
+                <span className="brand-name">
+                    Ann<span>साथी</span>
+                </span>
         </Link>
 
         <button
@@ -37,19 +47,24 @@ function Header() {
         </button>
 
         <nav className={`nav-links ${menuOpen ? "active" : ""}`}>
+
           <NavLink to="/" end onClick={closeAll}>Home</NavLink>
           <NavLink to="/about" onClick={closeAll}>About</NavLink>
 
-          {/* MODULES: cursor aate hi sab sub-modules dikhte hain */}
           <div
             className={`nav-drop ${hideDrop ? "hide" : ""}`}
             onMouseLeave={() => setHideDrop(false)}
           >
-            <NavLink to="/modules" className="nav-drop-link" onClick={closeAll}>
+            <NavLink
+              to="/modules"
+              className="nav-drop-link"
+              onClick={closeAll}
+            >
               Modules
             </NavLink>
 
             <div className="nav-drop-menu">
+
               <Link to="/modules" className="drop-all" onClick={closeAll}>
                 <span>All Modules</span>
                 <span>→</span>
@@ -63,12 +78,14 @@ function Header() {
                   onClick={closeAll}
                 >
                   <span className="drop-icon">{m.icon}</span>
+
                   <span className="drop-text">
                     <b>{m.name}</b>
                     <small>{m.text}</small>
                   </span>
                 </Link>
               ))}
+
             </div>
           </div>
 
@@ -81,6 +98,7 @@ function Header() {
           <Link to="/contact" className="nav-cta" onClick={closeAll}>
             Get Started →
           </Link>
+
         </nav>
       </div>
     </header>
