@@ -58,7 +58,7 @@ const benefits = [
 const screen = (
   <DesktopShots
     shots={[
-      { src: G + "admin-dashboard-thumb.webp", full: G + "admin-dashboard.webp", alt: "Admin dashboard", label: "Admin Dashboard" },
+      { src: G + "admin-dashboard.webp", full: G + "admin-dashboard.webp", alt: "Admin dashboard", label: "Admin Dashboard" },
     ]}
   />
 );
