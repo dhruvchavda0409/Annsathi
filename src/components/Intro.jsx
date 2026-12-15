@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import "./Intro.css";
-const logo = `${process.env.PUBLIC_URL}/annsathi-logo.png`;
+const logo = `${process.env.PUBLIC_URL}/annsathi logo.png`;
 
 const KEY = "annsathi-intro-seen";
 const DURATION = 2200; // counter kitni der chalega (ms)
