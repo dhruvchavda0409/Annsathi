@@ -4,6 +4,25 @@ import "../styles/pages/Modules.css";
 
 const G = "/images/gallery/";
 
+/* Section labels: LIVE ORDER JOURNEY jevu look (orange, bold, glow). Hover ma kai nahi thay.
+   Inline style che etle bija CSS thi override nahi thay. */
+const labelStyle = {
+  display: "inline-block",
+  position: "relative",
+  top: "-14px", // vadhare upar joiye to value motti karo (jem ke -24px)
+  marginBottom: "6px",
+  padding: "10px 24px",
+  borderRadius: "999px",
+  fontSize: "17px",
+  fontWeight: 800,
+  letterSpacing: "0.6px",
+  background: "#fff1e6",
+  color: "#ea580c",
+  border: "1.5px solid #f97316",
+  boxShadow: "0 4px 14px rgba(249, 115, 22, 0.28)",
+  cursor: "default",
+};
+
 /* Order = ek order ka safar: Customer, Manager, Chef, Waiter, Admin */
 const modules = [
   {
@@ -106,7 +125,9 @@ function Modules() {
   return (
     <>
       <section className="page-hero">
-        <span className="section-label">ANNSATHI ECOSYSTEM</span>
+        <span className="section-label" style={labelStyle}>
+          EXPLORE OUR ANNSATHI ECOSYSTEM
+        </span>
         <h1>
           Powerful Modules for <span>Every Restaurant Role</span>
         </h1>
@@ -129,7 +150,9 @@ function Modules() {
       <section className="page-section">
         <div className="page-container">
           <div className="section-heading">
-            <span className="section-label">STEP BY STEP</span>
+            <span className="section-label" style={labelStyle}>
+              STEP BY STEP
+            </span>
             <h2>Follow the order through every module</h2>
             <p>Click a screen to see it full size, or open the module to learn more.</p>
           </div>
