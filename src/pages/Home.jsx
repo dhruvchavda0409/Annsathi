@@ -52,7 +52,7 @@ const facts = [
 function Home() {
   return (
     <>
-      <style>{labelCss}</style>
+      <style>{section-label}</style>
 
       {/* HERO */}
       <section className="hero-section">
