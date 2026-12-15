@@ -33,14 +33,12 @@ const benefits = [
 ];
 
 /* waiter-phone-serve.webp = phone-style (9:16) crop of the real Waiter Station screen.
-   Jab phone se asli screenshots mil jayein, to unhe yahan jodo (row apne aap bhar jayegi). */
+   Phone se asli screenshots mil jayein to yahan jod do, row apne aap bhar jayegi. */
 const screen = (
   <PhoneRow
     ratio="450 / 800"
     shots={[
       { src: G + "waiter-phone-serve.webp", alt: "Waiter station, ready to serve", label: "Ready to Serve" },
-      // { src: G + "waiter-phone-calls.webp", alt: "Waiter table calls", label: "Table Calls" },
-      // { src: G + "waiter-phone-tables.webp", alt: "Waiter floor tables", label: "Floor Tables" },
     ]}
   />
 );

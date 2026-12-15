@@ -1,7 +1,5 @@
 /* ===== Headings ===== */
-.mp-heading {
-  margin-bottom: 28px;
-}
+.mp-heading { margin-bottom: 28px; }
 
 .mp-heading h2 {
   color: var(--ink, #0f172a);
@@ -16,13 +14,8 @@
   margin: 0;
 }
 
-.mp-center {
-  text-align: center;
-}
-
-.mp-soft {
-  background: var(--brand-soft, #fff7f5);
-}
+.mp-center { text-align: center; }
+.mp-soft { background: var(--brand-soft, #fff7f5); }
 
 /* ===== Action cards ===== */
 .mp-actions {
@@ -115,7 +108,9 @@
 
 /* ===== Layout: row of phones on top, actions below (Customer, Waiter) ===== */
 .mp-phones {
+  width: 100%;
   max-width: 100%;
+  min-width: 0;
   margin: 0 auto;
 }
 
@@ -127,15 +122,22 @@
   align-items: start;
 }
 
+.mp-side-info { min-width: 0; }
+
 .mp-side-shot {
   position: sticky;
   top: 100px;
+  min-width: 0;
+}
+
+.mp-side-shot img {
+  max-width: 100%;
+  height: auto;
+  display: block;
 }
 
 /* <ModulePage flip /> puts the photo on the left */
-.mp-flip .mp-side-shot {
-  order: -1;
-}
+.mp-flip .mp-side-shot { order: -1; }
 
 /* ===== Journey ===== */
 .mp-journey {
@@ -180,10 +182,7 @@
   box-shadow: 0 6px 16px rgba(225, 29, 72, 0.35);
 }
 
-.mp-journey b {
-  color: var(--ink, #0f172a);
-  font-size: 15px;
-}
+.mp-journey b { color: var(--ink, #0f172a); font-size: 15px; }
 
 .mp-journey small {
   color: var(--text, #475569);
@@ -252,13 +251,8 @@
 }
 
 /* ===== CTA ===== */
-.mp-cta-section {
-  background: var(--brand-soft, #fff1f2);
-}
-
-.mp-cta {
-  text-align: center;
-}
+.mp-cta-section { background: var(--brand-soft, #fff1f2); }
+.mp-cta { text-align: center; }
 
 .mp-cta h2 {
   color: var(--ink, #0f172a);
@@ -267,10 +261,7 @@
   margin-bottom: 10px;
 }
 
-.mp-cta p {
-  color: var(--text, #475569);
-  margin-bottom: 26px;
-}
+.mp-cta p { color: var(--text, #475569); margin-bottom: 26px; }
 
 .mp-cta-buttons {
   display: flex;
@@ -279,7 +270,7 @@
   gap: 14px;
 }
 
-/* ===== Responsive (all in one place) ===== */
+/* ===== Responsive ===== */
 @media (max-width: 1000px) {
   .mp-actions-4 { grid-template-columns: repeat(2, 1fr); }
 
@@ -288,10 +279,7 @@
 }
 
 @media (max-width: 960px) {
-  .mp-side {
-    grid-template-columns: 1fr;
-    gap: 28px;
-  }
+  .mp-side { grid-template-columns: 1fr; gap: 28px; }
 
   .mp-side-shot,
   .mp-flip .mp-side-shot {
