@@ -1,6 +1,24 @@
-
 import React, { useState } from "react";
 import "../styles/pages/Contact.css";
+
+/* Section labels: LIVE ORDER JOURNEY jevu look (orange, bold, glow). Hover ma kai nahi thay.
+   Inline style che etle bija CSS thi override nahi thay. */
+const labelStyle = {
+  display: "inline-block",
+  position: "relative",
+  top: "-14px", // vadhare upar joiye to value motti karo (jem ke -24px)
+  marginBottom: "6px",
+  padding: "10px 24px",
+  borderRadius: "999px",
+  fontSize: "17px",
+  fontWeight: 800,
+  letterSpacing: "0.6px",
+  background: "#fff1e6",
+  color: "#ea580c",
+  border: "1.5px solid #f97316",
+  boxShadow: "0 4px 14px rgba(249, 115, 22, 0.28)",
+  cursor: "default",
+};
 
 const MANAGER_WHATSAPP = "918320912746";
 
@@ -144,7 +162,9 @@ function Contact() {
     <>
       {/* HERO */}
       <section className="page-hero">
-        <span className="section-label">GET IN TOUCH</span>
+        <span className="section-label" style={labelStyle}>
+          GET IN TOUCH
+        </span>
 
         <h1>
           See <span>AnnSathi</span> Live in Action
@@ -163,7 +183,7 @@ function Contact() {
           {/* LEFT */}
           <div className="contact-left">
 
-            <span className="contact-label">
+            <span className="section-label" style={labelStyle}>
               CONTACT INFORMATION
             </span>
 

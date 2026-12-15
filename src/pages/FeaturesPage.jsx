@@ -3,6 +3,25 @@ import React from "react";
 import { Link } from "react-router-dom";
 import "../styles/pages/FeaturesPage.css";
 
+/* Section labels: LIVE ORDER JOURNEY jevu look (orange, bold, glow). Hover ma kai nahi thay.
+   Inline style che etle bija CSS thi override nahi thay. */
+const labelStyle = {
+  display: "inline-block",
+  position: "relative",
+  top: "-14px", // vadhare upar joiye to value motti karo (jem ke -24px)
+  marginBottom: "6px",
+  padding: "10px 24px",
+  borderRadius: "999px",
+  fontSize: "17px",
+  fontWeight: 800,
+  letterSpacing: "0.6px",
+  background: "#fff1e6",
+  color: "#ea580c",
+  border: "1.5px solid #f97316",
+  boxShadow: "0 4px 14px rgba(249, 115, 22, 0.28)",
+  cursor: "default",
+};
+
 const groups = [
   {
     id: "admin",
@@ -243,56 +262,15 @@ const groups = [
 function FeaturesPage() {
   return (
     <>
-      {/* HERO */}
-      <section className="fp-hero">
-        <div className="fp-hero-content">
-          <span className="fp-hero-badge">
-            ✨ POWERFUL FEATURES OF ANNSATHI
-          </span>
-
-          <h1>
-            Everything Your Restaurant
-            <span> Needs to Grow.</span>
-          </h1>
-
-          <p>
-            From complete business control to seamless customer ordering,
-            AnnSathi brings every restaurant role together in one smart platform.
-          </p>
-
-          <div className="fp-hero-actions">
-            <Link to="/contact" className="fp-btn fp-btn-primary">
-              Book Free Demo →
-            </Link>
-
-            <a href="#admin" className="fp-btn fp-btn-light">
-              Explore Features ↓
-            </a>
-          </div>
-
-          <div className="fp-hero-points">
-            <span>✓ 5 Dedicated Modules</span>
-            <span>✓ Smart Restaurant Operations</span>
-            <span>✓ One Connected Platform</span>
-          </div>
-        </div>
-      </section>
-
-      {/* ROLE OVERVIEW */}
-      <section className="fp-overview">
-        <div className="fp-overview-grid">
-          {groups.map((group) => (
-            <a
-              href={`#${group.id}`}
-              className={`fp-overview-card ${group.theme}`}
-              key={group.id}
-            >
-              <span>{group.icon}</span>
-              <strong>{group.title.replace(" Features", "")}</strong>
-              <small>Explore module ↗</small>
-            </a>
-          ))}
-        </div>
+      <section className="page-hero">
+        <span className="section-label">FEATURES</span>
+        <h1>
+          Everything your restaurant <span>needs</span>
+        </h1>
+        <p>
+          One platform for ordering, kitchen, billing and reports, built for
+          the way Indian restaurants actually work.
+        </p>
       </section>
 
       {/* ROLE-WISE FEATURES */}

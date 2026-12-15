@@ -16,42 +16,13 @@ import "../styles/pages/HomeReal.css";
 
 const IMG = "/images/gallery/";
 
+
 const modules = [
-  {
-    icon: "🧑",
-    title: "Customer Module",
-    description: "Scan the QR, order, track the order live and get the bill.",
-    path: "/modules/customer",
-    img: "customer-menu.webp",
-  },
-  {
-    icon: "👨‍💼",
-    title: "Manager Module",
-    description: "Accept orders, control tables and run the floor live.",
-    path: "/modules/manager",
-    img: "manager-floor-control.webp",
-  },
-  {
-    icon: "👨‍🍳",
-    title: "Chef Module",
-    description: "Cook from a live board with timers and one-tap status.",
-    path: "/modules/chef",
-    img: "kitchen-preparing.webp",
-  },
-  {
-    icon: "🛡️",
-    title: "Admin Module",
-    description: "Revenue, staff, menu and table QR setup in one place.",
-    path: "/modules/admin",
-    img: "admin-dashboard.webp",
-  },
-  {
-    icon: "🛎️",
-    title: "Waiter Module",
-    description: "Ready-to-serve alerts, floor tables and fast order entry.",
-    path: "/modules/waiter",
-    img: "waiter-serve.webp",
-  },
+  { icon: "🧑", title: "Customer Module", description: "Scan the QR, order, track the order live and get the bill.", path: "/modules/customer", img: "customer-menu.webp" },
+  { icon: "👨‍💼", title: "Manager Module", description: "Accept orders, control tables and run the floor live.", path: "/modules/manager", img: "manager-floor-control.webp" },
+  { icon: "👨‍🍳", title: "Chef Module", description: "Cook from a live board with timers and one-tap status.", path: "/modules/chef", img: "kitchen-preparing.webp" },
+  { icon: "🛡️", title: "Admin Module", description: "Revenue, staff, menu and table QR setup in one place.", path: "/modules/admin", img: "admin-dashboard.webp" },
+  { icon: "🛎️", title: "Waiter Module", description: "Ready-to-serve alerts, floor tables and fast order entry.", path: "/modules/waiter", img: "waiter-serve.webp" },
 ];
 
 // FACT STRIP WITH ICONS
@@ -81,13 +52,15 @@ const facts = [
 function Home() {
   return (
     <>
+      <style>{labelCss}</style>
+
       {/* HERO */}
       <section className="hero-section">
         <div className="container hero-grid">
 
           <div className="hero-content">
             <span className="hero-badge">
-              ✨ COMPLETE RESTAURANT MANAGEMENT SYSTEM
+              <span aria-hidden="true">✨ </span>COMPLETE RESTAURANT MANAGEMENT SYSTEM
             </span>
 
             <h1>
@@ -119,8 +92,8 @@ function Home() {
           </div>
 
           <div className="hero-image-area">
-            <div className="hero-decoration decoration-one"></div>
-            <div className="hero-decoration decoration-two"></div>
+            <div className="hero-decoration decoration-one" aria-hidden="true"></div>
+            <div className="hero-decoration decoration-two" aria-hidden="true"></div>
 
             <figure className="hero-shot">
               <div className="hs-bar">
@@ -137,7 +110,7 @@ function Home() {
               />
             </figure>
 
-            <div className="floating-card floating-orders">
+            <div className="floating-card floating-orders" aria-hidden="true">
               <span>🛍️</span>
               <div>
                 <strong>New Order #239</strong>
@@ -145,7 +118,7 @@ function Home() {
               </div>
             </div>
 
-            <div className="floating-card floating-kitchen">
+            <div className="floating-card floating-kitchen" aria-hidden="true">
               <span>👨‍🍳</span>
               <div>
                 <strong>Kitchen Ready</strong>
@@ -252,10 +225,7 @@ function Home() {
         <div className="container">
 
           <div className="section-heading">
-            <span className="section-label">
-              OUR MODULES
-            </span>
-
+            <span className="section-label">OUR MODULES</span>
             <h2>One System, Multiple Roles</h2>
 
             <p>
@@ -268,7 +238,6 @@ function Home() {
 
             {modules.map((item) => (
               <div className="module-card" key={item.title}>
-
                 <div className="module-thumb">
                   <img
                     src={IMG + item.img}
@@ -278,7 +247,7 @@ function Home() {
                 </div>
 
                 <h3>
-                  <span className="mi">{item.icon}</span>
+                  <span className="mi" aria-hidden="true">{item.icon}</span>
                   {item.title}
                 </h3>
 
