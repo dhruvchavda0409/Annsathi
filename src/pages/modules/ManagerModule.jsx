@@ -35,8 +35,8 @@ const benefits = [
 const screen = (
   <DesktopShots
     shots={[
-      { src: G + "manager-accept-order-thumb.webp", full: G + "manager-accept-order.webp", alt: "Manager accepting a new order", label: "Accept Order" },
-      { src: G + "manager-floor-control-thumb.webp", full: G + "manager-floor-control.webp", alt: "Manager floor control", label: "Floor Control" },
+      { src: G + "manager-accept-order.webp", full: G + "manager-accept-order.webp", alt: "Manager accepting a new order", label: "Accept Order" },
+      { src: G + "manager-floor-control.webp", full: G + "manager-floor-control.webp", alt: "Manager floor control", label: "Floor Control" },
     ]}
   />
 );

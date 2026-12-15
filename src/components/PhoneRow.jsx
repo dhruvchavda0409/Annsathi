@@ -35,7 +35,7 @@ function PhoneRow({ shots, ratio = "630 / 1220" }) {
   return (
     <>
       <div className="phr">
-        <div className="phr-track">
+        <div className={`phr-track ${shots.length > 5 ? "phr-wrap" : ""}`}>
           {shots.map((s, n) => (
             <figure className="phr-item" key={s.src}>
               <button

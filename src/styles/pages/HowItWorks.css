@@ -1,9 +1,10 @@
 /* ===== TIMELINE ===== */
 .hw-timeline {
   position: relative;
-  max-width: 900px;
+  max-width: 1180px;
   margin: 0 auto;
   padding: 10px 0;
+  list-style: none;
 }
 
 /* beech ki vertical line */
@@ -19,23 +20,28 @@
   border-radius: 3px;
 }
 
+/* har step = ek row: text card + photo */
 .hw-step {
   position: relative;
-  width: 50%;
-  padding: 0 44px 40px 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 90px;
+  align-items: center;
+  margin-bottom: 64px;
 }
 
-.hw-step:nth-child(even) {
-  margin-left: 50%;
-  padding: 0 0 40px 44px;
-}
+.hw-step:last-child { margin-bottom: 0; }
+
+/* even steps: photo left, card right */
+.hw-step:nth-child(even) .hw-card { order: 2; }
 
 .hw-dot {
   position: absolute;
-  top: 22px;
-  right: -19px;
-  width: 38px;
-  height: 38px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 40px;
+  height: 40px;
   display: grid;
   place-items: center;
   border-radius: 50%;
@@ -48,11 +54,7 @@
   z-index: 2;
 }
 
-.hw-step:nth-child(even) .hw-dot {
-  right: auto;
-  left: -19px;
-}
-
+/* ===== card ===== */
 .hw-card {
   background: #fff;
   border: 1px solid var(--line, #e2e8f0);
@@ -112,6 +114,9 @@
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
 }
 
 .hw-card li {
@@ -122,6 +127,75 @@
   font-weight: 700;
   padding: 6px 11px;
   border-radius: 999px;
+}
+
+/* ===== photo side ===== */
+.hw-media {
+  min-width: 0;
+}
+
+/* PhoneShots ko frame ke andar fit karo */
+.hw-media .ps {
+  width: 100%;
+  border-radius: 0;
+  box-shadow: none;
+  background: #f8fafc;
+}
+
+.hw-media .ps img {
+  object-fit: contain;
+  object-position: top center;
+}
+
+/* phone frame (customer screens) */
+.hw-phone {
+  width: min(270px, 100%);
+  margin: 0 auto;
+  padding: 6px;
+  border-radius: 36px;
+  background: #0f172a;
+  box-shadow: 0 24px 55px rgba(15, 23, 42, 0.28);
+}
+
+.hw-phone .ps {
+  border-radius: 30px;
+  overflow: hidden;
+}
+
+/* browser frame (admin, manager, chef, waiter screens) */
+.hw-browser {
+  overflow: hidden;
+  border: 1px solid var(--line, #e2e8f0);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 22px 50px rgba(15, 23, 42, 0.16);
+}
+
+.hw-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  background: #f1f5f9;
+  border-bottom: 1px solid var(--line, #e2e8f0);
+}
+
+.hw-bar i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #cbd5e1;
+}
+
+.hw-bar i:nth-child(1) { background: #fb7185; }
+.hw-bar i:nth-child(2) { background: #fbbf24; }
+.hw-bar i:nth-child(3) { background: #4ade80; }
+
+.hw-bar span {
+  margin-left: 8px;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 700;
 }
 
 /* ===== BEFORE / AFTER ===== */
@@ -195,25 +269,34 @@
 }
 
 /* ===== RESPONSIVE ===== */
-@media (max-width: 760px) {
-  .hw-timeline::before {
-    left: 19px;
-  }
+@media (max-width: 1000px) {
+  .hw-step { column-gap: 60px; }
+}
 
-  .hw-step,
-  .hw-step:nth-child(even) {
-    width: 100%;
-    margin-left: 0;
-    padding: 0 0 30px 56px;
-  }
+@media (max-width: 860px) {
+  .hw-timeline::before { left: 19px; }
 
-  .hw-dot,
-  .hw-step:nth-child(even) .hw-dot {
-    left: 0;
-    right: auto;
-  }
-
-  .hw-compare {
+  /* ek column: pehle card, neeche photo */
+  .hw-step {
     grid-template-columns: 1fr;
+    row-gap: 20px;
+    padding-left: 56px;
+    margin-bottom: 48px;
+    align-items: start;
   }
+
+  .hw-step:nth-child(even) .hw-card { order: 0; }
+
+  .hw-dot {
+    top: 0;
+    left: 19px;
+    transform: translate(-50%, 0);
+  }
+
+  .hw-compare { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hw-card { transition: none; }
+  .hw-card:hover { transform: none; }
 }

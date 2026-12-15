@@ -35,9 +35,9 @@ const benefits = [
 const screen = (
   <DesktopShots
     shots={[
-      { src: G + "kitchen-new-order-thumb.webp", full: G + "kitchen-new-order.webp", alt: "Kitchen Command with a new order", label: "New Order" },
-      { src: G + "kitchen-preparing-thumb.webp", full: G + "kitchen-preparing.webp", alt: "Kitchen Command preparing an order", label: "Preparing" },
-      { src: G + "kitchen-ready-thumb.webp", full: G + "kitchen-ready.webp", alt: "Kitchen Command with a ready order", label: "Ready" },
+      { src: G + "kitchen-new-order.webp", full: G + "kitchen-new-order.webp", alt: "Kitchen Command with a new order", label: "New Order" },
+      { src: G + "kitchen-preparing.webp", full: G + "kitchen-preparing.webp", alt: "Kitchen Command preparing an order", label: "Preparing" },
+      { src: G + "kitchen-order-ready.webp", full: G + "kitchen-order-ready.webp", alt: "Kitchen Command with a ready order", label: "Ready" },
     ]}
   />
 );

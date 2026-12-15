@@ -43,11 +43,11 @@
 
 .gl-tab.active em { background: #fff; color: var(--brand, #e11d48); }
 
-/* ===== grid ===== */
+/* ===== grid (2 columns) ===== */
 .gl-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 26px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px;
   align-items: stretch;
 }
 
@@ -74,12 +74,12 @@
   to   { opacity: 1; transform: none; }
 }
 
-/* thumbnail: poora screenshot dikhta hai */
+/* thumbnail: poora screenshot dikhta hai (2 column me bada) */
 .gl-thumb {
   position: relative;
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 4 / 3;
   padding: 0;
   border: none;
   background: linear-gradient(135deg, var(--brand-soft, #fff1f2), #fff);
@@ -94,7 +94,7 @@
   transition: transform 0.5s ease;
 }
 
-.gl-thumb.is-phone img { padding: 12px; }
+.gl-thumb.is-phone img { padding: 8px; }
 
 .gl-item:hover .gl-thumb img { transform: scale(1.04); }
 
@@ -148,17 +148,17 @@
   flex-direction: column;
   flex: 1;
   gap: 8px;
-  padding: 20px 22px 24px;
+  padding: 22px 26px 26px;
 }
 
 .gl-item figcaption b {
   color: var(--ink, #0f172a);
-  font-size: 18px;
+  font-size: 19px;
 }
 
 .gl-text {
   color: var(--text, #475569);
-  font-size: 13px;
+  font-size: 13.5px;
   line-height: 1.75;
 }
 
@@ -329,10 +329,6 @@
 .gl-nav:hover { background: var(--brand, #e11d48); color: #fff; }
 
 /* ===== responsive ===== */
-@media (max-width: 1000px) {
-  .gl-grid { grid-template-columns: repeat(2, 1fr); }
-}
-
 @media (max-width: 860px) {
   .gl-view {
     grid-template-columns: 1fr;
@@ -343,7 +339,9 @@
 }
 
 @media (max-width: 640px) {
-  .gl-grid { grid-template-columns: 1fr; }
+  .gl-grid { grid-template-columns: 1fr; gap: 22px; }
+  .gl-thumb { aspect-ratio: 1 / 1; }
+  .gl-item figcaption { padding: 18px 18px 22px; }
   .gl-lightbox { padding: 12px; }
 
   .gl-nav {
@@ -358,4 +356,14 @@
 
   .gl-prev { left: 8px; }
   .gl-next { right: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gl-item,
+  .gl-lightbox { animation: none; }
+  .gl-item,
+  .gl-thumb img,
+  .gl-zoom { transition: none; }
+  .gl-item:hover { transform: none; }
+  .gl-item:hover .gl-thumb img { transform: none; }
 }

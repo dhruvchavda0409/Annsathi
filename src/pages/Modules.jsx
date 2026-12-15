@@ -4,10 +4,11 @@ import "../styles/pages/Modules.css";
 
 const G = "/images/gallery/";
 
-/* Order same hai jo Roles aur Gallery page mein hai */
+/* Order = ek order ka safar: Customer, Manager, Chef, Waiter, Admin */
 const modules = [
   {
     role: "Customer",
+    step: "Customer orders",
     accent: "#f97316",
     title: "Customer Module",
     description:
@@ -27,31 +28,8 @@ const modules = [
     ],
   },
   {
-    role: "Waiter",
-    accent: "#e11d48",
-    title: "Waiter Module",
-    description:
-      "Take orders, serve ready dishes and keep an eye on every table from the Waiter Station.",
-    features: ["Ready Pickup Alerts", "Take Order", "Add Dishes"],
-    screens: ["Waiter Station", "Floor Tables", "Ready to Serve"],
-    path: "/modules/waiter",
-    shots: [{ src: G + "waiter-tables-thumb.webp", alt: "Waiter station" }],
-    full: [{ src: G + "waiter-tables.webp", alt: "Waiter station" }],
-  },
-  {
-    role: "Chef",
-    accent: "#16a34a",
-    title: "Chef Module",
-    description:
-      "Kitchen Command shows every order with a timer. Start dishes and mark them ready in one tap.",
-    features: ["Order Queue", "Start All Prep", "Mark All Ready"],
-    screens: ["New / Placed", "Preparing", "Ready"],
-    path: "/modules/chef",
-    shots: [{ src: G + "kitchen-preparing-thumb.webp", alt: "Kitchen command" }],
-    full: [{ src: G + "kitchen-preparing.webp", alt: "Kitchen command" }],
-  },
-  {
     role: "Manager",
+    step: "Manager accepts",
     accent: "#2563eb",
     title: "Manager Module",
     description:
@@ -63,7 +41,34 @@ const modules = [
     full: [{ src: G + "manager-floor-control.webp", alt: "Manager floor control" }],
   },
   {
+    role: "Chef",
+    step: "Chef cooks",
+    accent: "#16a34a",
+    title: "Chef Module",
+    description:
+      "Kitchen Command shows every order with a timer. Start dishes and mark them ready in one tap.",
+    features: ["Order Queue", "Start All Prep", "Mark All Ready"],
+    screens: ["New / Placed", "Preparing", "Ready"],
+    path: "/modules/chef",
+    shots: [{ src: G + "kitchen-preparing-thumb.webp", alt: "Kitchen command" }],
+    full: [{ src: G + "kitchen-preparing.webp", alt: "Kitchen command" }],
+  },
+  {
+    role: "Waiter",
+    step: "Waiter serves",
+    accent: "#e11d48",
+    title: "Waiter Module",
+    description:
+      "Take orders, serve ready dishes and keep an eye on every table from the Waiter Station.",
+    features: ["Ready Pickup Alerts", "Take Order", "Add Dishes"],
+    screens: ["Waiter Station", "Floor Tables", "Ready to Serve"],
+    path: "/modules/waiter",
+    shots: [{ src: G + "waiter-tables-thumb.webp", alt: "Waiter station" }],
+    full: [{ src: G + "waiter-tables.webp", alt: "Waiter station" }],
+  },
+  {
     role: "Admin",
+    step: "Admin tracks it all",
     accent: "#7c3aed",
     title: "Admin Module",
     description:
@@ -76,7 +81,7 @@ const modules = [
   },
 ];
 
-const flow = ["Customer orders", "Manager accepts", "Chef cooks", "Waiter serves", "Customer pays"];
+const idOf = (m) => `step-${m.role.toLowerCase()}`;
 
 function Modules() {
   const [preview, setPreview] = useState(null);
@@ -112,10 +117,10 @@ function Modules() {
         </p>
 
         <ol className="md-flow" aria-label="How the modules connect">
-          {flow.map((f, i) => (
-            <li key={f}>
-              <span>{f}</span>
-              {i < flow.length - 1 && <i aria-hidden="true">→</i>}
+          {modules.map((m, i) => (
+            <li key={m.path}>
+              <a href={`#${idOf(m)}`}>{m.step}</a>
+              {i < modules.length - 1 && <i aria-hidden="true">→</i>}
             </li>
           ))}
         </ol>
@@ -124,60 +129,73 @@ function Modules() {
       <section className="page-section">
         <div className="page-container">
           <div className="section-heading">
-            <span className="section-label">EXPLORE MODULES</span>
-            <h2>Choose Your Module</h2>
+            <span className="section-label">STEP BY STEP</span>
+            <h2>Follow the order through every module</h2>
             <p>Click a screen to see it full size, or open the module to learn more.</p>
           </div>
 
-          <div className="md-grid">
+          <ol className="md-steps">
             {modules.map((m, index) => (
-              <article
-                className={`md-card ${index === modules.length - 1 ? "md-span" : ""}`}
+              <li
+                className="md-step"
+                id={idOf(m)}
                 key={m.path}
                 style={{ "--accent": m.accent }}
               >
-                <button
-                  type="button"
-                  className="md-shot"
-                  onClick={() => setPreview(m)}
-                  aria-label={`View ${m.role} screen in full`}
-                >
-                  <div className={`md-imgs md-imgs-${m.shots.length}`}>
-                    {m.shots.map((s) => (
-                      <img key={s.src} src={s.src} alt={s.alt} loading="lazy" />
-                    ))}
-                  </div>
-                  <span className="md-view">👁 View full image</span>
-                  <span className="md-num">0{index + 1}</span>
-                </button>
-
-                <div className="md-body">
-                  <span className="md-role">{m.role}</span>
-                  <h3>{m.title}</h3>
-                  <p>{m.description}</p>
-
-                  <div className="md-tags">
-                    {m.features.map((f) => (
-                      <span key={f}>✓ {f}</span>
-                    ))}
-                  </div>
-
-                  <div className="md-screens">
-                    <small>Screens inside</small>
-                    <ul>
-                      {m.screens.map((s) => (
-                        <li key={s}>{s}</li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <Link to={m.path} className="md-link">
-                    Explore {m.role} Module →
-                  </Link>
+                <div className="md-rail" aria-hidden="true">
+                  <b>{index + 1}</b>
+                  <i></i>
                 </div>
-              </article>
+
+                <article className="md-card">
+                  <button
+                    type="button"
+                    className="md-shot"
+                    onClick={() => setPreview(m)}
+                    aria-label={`View ${m.role} screen in full`}
+                  >
+                    <div className={`md-imgs md-imgs-${m.shots.length}`}>
+                      {m.shots.map((s) => (
+                        <img key={s.src} src={s.src} alt={s.alt} loading="lazy" />
+                      ))}
+                    </div>
+                    <span className="md-view">👁 View full image</span>
+                  </button>
+
+                  <div className="md-body">
+                    <div className="md-meta">
+                      <span className="md-role">{m.role}</span>
+                      <span className="md-stepname">
+                        Step {index + 1} · {m.step}
+                      </span>
+                    </div>
+
+                    <h3>{m.title}</h3>
+                    <p>{m.description}</p>
+
+                    <div className="md-tags">
+                      {m.features.map((f) => (
+                        <span key={f}>✓ {f}</span>
+                      ))}
+                    </div>
+
+                    <div className="md-screens">
+                      <small>Screens inside</small>
+                      <ul>
+                        {m.screens.map((s) => (
+                          <li key={s}>{s}</li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <Link to={m.path} className="md-link">
+                      Explore {m.role} Module →
+                    </Link>
+                  </div>
+                </article>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 

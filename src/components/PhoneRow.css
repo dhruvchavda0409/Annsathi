@@ -192,3 +192,36 @@
   }
   .phr-phone:hover { transform: none; }
 }
+
+/* centre when it fits, scroll from the start when it does not */
+.phr-track { justify-content: flex-start; }
+.phr-track .phr-item:first-child { margin-left: auto; }
+.phr-track .phr-item:last-child { margin-right: auto; }
+
+/* many phones (Customer): wrap into rows of 4 */
+.phr-track.phr-wrap {
+  flex-wrap: wrap;
+  justify-content: center;
+  overflow: visible;
+  row-gap: 28px;
+}
+
+.phr-wrap .phr-item,
+.phr-wrap .phr-item:first-child,
+.phr-wrap .phr-item:last-child {
+  flex: 0 0 calc((100% - 3 * 28px) / 4);
+  min-width: 0;
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .phr-wrap .phr-item,
+  .phr-wrap .phr-item:first-child,
+  .phr-wrap .phr-item:last-child { flex-basis: calc((100% - 2 * 18px) / 3); }
+}
+
+@media (max-width: 560px) {
+  .phr-wrap .phr-item,
+  .phr-wrap .phr-item:first-child,
+  .phr-wrap .phr-item:last-child { flex-basis: calc((100% - 18px) / 2); }
+}

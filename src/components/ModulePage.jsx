@@ -89,6 +89,7 @@ function ModulePage({
             </div>
           )}
 
+          {/* "phones" layout: Customer, Waiter (full-width row of phones) */}
           {!isPhone && !isSide && (
             <>
               {heading}
