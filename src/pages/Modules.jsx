@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import "../styles/pages/Modules.css";
 
@@ -81,13 +81,38 @@ const modules = [
   },
 ];
 
+/* Section labels: LIVE ORDER JOURNEY jevu look (orange, bold, glow). Hover ma kai nahi thay.
+   Inline style che etle bija CSS thi override nahi thay. */
+const labelStyle = {
+  display: "inline-block",
+  position: "relative",
+  top: "-14px", // vadhare upar joiye to value motti karo (jem ke -24px)
+  marginBottom: "6px",
+  padding: "10px 24px",
+  borderRadius: "999px",
+  fontSize: "17px",
+  fontWeight: 800,
+  letterSpacing: "0.6px",
+  background: "#fff1e6",
+  color: "#ea580c",
+  border: "1.5px solid #f97316",
+  boxShadow: "0 4px 14px rgba(249, 115, 22, 0.28)",
+  cursor: "default",
+};
+
 const idOf = (m) => `step-${m.role.toLowerCase()}`;
 
 function Modules() {
   const [preview, setPreview] = useState(null);
+  const closeRef = useRef(null);
+  const lastFocused = useRef(null);
 
   useEffect(() => {
     if (!preview) return undefined;
+
+    // focus Close button, and remember what was focused before
+    lastFocused.current = document.activeElement;
+    closeRef.current?.focus();
 
     const onKey = (e) => {
       if (e.key === "Escape") setPreview(null);
@@ -100,13 +125,17 @@ function Modules() {
     return () => {
       window.removeEventListener("keydown", onKey);
       document.body.style.overflow = old;
+      // close thay tyare focus pachho aapo
+      lastFocused.current?.focus?.();
     };
   }, [preview]);
 
   return (
     <>
       <section className="page-hero">
-        <span className="section-label">ANNSATHI ECOSYSTEM</span>
+        <span className="section-label" style={labelStyle}>
+          ANNSATHI ECOSYSTEM
+        </span>
         <h1>
           Powerful Modules for <span>Every Restaurant Role</span>
         </h1>
@@ -129,8 +158,8 @@ function Modules() {
       <section className="page-section">
         <div className="page-container">
           <div className="section-heading">
-            <span className="section-label">STEP BY STEP</span>
-            <h2>Follow the order through every module</h2>
+            <span className="section-label">EXPLORE MODULES</span>
+            <h2>Choose Your Module</h2>
             <p>Click a screen to see it full size, or open the module to learn more.</p>
           </div>
 
@@ -142,25 +171,20 @@ function Modules() {
                 key={m.path}
                 style={{ "--accent": m.accent }}
               >
-                <div className="md-rail" aria-hidden="true">
-                  <b>{index + 1}</b>
-                  <i></i>
-                </div>
-
-                <article className="md-card">
-                  <button
-                    type="button"
-                    className="md-shot"
-                    onClick={() => setPreview(m)}
-                    aria-label={`View ${m.role} screen in full`}
-                  >
-                    <div className={`md-imgs md-imgs-${m.shots.length}`}>
-                      {m.shots.map((s) => (
-                        <img key={s.src} src={s.src} alt={s.alt} loading="lazy" />
-                      ))}
-                    </div>
-                    <span className="md-view">👁 View full image</span>
-                  </button>
+                <button
+                  type="button"
+                  className="md-shot"
+                  onClick={() => setPreview(m)}
+                  aria-label={`View ${m.role} screen in full`}
+                >
+                  <div className={`md-imgs md-imgs-${m.shots.length}`}>
+                    {m.shots.map((s) => (
+                      <img key={s.src} src={s.src} alt={s.alt} loading="lazy" />
+                    ))}
+                  </div>
+                  <span className="md-view">👁 View full image</span>
+                  <span className="md-num">0{index + 1}</span>
+                </button>
 
                   <div className="md-body">
                     <div className="md-meta">
@@ -224,14 +248,20 @@ function Modules() {
           aria-modal="true"
           aria-label={`${preview.role} screen`}
         >
-          <button type="button" className="md-lb-close" onClick={() => setPreview(null)} aria-label="Close">
+          <button
+            ref={closeRef}
+            type="button"
+            className="md-lb-close"
+            onClick={() => setPreview(null)}
+            aria-label="Close"
+          >
             ✕
           </button>
 
           <div className="md-lb-view" onClick={(e) => e.stopPropagation()}>
             <div className="md-lb-imgs">
-              {preview.full.map((s) => (
-                <img key={s.src} src={s.src} alt={s.alt} />
+              {preview.full.map((s, i) => (
+                <img key={s.src + i} src={s.src} alt={s.alt} />
               ))}
             </div>
             <div className="md-lb-cap">

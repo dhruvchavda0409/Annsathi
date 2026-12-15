@@ -827,3 +827,77 @@ html.intro-playing .hero-image-area {
     padding: 54px 0;
   }
 }
+
+/* ================= MODULES: section upar + hover effect ================= */
+
+/* section thoda upar: upar ki khaali jagah kam (pehle 90px thi) */
+.App .section.home-modules {
+  padding-top: 50px;
+}
+
+.App .home-modules .section-heading {
+  margin-bottom: 40px;
+}
+
+/* card par mouse le jaane par */
+.App .home-modules .module-card {
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.App .home-modules .module-card:hover {
+  transform: translateY(-10px);
+  border-color: var(--brand, #f47c26);
+  box-shadow: 0 22px 50px rgba(244, 124, 38, 0.25);
+}
+
+/* screenshot thodi zoom hoti hai */
+.App .home-modules .module-thumb {
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.App .home-modules .module-thumb img {
+  transition: transform 0.5s ease;
+}
+
+.App .home-modules .module-card:hover .module-thumb img {
+  transform: scale(1.08);
+}
+
+/* title ka rang badalta hai */
+.App .home-modules .module-card h3 {
+  transition: color 0.3s ease;
+}
+
+.App .home-modules .module-card:hover h3 {
+  color: var(--brand-dark, #e0611a);
+}
+
+/* "Explore Module →" ka arrow aage khiskta hai */
+.App .home-modules .module-card .arrow {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.App .home-modules .module-card:hover .arrow {
+  transform: translateX(6px);
+}
+
+@media (max-width: 768px) {
+  .App .section.home-modules {
+    padding-top: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .App .home-modules .module-card,
+  .App .home-modules .module-thumb img,
+  .App .home-modules .module-card .arrow {
+    transition: none;
+  }
+  .App .home-modules .module-card:hover,
+  .App .home-modules .module-card:hover .module-thumb img,
+  .App .home-modules .module-card:hover .arrow {
+    transform: none;
+  }
+}

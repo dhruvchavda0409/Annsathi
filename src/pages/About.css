@@ -45,6 +45,13 @@
   margin-bottom: 0;
 }
 
+/* Mission / Vision heading ke saath SVG icon */
+.about-heading-with-icon {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
 /* Stats */
 .about-stats-section {
   background: #090909;
@@ -84,6 +91,25 @@
   display: block;
   font-size: 34px;
   margin-bottom: 12px;
+}
+
+/* SVG icon (emoji ki jagah) */
+.about-icon-svg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #d99a00; /* aapki gold theme ke saath match */
+  opacity: 1;
+  visibility: visible;
+  line-height: 1;
+}
+
+.about-icon-svg .svg-icon {
+  display: block;
+}
+
+.about-icon-svg--small {
+  flex-shrink: 0;
 }
 
 .about-value h3,
@@ -176,5 +202,12 @@
   .about-values,
   .about-roles {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Jinhone device mein "reduce motion" on rakha hai unke liye animation band */
+@media (prefers-reduced-motion: reduce) {
+  .about-stat {
+    transition: none !important;
   }
 }

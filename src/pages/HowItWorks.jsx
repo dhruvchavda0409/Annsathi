@@ -3,8 +3,6 @@ import { Link } from "react-router-dom";
 import PhoneShots from "../components/PhoneShots";
 import "../styles/pages/HowItWorks.css";
 
-const G = "/images/gallery/";
-
 const steps = [
   {
     icon: "⚙️",
@@ -128,7 +126,9 @@ function HowItWorks() {
   return (
     <>
       <section className="page-hero">
-        <span className="section-label">HOW IT WORKS</span>
+        <span className="section-label" style={labelStyle}>
+          HOW IT WORKS
+        </span>
         <h1>
           From table to bill in <span>6 simple steps</span>
         </h1>
