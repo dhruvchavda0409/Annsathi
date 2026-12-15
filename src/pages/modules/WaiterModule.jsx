@@ -1,6 +1,5 @@
 import React from "react";
 import ModulePage from "../../components/ModulePage";
-import PhoneRow from "../../components/PhoneRow";
 import Ico from "../../components/Ico";
 
 const G = "/images/gallery/";
@@ -57,14 +56,16 @@ const benefits = [
 
 /* waiter-phone-serve.webp = phone-style (9:16) crop of the real Waiter Station screen.
    Phone se asli screenshots mil jayein to yahan jod do, row apne aap bhar jayegi. */
+
 const screen = (
-  <PhoneRow
-    ratio="450 / 800"
-    shots={[
-      { src: G + "waiter-phone-serve.webp", alt: "Waiter station, ready to serve", label: "Ready to Serve" },
-    ]}
-  />
+  <div className="waiter-fullscreen">
+    <img
+      src={G + "waiter-serve.webp"}
+      alt="AnnSathi Waiter Station Full Dashboard"
+    />
+  </div>
 );
+
 
 function WaiterModule() {
   return (
