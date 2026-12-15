@@ -388,3 +388,527 @@
     font-size: 11px;
   }
 }
+
+
+
+/* ==========================================
+   ABOUT SECTION - LARGE DESIGN
+========================================== */
+
+.home-about {
+  padding-top: 110px;
+  padding-bottom: 110px;
+  overflow: hidden;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: 65px;
+}
+
+/* ABOUT IMAGE COLLAGE */
+
+.about-collage {
+  position: relative;
+  width: 100%;
+  min-height: 480px;
+  display: flex;
+  align-items: center;
+}
+
+.ac-main {
+  width: 88%;
+  margin: 0;
+  background: #fff;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 22px 55px rgba(20, 30, 70, 0.16);
+}
+
+.ac-main img {
+  display: block;
+  width: 100%;
+  height: 370px;
+  object-fit: contain;
+  padding: 8px;
+}
+
+.ac-phone {
+  position: absolute;
+  width: 230px;
+  right: 0;
+  bottom: -10px;
+  padding: 9px;
+  background: #151b3b;
+  border-radius: 28px;
+  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
+  z-index: 2;
+}
+
+.ac-phone img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+}
+
+/* ABOUT TEXT */
+
+.about-content {
+  max-width: 550px;
+}
+
+.about-content h2 {
+  font-size: clamp(32px, 4vw, 46px);
+  line-height: 1.2;
+  margin: 16px 0;
+}
+
+.about-content p {
+  font-size: 15px;
+  line-height: 1.9;
+  margin-bottom: 22px;
+}
+
+.about-content ul {
+  margin-bottom: 28px;
+}
+
+.about-content ul li {
+  font-size: 15px;
+  margin: 13px 0;
+}
+
+
+/* ==========================================
+   MODULES SECTION - LARGE CARDS
+========================================== */
+
+.home-modules {
+  padding-top: 100px;
+  padding-bottom: 110px;
+  background: var(--bg, #f7f8fc);
+}
+
+.home-modules .section-heading {
+  margin-bottom: 50px;
+}
+
+.home-modules .section-heading h2 {
+  font-size: clamp(30px, 4vw, 42px);
+  margin-top: 12px;
+}
+
+/* 3 LARGE CARDS PER ROW */
+
+.module-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 30px;
+  align-items: stretch;
+}
+
+/* MODULE CARD */
+
+.module-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0 0 25px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 20px;
+  overflow: hidden;
+  transition: all 0.35s ease;
+}
+
+.module-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--brand, #f47c26);
+  box-shadow: 0 20px 45px rgba(244, 124, 38, 0.15);
+}
+
+/* BIG FULL-WIDTH IMAGE */
+
+.module-thumb {
+  width: 100%;
+  height: 280px;
+  min-height: 280px;
+  margin: 0 0 22px;
+  padding: 12px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.module-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  transition: transform 0.45s ease;
+}
+
+.module-card:hover .module-thumb img {
+  transform: scale(1.04);
+}
+
+/* MODULE TITLE */
+
+.module-card h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 22px 12px;
+  color: var(--ink, #172554);
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.module-card h3 .mi {
+  font-size: 25px;
+}
+
+/* MODULE DESCRIPTION */
+
+.module-card p {
+  margin: 0 22px 22px;
+  min-height: 65px;
+  color: var(--text, #475569);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* MODULE LINK */
+
+.module-card > a {
+  display: inline-block;
+  margin: auto 22px 0;
+  padding-top: 12px;
+  color: var(--brand-dark, #e0611a);
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.module-card > a:hover {
+  color: var(--brand, #f47c26);
+}
+
+/* VIEW ALL BUTTON */
+
+.modules-action {
+  margin-top: 50px;
+  text-align: center;
+}
+
+
+/* ==========================================
+   TABLET RESPONSIVE
+========================================== */
+
+@media (max-width: 1000px) {
+
+  .about-grid {
+    gap: 35px;
+  }
+
+  .about-collage {
+    min-height: 390px;
+  }
+
+  .ac-main img {
+    height: 300px;
+  }
+
+  .ac-phone {
+    width: 180px;
+  }
+
+  .module-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .module-thumb {
+    height: 250px;
+    min-height: 250px;
+  }
+
+}
+
+
+/* ==========================================
+   MOBILE RESPONSIVE
+========================================== */
+
+@media (max-width: 650px) {
+
+  .home-about {
+    padding-top: 65px;
+    padding-bottom: 65px;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .about-collage {
+    min-height: 330px;
+  }
+
+  .ac-main {
+    width: 90%;
+  }
+
+  .ac-main img {
+    height: 250px;
+  }
+
+  .ac-phone {
+    width: 145px;
+    right: 0;
+    bottom: -5px;
+  }
+
+  .about-content {
+    max-width: 100%;
+  }
+
+  .about-content h2 {
+    font-size: 32px;
+  }
+
+  .module-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .home-modules {
+    padding-top: 65px;
+    padding-bottom: 70px;
+  }
+
+  .module-thumb {
+    height: 270px;
+    min-height: 270px;
+  }
+
+  .module-card h3 {
+    font-size: 18px;
+  }
+
+  .module-card p {
+    min-height: auto;
+  }
+
+}
+
+
+/* ==========================================
+   ABOUT SECTION - LIVE JOURNEY STYLE
+   BIG IMAGE TOP + DESCRIPTION BELOW
+========================================== */
+
+.home-about {
+  padding: 100px 0;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.about-grid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 45px;
+}
+
+/* IMAGE AREA */
+
+.about-collage {
+  position: relative;
+  width: 100%;
+  max-width: 1050px;
+  min-height: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px 0 25px;
+}
+
+/* MAIN DASHBOARD IMAGE */
+
+.ac-main {
+  width: 100%;
+  margin: 0;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 25px 65px rgba(15, 23, 42, 0.15);
+}
+
+.ac-main img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 560px;
+  object-fit: contain;
+  padding: 12px;
+}
+
+/* MOBILE IMAGE */
+
+.ac-phone {
+  position: absolute;
+  width: 230px;
+  right: 25px;
+  bottom: 0;
+  padding: 9px;
+  background: #151b3b;
+  border-radius: 27px;
+  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
+  z-index: 2;
+}
+
+.ac-phone img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 19px;
+}
+
+/* ABOUT CONTENT */
+
+.about-content {
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.about-content .section-label {
+  display: inline-block;
+  margin-bottom: 12px;
+}
+
+.about-content h2 {
+  font-size: clamp(30px, 4vw, 42px);
+  line-height: 1.2;
+  margin-bottom: 18px;
+}
+
+.about-content p {
+  max-width: 780px;
+  margin: 0 auto 25px;
+  font-size: 15px;
+  line-height: 1.9;
+  color: var(--text, #475569);
+}
+
+/* FEATURES */
+
+.about-content ul {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px 28px;
+  list-style: none;
+  padding: 0;
+  margin: 0 auto 30px;
+}
+
+.about-content ul li {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink, #172554);
+}
+
+/* BUTTON */
+
+.about-content .btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 900px) {
+
+  .home-about {
+    padding: 75px 0;
+  }
+
+  .about-collage {
+    max-width: 850px;
+  }
+
+  .ac-phone {
+    width: 190px;
+    right: 15px;
+  }
+
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 600px) {
+
+  .home-about {
+    padding: 55px 0;
+  }
+
+  .about-grid {
+    gap: 35px;
+  }
+
+  .about-collage {
+    padding-bottom: 15px;
+  }
+
+  .ac-main {
+    width: 100%;
+    border-radius: 15px;
+  }
+
+  .ac-main img {
+    padding: 6px;
+  }
+
+  .ac-phone {
+    width: 115px;
+    right: 5px;
+    bottom: 0;
+    padding: 5px;
+    border-radius: 17px;
+  }
+
+  .ac-phone img {
+    border-radius: 12px;
+  }
+
+  .about-content h2 {
+    font-size: 29px;
+  }
+
+  .about-content p {
+    font-size: 14px;
+  }
+
+  .about-content ul {
+    flex-direction: column;
+    align-items: center;
+    gap: 13px;
+  }
+
+}
+

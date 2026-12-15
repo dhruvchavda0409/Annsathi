@@ -129,7 +129,7 @@ function Modules() {
     <>
       <section className="page-hero">
         <span className="section-label" style={labelStyle}>
-          ANNSATHI ECOSYSTEM
+          EXPLORE OUR ANNSATHI ECOSYSTEM
         </span>
         <h1>
           Powerful Modules for <span>Every Restaurant Role</span>
