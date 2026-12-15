@@ -1,5 +1,4 @@
-
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import ModulePage from "../../components/ModulePage";
 import PhoneRow from "../../components/PhoneRow";
 
@@ -78,7 +77,7 @@ const Ico = ({ name }) => (
     width="24"
     height="24"
     fill="none"
-    stroke="#e11d48"
+    stroke="#f97316"
     strokeWidth="2"
     strokeLinecap="round"
     strokeLinejoin="round"
@@ -199,9 +198,50 @@ const screen = (
 
 /* MAIN CUSTOMER MODULE */
 function CustomerModule() {
+  const labelRef = useRef(null);
+
+  /* Remove the extra outer pill that ModulePage draws around the label */
+  useEffect(() => {
+    let el = labelRef.current ? labelRef.current.parentElement : null;
+    for (let i = 0; el && i < 4; i++, el = el.parentElement) {
+      const cs = window.getComputedStyle(el);
+      const radius = parseFloat(cs.borderTopLeftRadius) || 0;
+      const hasBorder = parseFloat(cs.borderTopWidth) > 0;
+      const hasShadow = cs.boxShadow !== "none";
+      if (radius >= 16 && (hasBorder || hasShadow)) {
+        el.style.setProperty("background", "transparent", "important");
+        el.style.setProperty("border", "none", "important");
+        el.style.setProperty("box-shadow", "none", "important");
+        el.style.setProperty("backdrop-filter", "none", "important");
+        el.style.setProperty("padding", "0", "important");
+        break;
+      }
+    }
+  }, []);
+
   return (
     <ModulePage
-      label="CUSTOMER MODULE"
+      label={
+        <>
+        <span
+          ref={labelRef}
+          style={{
+            display: "inline-block",
+            padding: "14px 32px",
+            borderRadius: "999px",
+            border: "1px solid #f97316",
+            background: "#fff1e8",
+            color: "#ea580c",
+            fontWeight: 800,
+            letterSpacing: "0.5px",
+            textTransform: "uppercase",
+            boxShadow: "0 8px 20px rgba(249, 115, 22, 0.22)",
+          }}
+        >
+          CUSTOMER MODULE
+        </span>
+        </>
+      }
 
       title={
         <>
