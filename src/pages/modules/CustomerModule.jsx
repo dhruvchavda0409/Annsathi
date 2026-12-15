@@ -4,6 +4,29 @@ import PhoneRow from "../../components/PhoneRow";
 
 const G = "/images/gallery/";
 
+/* Hero label ("CUSTOMER MODULE" vagere): LIVE ORDER JOURNEY jevu look (orange, bold, glow).
+   Mouse lai jaso to kai nahi thay. !important che etle bija CSS thi override nahi thay.
+   Upar ni position badalvi hoy to top: -14px ni value badlo. */
+const labelCss = `
+.page-hero .section-label {
+  display: inline-block !important;
+  position: relative !important;
+  top: -14px !important;
+  margin-bottom: 6px !important;
+  padding: 10px 24px !important;
+  border-radius: 999px !important;
+  font-size: 17px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.6px !important;
+  background: #fff1e6 !important;
+  color: #ea580c !important;
+  border: 1.5px solid #f97316 !important;
+  box-shadow: 0 4px 14px rgba(249, 115, 22, 0.28) !important;
+  cursor: default !important;
+  transform: none !important;
+}
+`;
+
 /* line icons (replace the emojis) */
 const paths = {
   qr: (
@@ -109,24 +132,27 @@ const screen = <PhoneRow shots={shots} />;
 
 function CustomerModule() {
   return (
-    <ModulePage
-      label="CUSTOMER MODULE"
-      title={<>What a <span>customer</span> can do</>}
-      intro="Guests order, track and get their bill from their own phone, with no app to install and no waiting for anyone."
-      actionsTitle="Everything a guest can do"
-      actionsSub="Simple steps, built for any age and any phone."
-      actions={actions}
-      screen={screen}
-      screenType="phones"
-      journeyTitle="A customer's journey"
-      journeySub="From sitting down to leaving happy, in six steps."
-      journey={journey}
-      whyTitle="Better for guests, better for the restaurant"
-      benefits={benefits}
-      ctaTitle="See the customer screen live"
-      ctaText="Book a free 15-minute demo and try ordering from a real QR menu."
-      backText="See how the customer works together with the waiter, chef, manager and admin."
-    />
+    <>
+      <style>{labelCss}</style>
+      <ModulePage
+        label="CUSTOMER MODULE"
+        title={<>What a <span>customer</span> can do</>}
+        intro="Guests order, track and get their bill from their own phone, with no app to install and no waiting for anyone."
+        actionsTitle="Everything a guest can do"
+        actionsSub="Simple steps, built for any age and any phone."
+        actions={actions}
+        screen={screen}
+        screenType="phones"
+        journeyTitle="A customer's journey"
+        journeySub="From sitting down to leaving happy, in six steps."
+        journey={journey}
+        whyTitle="Better for guests, better for the restaurant"
+        benefits={benefits}
+        ctaTitle="See the customer screen live"
+        ctaText="Book a free 15-minute demo and try ordering from a real QR menu."
+        backText="See how the customer works together with the waiter, chef, manager and admin."
+      />
+    </>
   );
 }
 

@@ -1,4 +1,3 @@
-
 import React from "react";
 import { Link } from "react-router-dom";
 import "../styles/pages/FeaturesPage.css";
@@ -263,7 +262,9 @@ function FeaturesPage() {
   return (
     <>
       <section className="page-hero">
-        <span className="section-label">FEATURES</span>
+        <span className="section-label" style={labelStyle}>
+          FEATURES
+        </span>
         <h1>
           Everything your restaurant <span>needs</span>
         </h1>

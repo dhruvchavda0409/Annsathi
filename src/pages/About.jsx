@@ -83,7 +83,7 @@ function Icon({ name, size = 32 }) {
 const labelStyle = {
   display: "inline-block",
   position: "relative",
-  top: "-28px", // vadhare upar: ni value motti karo = vadhare upar
+  top: "-14px", // vadhare upar: ni value motti karo = vadhare upar
   marginBottom: "6px",
   padding: "10px 24px",
   borderRadius: "999px",
@@ -238,13 +238,15 @@ function About() {
       </section>
 
       <section className="page-section">
+        {/* OUR STORY label: poora page ni barabar vachche (center). Hover ma kai nahi thay. */}
+        <div className="page-container" style={{ textAlign: "center", marginBottom: "24px" }}>
+          <span className="section-label" style={labelStyle}>
+            OUR STORY
+          </span>
+        </div>
+
         <div className="page-container about-story">
           <div className="about-story-text">
-            {/* OUR STORY label: upar, orange color, bold. Hover ma kai nahi thay.
-                Inline style che etle bija CSS thi override nahi thay. */}
-            <span className="section-label" style={labelStyle}>
-              OUR STORY
-            </span>
             <h2>Making restaurants run smoother</h2>
             <p>
               Many restaurants still depend on paper slips, phone calls and
