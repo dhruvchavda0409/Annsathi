@@ -1,25 +1,81 @@
+
 import React from "react";
 import { Link } from "react-router-dom";
+import {
+  Users,
+  QrCode,
+  ChefHat,
+  FileText,
+} from "lucide-react";
+
 import CTA from "../components/CTA";
 import LiveJourney from "../components/LiveJourney";
+
 import "../styles/pages/Home.css";
 import "../styles/pages/HomeReal.css";
 
 const IMG = "/images/gallery/";
 
 const modules = [
-  { icon: "🧑", title: "Customer Module", description: "Scan the QR, order, track the order live and get the bill.", path: "/modules/customer", img: "customer-menu.webp" },
-  { icon: "👨‍💼", title: "Manager Module", description: "Accept orders, control tables and run the floor live.", path: "/modules/manager", img: "manager-floor-control.webp" },
-  { icon: "👨‍🍳", title: "Chef Module", description: "Cook from a live board with timers and one-tap status.", path: "/modules/chef", img: "kitchen-preparing.webp" },
-  { icon: "🛡️", title: "Admin Module", description: "Revenue, staff, menu and table QR setup in one place.", path: "/modules/admin", img: "admin-dashboard.webp" },
-  { icon: "🛎️", title: "Waiter Module", description: "Ready-to-serve alerts, floor tables and fast order entry.", path: "/modules/waiter", img: "waiter-serve.webp" },
+  {
+    icon: "🧑",
+    title: "Customer Module",
+    description: "Scan the QR, order, track the order live and get the bill.",
+    path: "/modules/customer",
+    img: "customer-menu.webp",
+  },
+  {
+    icon: "👨‍💼",
+    title: "Manager Module",
+    description: "Accept orders, control tables and run the floor live.",
+    path: "/modules/manager",
+    img: "manager-floor-control.webp",
+  },
+  {
+    icon: "👨‍🍳",
+    title: "Chef Module",
+    description: "Cook from a live board with timers and one-tap status.",
+    path: "/modules/chef",
+    img: "kitchen-preparing.webp",
+  },
+  {
+    icon: "🛡️",
+    title: "Admin Module",
+    description: "Revenue, staff, menu and table QR setup in one place.",
+    path: "/modules/admin",
+    img: "admin-dashboard.webp",
+  },
+  {
+    icon: "🛎️",
+    title: "Waiter Module",
+    description: "Ready-to-serve alerts, floor tables and fast order entry.",
+    path: "/modules/waiter",
+    img: "waiter-serve.webp",
+  },
 ];
 
+// FACT STRIP WITH ICONS
 const facts = [
-  { value: "5", label: "Role-based modules" },
-  { value: "QR", label: "Table ordering" },
-  { value: "Live", label: "Kitchen board" },
-  { value: "PDF", label: "Invoice & receipts" },
+  {
+    icon: Users,
+    value: "5",
+    label: "Role-based modules",
+  },
+  {
+    icon: QrCode,
+    value: "QR",
+    label: "Table ordering",
+  },
+  {
+    icon: ChefHat,
+    value: "Live",
+    label: "Kitchen board",
+  },
+  {
+    icon: FileText,
+    value: "PDF",
+    label: "Invoice & receipts",
+  },
 ];
 
 function Home() {
@@ -28,6 +84,7 @@ function Home() {
       {/* HERO */}
       <section className="hero-section">
         <div className="container hero-grid">
+
           <div className="hero-content">
             <span className="hero-badge">
               ✨ COMPLETE RESTAURANT MANAGEMENT SYSTEM
@@ -40,8 +97,8 @@ function Home() {
             </h1>
 
             <p>
-              One powerful platform to manage restaurant operations, customers,
-              orders, kitchen, payments and business growth.
+              One powerful platform to manage restaurant operations,
+              customers, orders, kitchen, payments and business growth.
             </p>
 
             <div className="hero-buttons">
@@ -71,6 +128,7 @@ function Home() {
                 <span>Business Dashboard</span>
                 <em>● Live</em>
               </div>
+
               <img
                 src={IMG + "business-dashboard.webp"}
                 alt="AnnSathi admin business dashboard"
@@ -95,33 +153,49 @@ function Home() {
               </div>
             </div>
           </div>
+
         </div>
       </section>
 
-      {/* FACT STRIP */}
+      {/* FACT STRIP WITH PROFESSIONAL ICONS */}
       <section className="home-strip">
         <div className="container strip-grid">
-          {facts.map((f) => (
-            <div className="strip-item" key={f.label}>
-              <b>{f.value}</b>
-              <span>{f.label}</span>
-            </div>
-          ))}
+
+          {facts.map((f) => {
+            const Icon = f.icon;
+
+            return (
+              <div className="strip-item" key={f.label}>
+
+                <div className="strip-icon">
+                  <Icon size={34} strokeWidth={2.2} />
+                </div>
+
+                <b>{f.value}</b>
+
+                <span>{f.label}</span>
+
+              </div>
+            );
+          })}
+
         </div>
       </section>
 
-      {/* LIVE ORDER JOURNEY (real screens) */}
+      {/* LIVE ORDER JOURNEY */}
       <LiveJourney />
 
       {/* ABOUT */}
       <section className="section home-about" id="about">
         <div className="container about-grid">
+
           <div className="about-collage">
             <figure className="ac-main">
               <div className="hs-bar">
                 <i></i><i></i><i></i>
                 <span>Floor Control</span>
               </div>
+
               <img
                 src={IMG + "manager-floor-control.webp"}
                 alt="Manager floor control screen"
@@ -130,23 +204,32 @@ function Home() {
             </figure>
 
             <div className="ac-phone">
-              <img src={IMG + "customer-menu.webp"} alt="Customer QR menu on a phone" loading="lazy" />
+              <img
+                src={IMG + "customer-menu.webp"}
+                alt="Customer QR menu on a phone"
+                loading="lazy"
+              />
             </div>
           </div>
 
           <div className="about-content">
-            <span className="section-label">ABOUT ANNSATHI</span>
+            <span className="section-label">
+              ABOUT ANNSATHI
+            </span>
 
             <h2>
               One Platform.
               <br />
-              <span className="text-orange">Complete Control.</span>
+              <span className="text-orange">
+                Complete Control.
+              </span>
             </h2>
 
             <p>
-              AnnSathi is a complete restaurant management platform designed to
-              simplify restaurant operations. It brings customers, managers,
-              chefs, waiters and administrators together.
+              AnnSathi is a complete restaurant management platform
+              designed to simplify restaurant operations. It brings
+              customers, managers, chefs, waiters and administrators
+              together.
             </p>
 
             <ul>
@@ -160,15 +243,21 @@ function Home() {
               Discover AnnSathi →
             </Link>
           </div>
+
         </div>
       </section>
 
       {/* MODULES */}
       <section className="section home-modules">
         <div className="container">
+
           <div className="section-heading">
-            <span className="section-label">OUR MODULES</span>
+            <span className="section-label">
+              OUR MODULES
+            </span>
+
             <h2>One System, Multiple Roles</h2>
+
             <p>
               Dedicated tools for every person involved in restaurant
               management.
@@ -176,21 +265,32 @@ function Home() {
           </div>
 
           <div className="module-grid">
+
             {modules.map((item) => (
               <div className="module-card" key={item.title}>
+
                 <div className="module-thumb">
-                  <img src={IMG + item.img} alt={item.title} loading="lazy" />
+                  <img
+                    src={IMG + item.img}
+                    alt={item.title}
+                    loading="lazy"
+                  />
                 </div>
 
                 <h3>
                   <span className="mi">{item.icon}</span>
                   {item.title}
                 </h3>
+
                 <p>{item.description}</p>
 
-                <Link to={item.path}>Explore Module →</Link>
+                <Link to={item.path}>
+                  Explore Module →
+                </Link>
+
               </div>
             ))}
+
           </div>
 
           <div className="modules-action">
@@ -198,9 +298,11 @@ function Home() {
               View All Modules →
             </Link>
           </div>
+
         </div>
       </section>
 
+      {/* CTA */}
       <CTA />
     </>
   );
