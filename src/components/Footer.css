@@ -141,20 +141,65 @@
   }
 }
 
+/* ===== MOBILE: links 2 columns mein, taaki footer chhota dikhe ===== */
 @media (max-width: 600px) {
   .footer-content {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(3, 1fr); /* Product | Company | Legal ek line mein */
     text-align: center;
-    padding: 45px 0 30px;
+    padding: 40px 0 24px;
+    gap: 0 8px; /* sirf left-right gap, upar-neeche ki jagah neeche margin se */
   }
 
+  /* Brand ke andar ke items ko alag-alag order dene ke liye
+     (logo, tagline, contact, social ab grid ke items ban jate hain) */
+  .footer-brand {
+    display: contents;
+  }
+
+  /* 1) Logo + naam: sabse upar */
+  .footer-logo-container {
+    grid-column: 1 / -1;
+    order: 1;
+    justify-content: center;
+    margin-bottom: 10px;
+  }
+
+  /* 2) Tagline */
   .footer-brand p {
-    margin-left: auto;
-    margin-right: auto;
+    grid-column: 1 / -1;
+    order: 2;
+    margin: 0 auto 28px;
   }
 
-  .footer-brand .logo,
+  /* 3) Product | Company | Legal: teeno ek hi line mein */
+  .footer-links {
+    order: 3;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+
+  .footer-links h3 {
+    margin-bottom: 2px;
+    font-size: 14px;
+  }
+
+  /* 3 columns mein jagah kam hoti hai, isliye links ka size thoda chhota */
+  .footer-links a {
+    font-size: 13px;
+  }
+
+  /* 5) Phone + email: sabse neeche */
+  .footer-contact {
+    grid-column: 1 / -1;
+    order: 5;
+    align-items: center;
+    margin: 4px 0 18px;
+  }
+
+  /* 6) Social icons: sabse aakhir mein */
   .footer-socials {
+    grid-column: 1 / -1;
+    order: 6;
     justify-content: center;
   }
 

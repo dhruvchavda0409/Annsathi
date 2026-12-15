@@ -2,6 +2,25 @@ import React from "react";
 import { Link } from "react-router-dom";
 import "../styles/pages/HowItWorks.css";
 
+/* Section labels: LIVE ORDER JOURNEY jevu look (orange, bold, glow). Hover ma kai nahi thay.
+   Inline style che etle bija CSS thi override nahi thay. */
+const labelStyle = {
+  display: "inline-block",
+  position: "relative",
+  top: "-14px", // vadhare upar joiye to value motti karo (jem ke -24px)
+  marginBottom: "6px",
+  padding: "10px 24px",
+  borderRadius: "999px",
+  fontSize: "17px",
+  fontWeight: 800,
+  letterSpacing: "0.6px",
+  background: "#fff1e6",
+  color: "#ea580c",
+  border: "1.5px solid #f97316",
+  boxShadow: "0 4px 14px rgba(249, 115, 22, 0.28)",
+  cursor: "default",
+};
+
 const steps = [
   {
     icon: "⚙️",
@@ -65,7 +84,9 @@ function HowItWorks() {
   return (
     <>
       <section className="page-hero">
-        <span className="section-label">HOW IT WORKS</span>
+        <span className="section-label" style={labelStyle}>
+          HOW IT WORKS
+        </span>
         <h1>
           From table to bill in <span>6 simple steps</span>
         </h1>

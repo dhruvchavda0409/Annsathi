@@ -4,6 +4,25 @@ import "../styles/pages/RolesPage.css";
 
 const G = "/images/gallery/";
 
+/* Section labels: LIVE ORDER JOURNEY jevu look (orange, bold, glow). Hover ma kai nahi thay.
+   Inline style che etle bija CSS thi override nahi thay. */
+const labelStyle = {
+  display: "inline-block",
+  position: "relative",
+  top: "-14px", // vadhare upar joiye to value motti karo (jem ke -24px)
+  marginBottom: "6px",
+  padding: "10px 24px",
+  borderRadius: "999px",
+  fontSize: "17px",
+  fontWeight: 800,
+  letterSpacing: "0.6px",
+  background: "#fff1e6",
+  color: "#ea580c",
+  border: "1.5px solid #f97316",
+  boxShadow: "0 4px 14px rgba(249, 115, 22, 0.28)",
+  cursor: "default",
+};
+
 /* shots = card mein dikhne wali images, full = click karne par bada preview */
 const roles = [
   {
@@ -101,7 +120,9 @@ function RolesPage() {
   return (
     <>
       <section className="page-hero">
-        <span className="section-label">ROLES</span>
+        <span className="section-label" style={labelStyle}>
+          ROLES
+        </span>
         <h1>
           One system, <span>five roles</span>
         </h1>
