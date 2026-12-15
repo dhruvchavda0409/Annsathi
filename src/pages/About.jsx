@@ -2,6 +2,8 @@ import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import "./About.css";
 
+const G = "/images/gallery/";
+
 /* ---------- SVG ICONS (koi package install karne ki zaroorat nahi) ---------- */
 const ICON_PATHS = {
   zap: <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />,
@@ -58,9 +60,10 @@ const ICON_PATHS = {
       <circle cx="12" cy="12" r="3" />
     </>
   ),
+  check: <polyline points="20 6 9 17 4 12" />,
 };
 
-function Icon({ name, size = 32 }) {
+function Icon({ name, size = 28 }) {
   return (
     <svg
       className="svg-icon"
@@ -79,61 +82,35 @@ function Icon({ name, size = 32 }) {
   );
 }
 
-/* ---------- LABEL STYLE ---------- */
-const labelStyle = {
-  display: "inline-block",
-  position: "relative",
-  top: "-14px", // vadhare upar: ni value motti karo = vadhare upar
-  marginBottom: "6px",
-  padding: "10px 24px",
-  borderRadius: "999px",
-  fontSize: "17px", // LIVE ORDER JOURNEY jevu motu text
-  fontWeight: 800,
-  letterSpacing: "0.6px",
-  background: "#fff1e6",
-  color: "#ea580c", // LIVE ORDER JOURNEY jevo orange
-  border: "1.5px solid #f97316",
-  boxShadow: "0 4px 14px rgba(249, 115, 22, 0.28)", // orange glow
-  cursor: "default",
-};
-
 /* ---------- DATA ---------- */
 const stats = [
-  { end: 5, suffix: "", label: "Role-Based Modules" },
-  { end: 24, suffix: "/7", label: "Live Order Tracking" },
-  { end: 100, suffix: "%", label: "Paperless Workflow" },
-  { end: 1, suffix: "", label: "Connected System" },
+  { icon: "user", end: 5, suffix: "", label: "Role-Based Modules" },
+  { icon: "zap", end: 24, suffix: "/7", label: "Live Order Tracking" },
+  { icon: "target", end: 100, suffix: "%", label: "Paperless Workflow" },
+  { icon: "link", end: 1, suffix: "", label: "Connected System" },
 ];
 
 const values = [
-  {
-    icon: "zap",
-    title: "Speed",
-    text: "Orders move from table to kitchen in seconds, so customers wait less.",
-  },
-  {
-    icon: "target",
-    title: "Accuracy",
-    text: "Digital orders remove handwriting mistakes and missed items.",
-  },
-  {
-    icon: "link",
-    title: "Connected",
-    text: "Customer, waiter, chef, manager and admin all work in one system.",
-  },
-  {
-    icon: "growth",
-    title: "Growth",
-    text: "Reports and analytics help owners make smarter business decisions.",
-  },
+  { icon: "zap", title: "Speed", text: "Orders move from table to kitchen in seconds, so customers wait less." },
+  { icon: "target", title: "Accuracy", text: "Digital orders remove handwriting mistakes and missed items." },
+  { icon: "link", title: "Connected", text: "Customer, waiter, chef, manager and admin all work in one system." },
+  { icon: "growth", title: "Growth", text: "Reports and analytics help owners make smarter business decisions." },
 ];
 
+/* Order Modules page jaisa */
 const roles = [
-  { icon: "user", title: "Customer", text: "Browse the menu, order and track food." },
-  { icon: "waiter", title: "Waiter", text: "Take orders and manage tables." },
-  { icon: "chef", title: "Chef", text: "Handle the kitchen order queue." },
-  { icon: "manager", title: "Manager", text: "Manage staff, inventory and reports." },
-  { icon: "shield", title: "Admin", text: "Control branches, users and settings." },
+  { icon: "user", title: "Customer", text: "Browse the menu, order and track food.", path: "/modules/customer" },
+  { icon: "manager", title: "Manager", text: "Accept orders, manage staff, inventory and tables.", path: "/modules/manager" },
+  { icon: "chef", title: "Chef", text: "Handle the kitchen order queue with live timers.", path: "/modules/chef" },
+  { icon: "waiter", title: "Waiter", text: "Serve ready dishes and take orders at tables.", path: "/modules/waiter" },
+  { icon: "shield", title: "Admin", text: "Control revenue, users, menu and settings.", path: "/modules/admin" },
+];
+
+const indian = [
+  "GST-ready billing",
+  "UPI QR payments",
+  "QR table ordering",
+  "PDF invoices & receipts",
 ];
 
 /* ---------- HOOKS ---------- */
@@ -145,7 +122,7 @@ function useInView(threshold = 0.25) {
 
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    if (!el) return undefined;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -165,18 +142,16 @@ function useInView(threshold = 0.25) {
 }
 
 /* Number ko 0 se end tak ginti mein badhata hai */
-function useCountUp(end, start, duration = 1800) {
+function useCountUp(end, start, duration = 1600) {
   const [value, setValue] = useState(0);
 
   useEffect(() => {
-    if (!start) return;
+    if (!start) return undefined;
 
-    const reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduceMotion) {
       setValue(end);
-      return;
+      return undefined;
     }
 
     let frame;
@@ -197,26 +172,22 @@ function useCountUp(end, start, duration = 1800) {
 }
 
 /* ---------- COMPONENTS ---------- */
-
-/* Ek stat card: fade-in + count-up */
-function AnimatedStat({ end, suffix, label, index, visible }) {
+function AnimatedStat({ icon, end, suffix, label, index, visible }) {
   const count = useCountUp(end, visible);
 
   return (
     <div
-      className="about-stat"
-      style={{
-        opacity: visible ? 1 : 0,
-        transform: visible ? "translateY(0)" : "translateY(30px)",
-        transition: "opacity 0.7s ease, transform 0.7s ease",
-        transitionDelay: `${index * 150}ms`,
-      }}
+      className={`ab-stat ${visible ? "is-in" : ""}`}
+      style={{ transitionDelay: `${index * 120}ms` }}
     >
-      <h3 style={{ fontVariantNumeric: "tabular-nums" }}>
+      <span className="ab-stat-icon">
+        <Icon name={icon} size={26} />
+      </span>
+      <b>
         {count}
         {suffix}
-      </h3>
-      <p>{label}</p>
+      </b>
+      <span>{label}</span>
     </div>
   );
 }
@@ -225,10 +196,12 @@ function About() {
   const [statsRef, statsVisible] = useInView(0.3);
 
   return (
-    <>
+    <div className="about-page">
+      {/* HERO */}
       <section className="page-hero">
+        <span className="section-label">ABOUT ANNSATHI</span>
         <h1>
-          About <span>Annsathi</span>
+          Built to keep every <span>restaurant in sync</span>
         </h1>
         <p>
           Annsathi is a smart restaurant management system that connects every
@@ -237,16 +210,14 @@ function About() {
         </p>
       </section>
 
+      {/* STORY */}
       <section className="page-section">
-        {/* OUR STORY label: poora page ni barabar vachche (center). Hover ma kai nahi thay. */}
-        <div className="page-container" style={{ textAlign: "center", marginBottom: "24px" }}>
-          <span className="section-label" style={labelStyle}>
-            OUR STORY
-          </span>
+        <div className="page-container ab-center">
+          <span className="section-label">OUR STORY</span>
         </div>
 
-        <div className="page-container about-story">
-          <div className="about-story-text">
+        <div className="page-container ab-story">
+          <div className="ab-story-text">
             <h2>Making restaurants run smoother</h2>
             <p>
               Many restaurants still depend on paper slips, phone calls and
@@ -258,38 +229,59 @@ function About() {
               its own module, and all of them share live information, so the
               whole restaurant stays in sync.
             </p>
+
+            <div className="ab-mv">
+              <div className="ab-mv-card">
+                <span className="ab-mv-icon">
+                  <Icon name="target" size={22} />
+                </span>
+                <div>
+                  <h3>Our Mission</h3>
+                  <p>
+                    To make restaurant operations easier, faster and smarter, so
+                    owners can focus on great food and happy customers.
+                  </p>
+                </div>
+              </div>
+
+              <div className="ab-mv-card">
+                <span className="ab-mv-icon">
+                  <Icon name="eye" size={22} />
+                </span>
+                <div>
+                  <h3>Our Vision</h3>
+                  <p>
+                    To become the most trusted digital partner for restaurants
+                    of every size.
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
 
-          <div className="about-mission common-card">
-            <h3 className="about-heading-with-icon">
-              <span className="about-icon-svg about-icon-svg--small">
-                <Icon name="target" size={22} />
-              </span>
-              Our Mission
-            </h3>
-            <p>
-              To make restaurant operations easier, faster and smarter, so
-              owners can focus on great food and happy customers.
-            </p>
-            <h3 className="about-heading-with-icon">
-              <span className="about-icon-svg about-icon-svg--small">
-                <Icon name="eye" size={22} />
-              </span>
-              Our Vision
-            </h3>
-            <p>
-              To become the most trusted digital partner for restaurants of
-              every size.
-            </p>
-          </div>
+          <figure className="ab-shot">
+            <div className="hs-bar">
+              <i></i><i></i><i></i>
+              <span>Floor Control</span>
+              <em>● Live</em>
+            </div>
+            <img
+              src={G + "manager-floor-control.webp"}
+              alt="Annsathi manager floor control screen"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
         </div>
       </section>
 
-      <section className="about-stats-section" ref={statsRef}>
-        <div className="page-container about-stats">
+      {/* STATS */}
+      <section className="ab-stats-section" ref={statsRef}>
+        <div className="page-container ab-stats">
           {stats.map((item, i) => (
             <AnimatedStat
               key={item.label}
+              icon={item.icon}
               end={item.end}
               suffix={item.suffix}
               label={item.label}
@@ -300,17 +292,19 @@ function About() {
         </div>
       </section>
 
+      {/* VALUES */}
       <section className="page-section">
         <div className="page-container">
           <div className="section-heading">
+            <span className="section-label">OUR VALUES</span>
             <h2>What We Believe In</h2>
             <p>The values behind every feature we build.</p>
           </div>
 
-          <div className="about-values">
+          <div className="ab-values">
             {values.map((item) => (
-              <div className="common-card about-value" key={item.title}>
-                <span className="about-icon about-icon-svg">
+              <div className="ab-card" key={item.title}>
+                <span className="ab-icon">
                   <Icon name={item.icon} />
                 </span>
                 <h3>{item.title}</h3>
@@ -321,42 +315,75 @@ function About() {
         </div>
       </section>
 
-      <section className="page-section about-roles-section">
+      {/* ROLES */}
+      <section className="page-section ab-soft">
         <div className="page-container">
           <div className="section-heading">
+            <span className="section-label">FIVE ROLES</span>
             <h2>One System, Five Roles</h2>
             <p>Everyone in the restaurant gets the tools they need.</p>
           </div>
 
-          <div className="about-roles">
-            {roles.map((item) => (
-              <div className="about-role" key={item.title}>
-                <span className="about-icon about-icon-svg">
+          <div className="ab-roles">
+            {roles.map((item, i) => (
+              <Link to={item.path} className="ab-role" key={item.title}>
+                <span className="ab-role-num">0{i + 1}</span>
+                <span className="ab-icon">
                   <Icon name={item.icon} />
                 </span>
                 <h3>{item.title}</h3>
                 <p>{item.text}</p>
-              </div>
+                <em>Explore →</em>
+              </Link>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="page-section">
-        <div className="page-container about-cta">
-          <h2>Ready to see Annsathi in action?</h2>
-          <p>Explore the modules or get in touch with our team.</p>
-          <div className="about-cta-buttons">
-            <Link to="/modules" className="app-btn">
-              Explore Modules
+      {/* BUILT FOR INDIA */}
+      <section className="page-section ab-india-section">
+        <div className="page-container ab-india">
+          <div>
+            <span className="section-label">MADE FOR INDIA</span>
+            <h2>Built for Indian restaurants</h2>
+            <p>
+              From GST bills to UPI payments, Annsathi follows the way
+              restaurants here actually work.
+            </p>
+          </div>
+
+          <ul>
+            {indian.map((t) => (
+              <li key={t}>
+                <span>
+                  <Icon name="check" size={16} />
+                </span>
+                {t}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="ab-cta-section">
+        <div className="page-container ab-cta">
+          <div>
+            <h2>Ready to see Annsathi in action?</h2>
+            <p>Explore the modules or get in touch with our team.</p>
+          </div>
+
+          <div className="ab-cta-buttons">
+            <Link to="/contact" className="btn btn-light">
+              Book Free Demo →
             </Link>
-            <Link to="/contact" className="app-btn about-btn-outline">
-              Contact Us
+            <Link to="/modules" className="btn btn-ghost">
+              Explore Modules
             </Link>
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }
 

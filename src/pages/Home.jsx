@@ -1,85 +1,49 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import {
-  Users,
-  QrCode,
-  ChefHat,
-  FileText,
-} from "lucide-react";
+import { Users, QrCode, ChefHat, FileText } from "lucide-react";
 
 import CTA from "../components/CTA";
 import LiveJourney from "../components/LiveJourney";
+import PhoneShots from "../components/PhoneShots";
 
 import "../styles/pages/Home.css";
 import "../styles/pages/HomeReal.css";
 
 const IMG = "/images/gallery/";
 
-/* Section labels (LIVE ORDER JOURNEY, ABOUT ANNSATHI, OUR MODULES):
-   orange, bold, glow. Hover ma kai nahi thay.
-   !important che etle bija CSS thi override nahi thay.
-   Upar ni position badalvi hoy to top: -14px ni value badlo. */
-const labelCss = `
-.home-strip ~ section .section-label {
-  display: inline-block !important;
-  position: relative !important;
-  top: -14px !important;
-  margin-bottom: 6px !important;
-  padding: 10px 24px !important;
-  border-radius: 999px !important;
-  font-size: 17px !important;
-  font-weight: 800 !important;
-  letter-spacing: 0.6px !important;
-  background: #fff1e6 !important;
-  color: #ea580c !important;
-  border: 1.5px solid #f97316 !important;
-  box-shadow: 0 4px 14px rgba(249, 115, 22, 0.28) !important;
-  cursor: default !important;
-  transform: none !important;
-}
-`;
-
+/* Order Modules page jaisa: Customer, Manager, Chef, Waiter, Admin */
 const modules = [
   { icon: "🧑", title: "Customer Module", description: "Scan the QR, order, track the order live and get the bill.", path: "/modules/customer", img: "customer-menu.webp" },
   { icon: "👨‍💼", title: "Manager Module", description: "Accept orders, control tables and run the floor live.", path: "/modules/manager", img: "manager-floor-control.webp" },
   { icon: "👨‍🍳", title: "Chef Module", description: "Cook from a live board with timers and one-tap status.", path: "/modules/chef", img: "kitchen-preparing.webp" },
-  { icon: "🛡️", title: "Admin Module", description: "Revenue, staff, menu and table QR setup in one place.", path: "/modules/admin", img: "admin-dashboard.webp" },
   { icon: "🛎️", title: "Waiter Module", description: "Ready-to-serve alerts, floor tables and fast order entry.", path: "/modules/waiter", img: "waiter-serve.webp" },
+  { icon: "🛡️", title: "Admin Module", description: "Revenue, staff, menu and table QR setup in one place.", path: "/modules/admin", img: "admin-dashboard.webp" },
 ];
 
-// FACT STRIP WITH ICONS
 const facts = [
-  {
-    icon: Users,
-    value: "5",
-    label: "Role-based modules",
-  },
-  {
-    icon: QrCode,
-    value: "QR",
-    label: "Table ordering",
-  },
-  {
-    icon: ChefHat,
-    value: "Live",
-    label: "Kitchen board",
-  },
-  {
-    icon: FileText,
-    value: "PDF",
-    label: "Invoice & receipts",
-  },
+  { icon: Users, value: "5", label: "Role-based modules" },
+  { icon: QrCode, value: "QR", label: "Table ordering" },
+  { icon: ChefHat, value: "Live", label: "Kitchen board" },
+  { icon: FileText, value: "PDF", label: "Invoice & receipts" },
+];
+
+/* About section ke bade phone me ek ke baad ek screens */
+const phoneShots = [
+  { src: IMG + "customer-welcome.webp", alt: "Customer scans the QR and enters a name", label: "Scan & start" },
+  { src: IMG + "customer-menu.webp", alt: "Customer browses the menu", label: "Menu" },
+  { src: IMG + "customer-cart.webp", alt: "Customer reviews the cart", label: "Cart" },
+  { src: IMG + "customer-track-order.webp", alt: "Customer tracks the order live", label: "Track & bill" },
+  { src: IMG + "customer-bill.webp", alt: "Customer invoice and payment method", label: "Invoice & pay" },
+  { src: IMG + "customer-bill-paid.webp", alt: "Customer bill settled", label: "Bill settled" },
+  { src: IMG + "customer-receipt.webp", alt: "Customer PDF receipt", label: "PDF receipt" },
 ];
 
 function Home() {
   return (
     <>
-      <style>{labelCss}</style>
-
       {/* HERO */}
       <section className="hero-section">
         <div className="container hero-grid">
-
           <div className="hero-content">
             <span className="hero-badge">
               <span aria-hidden="true">✨ </span>COMPLETE RESTAURANT MANAGEMENT SYSTEM
@@ -92,15 +56,14 @@ function Home() {
             </h1>
 
             <p>
-              One powerful platform to manage restaurant operations,
-              customers, orders, kitchen, payments and business growth.
+              One powerful platform to manage restaurant operations, customers,
+              orders, kitchen, payments and business growth.
             </p>
 
             <div className="hero-buttons">
               <Link to="/contact" className="btn btn-primary">
                 Book Free Demo →
               </Link>
-
               <Link to="/modules" className="btn btn-outline">
                 Explore Modules
               </Link>
@@ -129,6 +92,8 @@ function Home() {
                 alt="AnnSathi admin business dashboard"
                 width="1586"
                 height="860"
+                fetchpriority="high"
+                decoding="async"
               />
             </figure>
 
@@ -148,32 +113,21 @@ function Home() {
               </div>
             </div>
           </div>
-
         </div>
       </section>
 
-      {/* FACT STRIP WITH PROFESSIONAL ICONS */}
+      {/* FACT STRIP */}
       <section className="home-strip">
         <div className="container strip-grid">
-
-          {facts.map((f) => {
-            const Icon = f.icon;
-
-            return (
-              <div className="strip-item" key={f.label}>
-
-                <div className="strip-icon">
-                  <Icon size={34} strokeWidth={2.2} />
-                </div>
-
-                <b>{f.value}</b>
-
-                <span>{f.label}</span>
-
+          {facts.map(({ icon: Icon, value, label }) => (
+            <div className="strip-item" key={label}>
+              <div className="strip-icon" aria-hidden="true">
+                <Icon size={30} strokeWidth={2.2} />
               </div>
-            );
-          })}
-
+              <b>{value}</b>
+              <span>{label}</span>
+            </div>
+          ))}
         </div>
       </section>
 
@@ -182,33 +136,32 @@ function Home() {
 
       {/* ABOUT */}
       <section className="section home-about" id="about">
-        {/* ABOUT ANNSATHI label: poora page ni barabar vachche (center) */}
-        <div className="container" style={{ textAlign: "center", marginBottom: "24px" }}>
+        <div className="container about-label-wrap">
           <span className="section-label">ABOUT ANNSATHI</span>
         </div>
 
         <div className="container about-grid">
-
           <div className="about-collage">
             <figure className="ac-main">
               <div className="hs-bar">
                 <i></i><i></i><i></i>
                 <span>Floor Control</span>
               </div>
-
               <img
                 src={IMG + "manager-floor-control.webp"}
                 alt="Manager floor control screen"
                 loading="lazy"
+                decoding="async"
               />
             </figure>
 
-            <div className="ac-phone">
-              <img
-                src={IMG + "customer-menu.webp"}
-                alt="Customer QR menu on a phone"
-                loading="lazy"
-              />
+            <div className="ac-device">
+              <div className="ac-device-frame">
+                <span className="ac-device-cam" aria-hidden="true" />
+                <div className="ac-device-screen">
+                  <PhoneShots shots={phoneShots} ratio="1100 / 1595" interval={3000} />
+                </div>
+              </div>
             </div>
           </div>
 
@@ -216,16 +169,13 @@ function Home() {
             <h2>
               One Platform.
               <br />
-              <span className="text-orange">
-                Complete Control.
-              </span>
+              <span className="text-orange">Complete Control.</span>
             </h2>
 
             <p>
-              AnnSathi is a complete restaurant management platform
-              designed to simplify restaurant operations. It brings
-              customers, managers, chefs, waiters and administrators
-              together.
+              AnnSathi is a complete restaurant management platform designed to
+              simplify restaurant operations. It brings customers, managers,
+              chefs, waiters and administrators together.
             </p>
 
             <ul>
@@ -239,18 +189,15 @@ function Home() {
               Discover AnnSathi →
             </Link>
           </div>
-
         </div>
       </section>
 
       {/* MODULES */}
       <section className="section home-modules">
         <div className="container">
-
           <div className="section-heading">
             <span className="section-label">OUR MODULES</span>
             <h2>One System, Multiple Roles</h2>
-
             <p>
               Dedicated tools for every person involved in restaurant
               management.
@@ -258,14 +205,14 @@ function Home() {
           </div>
 
           <div className="module-grid">
-
             {modules.map((item) => (
-              <div className="module-card" key={item.title}>
+              <div className="module-card" key={item.path}>
                 <div className="module-thumb">
                   <img
                     src={IMG + item.img}
-                    alt={item.title}
+                    alt={`${item.title} screen`}
                     loading="lazy"
+                    decoding="async"
                   />
                 </div>
 
@@ -276,13 +223,9 @@ function Home() {
 
                 <p>{item.description}</p>
 
-                <Link to={item.path}>
-                  Explore Module →
-                </Link>
-
+                <Link to={item.path}>Explore Module →</Link>
               </div>
             ))}
-
           </div>
 
           <div className="modules-action">
@@ -290,7 +233,6 @@ function Home() {
               View All Modules →
             </Link>
           </div>
-
         </div>
       </section>
 

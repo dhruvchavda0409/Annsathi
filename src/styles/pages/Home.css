@@ -901,3 +901,222 @@ html.intro-playing .hero-image-area {
     transform: none;
   }
 }
+
+
+/* ================= SECTION LABELS (Journey, About, Modules) ================= */
+/* pehle JSX ke <style> me tha, ab yahan */
+.App .home-strip ~ section .section-label,
+.App .home-strip ~ section .section-label:hover {
+  display: inline-block;
+  position: relative;
+  top: -14px;
+  margin-bottom: 6px;
+  padding: 10px 24px;
+  border-radius: 999px;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  background: #fff1e6;
+  color: #ea580c;
+  border: 1.5px solid #f97316;
+  box-shadow: 0 4px 14px rgba(249, 115, 22, 0.28);
+  cursor: default;
+  transform: none;
+}
+
+.about-label-wrap {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+/* ================= FACT STRIP ICONS ================= */
+.strip-icon {
+  width: 62px;
+  height: 62px;
+  margin: 0 auto 12px;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  background: var(--brand-soft, #fff4ea);
+  color: var(--brand, #f47c26);
+  transition: transform 0.3s ease;
+}
+
+.strip-item:hover .strip-icon {
+  transform: translateY(-3px) scale(1.05);
+}
+
+/* ================= MODULE GRID: 5 cards, last row center ================= */
+.module-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.module-grid .module-card {
+  flex: 0 1 calc((100% - 80px) / 5);
+  min-width: 0;
+}
+
+@media (max-width: 1100px) {
+  .module-grid .module-card { flex-basis: calc((100% - 40px) / 3); }
+}
+
+@media (max-width: 768px) {
+  .module-grid .module-card { flex-basis: calc((100% - 20px) / 2); }
+}
+
+@media (max-width: 500px) {
+  .module-grid .module-card { flex-basis: 100%; }
+}
+
+/* ================= ABOUT: BIG PHONE SLIDER ================= */
+.about-collage {
+  position: relative;
+  padding-bottom: 60px;
+}
+
+.ac-device {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  width: 310px;
+}
+
+.ac-device-frame {
+  position: relative;
+  padding: 5px;                       /* patli border */
+  border-radius: 38px;
+  background: #0f172a;
+  box-shadow: 0 28px 60px rgba(15, 23, 42, 0.32);
+}
+
+.ac-device-cam {
+  position: absolute;
+  top: 13px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #0f172a;
+}
+
+.ac-device-screen {
+  overflow: hidden;
+  border-radius: 33px;
+  background: #f8fafc;
+}
+
+.ac-device-screen .ps {
+  width: 100%;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.ac-device-screen .ps img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+@media (max-width: 900px) {
+  .about-collage { padding-bottom: 0; }
+
+  .ac-device {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: min(310px, 82%);
+    margin: 28px auto 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .strip-icon { transition: none; }
+}
+
+/* ================= SPACING TIGHTEN (Home) ================= */
+
+/* har section ka upar-neeche gap: 90px -> 58px */
+.App .section {
+  padding: 58px 0;
+}
+
+.App .home-strip {
+  padding: 22px 0;
+}
+
+/* hero */
+.App .hero-section {
+  padding: 56px 0 64px;
+}
+
+.App .hero-content h1 { margin-bottom: 18px; }
+.App .hero-buttons    { margin-top: 26px; }
+.App .hero-trust      { margin-top: 28px; }
+
+/* section heading ka gap: 52px -> 32px */
+.App .section-heading {
+  margin-bottom: 32px;
+}
+
+.App .section-heading .section-label {
+  margin-bottom: 10px;
+}
+
+.App .section-heading h2 {
+  margin-bottom: 10px;
+}
+
+/* label pill: upar khiskane se jo khali jagah bachti thi wo hata di */
+.App .home-strip ~ section .section-label,
+.App .home-strip ~ section .section-label:hover {
+  top: 0;
+  margin-bottom: 0;
+  padding: 8px 20px;
+  font-size: 15px;
+}
+
+.about-label-wrap {
+  margin-bottom: 14px;
+}
+
+/* About */
+.App .about-grid { gap: 48px; }
+.App .about-collage { padding-bottom: 36px; }
+.App .about-content > p { margin-bottom: 16px; }
+.App .about-content ul  { margin-bottom: 24px; }
+.App .about-content h2  { margin-bottom: 14px; }
+
+/* Modules */
+.App .modules-action {
+  margin-top: 32px;
+  padding-bottom: 0;
+}
+
+.module-card p { min-height: 0; }
+
+/* CTA */
+.App .cta-section {
+  padding: 56px 0;
+}
+
+/* ----- tablet / mobile ----- */
+@media (max-width: 768px) {
+  .App .section { padding: 42px 0; }
+  .App .hero-section { padding: 40px 0 44px; }
+  .App .section-heading { margin-bottom: 26px; }
+  .App .about-grid { gap: 30px; }
+  .App .about-collage { padding-bottom: 0; }
+  .App .modules-action { margin-top: 26px; }
+  .App .cta-section { padding: 44px 0; }
+}
+
+@media (max-width: 500px) {
+  .App .section { padding: 34px 0; }
+}
